@@ -21,8 +21,8 @@ def readme(book):
     parts, tag = book["parts"], book["release"]["tag"]
     lines = [f"Plotter Adapter for the Bambu Lab A1, {tag}, {book['release']['date']}", REPO, "",
              "stl/         print files, lying the way they print. The number after the v is the part's version.",
-             "step/        every part where it sits, the holder with each back plate, and the whole board.",
-             "solidcraft/  the same as SolidCraft designs.", "", "PRINT", ""]
+             "step/        every part where it sits, the head with each back plate (head-...), and the whole board.",
+             "solidcraft/  the same as SolidCraft designs, made with SolidCraft 0.67.1.", "", "PRINT", ""]
     for handle, part in parts.items():
         if part.get("mount") == "flat":
             continue
@@ -60,7 +60,7 @@ def release(folder):
                 z.write(CAD / "stl" / f"{name}.stl", f"stl/{named}.stl")
                 cq.exporters.export(export.placed(name), f"{scratch}/{named}.step")
                 z.write(f"{scratch}/{named}.step", f"step/{named}.step")
-        for name, it in [(f"holder-on-{versions.files(h, p)['']}", export.head(p["mount"])) for h, p in book["parts"].items() if "mount" in p and h != "latch"] + [("board", export.bed())]:
+        for name, it in [(f"head-{mount}", export.head(mount)) for mount in together.MOUNTS] + [("board", export.bed())]:
             it.export(f"{scratch}/{name}.step")
             z.write(f"{scratch}/{name}.step", f"step/{name}.step")
         for file in designs:

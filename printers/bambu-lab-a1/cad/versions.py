@@ -1,6 +1,6 @@
 """The parts' versions, kept in parts.json. A part, a version and a variant together name exactly one shape.
 
-python versions.py check                          fails if a shape changed without a new version, or a print file or the README's table is old
+python versions.py check                          fails if a shape changed without a new version, or a print file, a SolidCraft design or the README's table is old
 python versions.py bump PART major|minor|patch "what changed"
 python versions.py table                          the parts table of README.md
 
@@ -89,6 +89,11 @@ def check():
                 fresh = mesh(type(CAD)(scratch) / "part.stl")
             if not file.exists() or not np.allclose(mesh(file), fresh, rtol=1e-4, atol=0.005):
                 wrong.append(f"stl/{name}.stl is not this part: python build.py {name}")
+    now = {name: part["versions"][0]["version"] for handle, part in book.items() for name in files(handle, part).values()}
+    for design in sorted((CAD / "solidcraft").glob("*.json")):
+        for held in (c.get("metadata", {}) for c in json.loads(design.read_text())["components"]):
+            if "revision" in held and now.get(held["part_number"]) != held["revision"]:
+                wrong.append(f"solidcraft/{design.name} holds {held['part_number']} {held['revision']}: python solidcraft_designs.py {design.stem}")
     readme = CAD / "README.md"
     if readme.exists() and table() not in readme.read_text():
         wrong.append("the parts table in README.md is old: python versions.py table")
@@ -108,7 +113,7 @@ def bump(handle, step, message, day=None):
     for name in names.values():
         write(name, printed(name))
     BOOK.write_text(json.dumps(book, indent=1) + "\n")
-    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md, and the new table in README.md.")
+    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md and the new table in README.md, and run solidcraft_designs.py.")
 
 
 def amount(part):

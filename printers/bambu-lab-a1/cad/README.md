@@ -45,8 +45,13 @@ uv run --no-project --python 3.11 --with cadquery python build.py holder
 | `versions.py check` | finds a part that changed without a new version |
 | `versions.py bump PART major\|minor\|patch "what changed"` | gives it one, and writes its print file |
 | `versions.py table` | prints the table above |
+| `solidcraft_designs.py [NAME ...]` | makes the designs in `solidcraft/` again; needs `--with solidcraft` too |
 | `export.py FOLDER [clip-on\|flat]` | writes STEP and STL of every part where it sits, and the whole |
 | `release.py FOLDER` | runs the checks and makes the zip of a release |
+
+## SolidCraft
+
+`solidcraft/` holds the same parts as [SolidCraft](https://solidcraft.io) designs: `head-clip-on.json` and `head-flat.json` (the holder on each back plate, with a pen in it), `board.json`, and one for each part. Every part has its name, version and color, and sits where it works. They are copies made from the Python, so they have no sketches or features to edit: change the Python, then make them again. Made with SolidCraft 0.67.1.
 
 ## Versions
 
