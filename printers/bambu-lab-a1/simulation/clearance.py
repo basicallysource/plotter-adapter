@@ -1,10 +1,9 @@
 """Real shapes against each other, wherever the program takes them: holder, adapter, pen, head, beam, frame, screen, bed, board.
 
-python clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]     (a page planned with --mount flat)
+python clearance.py PARTS page.gcode.3mf [thin|medium|thick]     (a page planned with --mount flat)
 
 PARTS: what cad/export.py writes: head/ (seen from the nozzle's tip) and bed/ (on the plate).
-PRINTER: a folder with a model of the A1 as STL (toolhead, frame, body, display, axis, buildplate, heatbed: Y up, Z to the front).
-The model is not in this repository: it is someone else's, measured on a real A1 to 0.2 mm by its maker.
+The printer is our own drawing of it, ../printer, which says how far each of its sizes may be off.
 """
 import sys
 from pathlib import Path
@@ -16,36 +15,22 @@ from machine import gcode_of, params
 from a1pen import Pen
 from a1pen.read import read
 
-NOZZLE = np.array([-2.23, 157.73, 8.2])  # its tip in the printer's model
-PLATE = 83.8                             # top of the steel plate in the model
-BED_X, BED_Y = 128.0, 129.5              # printer X and Y of the model's zero, from the plate's edges
+PRINTER = Path(__file__).resolve().parent.parent / "printer" / "stl"
+HEAD = ("head", "cover", "lever", "knob", "hotend", "ducts", "hub", "plug")      # its parts by what they move with, as in ../printer/a1.py
+BEAM, BED, FRAME = ("beam", "left-end", "right-end"), ("plate", "bed"), ("uprights", "base", "screen")
+CALLED = {"head": "head's body", "plate": "steel plate"}
 
 
-def shapes(ours, printer, setup, size):
+def shapes(ours, setup, size):
     load = lambda p: trimesh.load(p, force="mesh")
-
-    def model(name, moves_with):
-        m = load(Path(printer) / f"{name}.stl")
-        x, y, z = m.vertices.T
-        if moves_with == "beam":
-            m.vertices = np.stack([x + BED_X, NOZZLE[2] - z, y - NOZZLE[1]], 1)
-        elif moves_with == "bed":
-            m.vertices = np.stack([x + BED_X, BED_Y - z, y - PLATE], 1)
-        else:
-            m.vertices = np.stack([x + BED_X, NOZZLE[2] - z, y - PLATE], 1)
-        return m
-
+    printer = lambda names: {CALLED.get(n, n): load(PRINTER / f"{n}.stl") for n in names}
     x0, y0, x1, y1 = setup.lies
     ours = Path(ours)
-    tool = load(Path(printer) / "toolhead.stl")
-    x, y, z = tool.vertices.T
-    tool.vertices = np.stack([x - NOZZLE[0], NOZZLE[2] - z, y - NOZZLE[1]], 1)
-    head = {"holder": load(ours / "head/holder.stl"), "plate": load(ours / "head/plate.stl"), "head": tool}
+    head = {"holder": load(ours / "head/holder.stl"), "back plate": load(ours / "head/plate.stl"), **printer(HEAD)}
     pen = {"adapter": load(ours / f"head/adapter-{size}.stl"), "clamp screw": load(ours / "head/m5.stl"), "pen": load(ours / "head/pen.stl")}
     paper = trimesh.creation.box(bounds=[[x0, y0, setup.board], [x1, y1, setup.paper_top]])
-    bed = {"steel plate": model("buildplate", "bed"), "bed": model("heatbed", "bed"), "paper": paper, **{p.stem: load(p) for p in sorted((ours / "bed").glob("*.stl"))}}
-    frame = {n: model(n, "frame") for n in ("frame", "body", "display")}
-    return head, pen, bed, frame, {"beam": model("axis", "beam")}
+    bed = {**printer(BED), "paper": paper, **{p.stem: load(p) for p in sorted((ours / "bed").glob("*.stl"))}}
+    return head, pen, bed, printer(FRAME), printer(BEAM)
 
 
 def group(parts):
@@ -83,13 +68,13 @@ def poses(path):
 
 
 def main():
-    if len(sys.argv) < 4:
+    if len(sys.argv) < 3:
         sys.exit(__doc__)
-    ours, printer, page = sys.argv[1:4]
-    size = sys.argv[4] if len(sys.argv) > 4 else "medium"
+    ours, page = sys.argv[1:3]
+    size = sys.argv[3] if len(sys.argv) > 3 else "medium"
     setup = params(mount="flat").for_pen(Pen(barrel_mm=12.0))  # the plate and the pen in the shapes
-    head, pen, bed, frame, beam = shapes(ours, printer, setup, size)
-    our_side = {**{k: v for k, v in head.items() if k != "head"}, **pen}
+    head, pen, bed, frame, beam = shapes(ours, setup, size)
+    our_side = {"holder": head["holder"], "back plate": head["back plate"], **pen}
     load = {k: v for k, v in bed.items() if k not in ("steel plate", "bed")}  # what we put on the bed; the bed itself runs in the frame
     g_head, g_pen, g_ours, g_bed, g_load, g_frame, g_beam = map(group, (head, pen, our_side, bed, load, frame, beam))
 

@@ -14,6 +14,7 @@ printers/bambu-lab-a1/      everything that belongs to one printer
     stl/                    print files, lying as they print
     solidcraft/             the same parts as SolidCraft designs, made from the Python
   assembly/README.md        the assembly, step by step
+  printer/                  our own model of the printer, its sizes with their source and error
   simulation/               a pretend printer, ink, clearance, things that go wrong
   VERSIONS.md               what each released set of parts holds
 software/                   the planner and checker (Python package a1pen), for every printer
@@ -26,11 +27,12 @@ Another printer is another folder in `printers/` with the same files.
 ## Rules
 
 - **Never start a printer without a person beside it who said go.** Never home the height with a pen in the holder: the pen hangs below the nozzle and would be driven into the board.
-- **Sizes live in `params.json` and nowhere else.** The parts and the software read the same numbers, so a part that changes size changes both.
+- **Sizes live in `params.json` and nowhere else**, but for the printer's own, in `printer/sizes.json`. The parts and the software read the same numbers, so a part that changes size changes both.
 - **Every page goes through `check()` before it is written or sent.** A page it refuses is wrong; never loosen the check to get a page through.
 - **A part, a version and a variant name one geometry.** When a part's shape changes, bump its version with a message (`cad/versions.py bump PART major|minor|patch "why"`): major does not fit with the old one, minor fits but differs in a way you would want to know, patch is something nobody would notice. `cad/versions.py check` finds a change without a bump.
 - **A released set is a tag** such as `bambu-lab-a1-v1`, with the parts zip on its GitHub release and a line in `VERSIONS.md`. A tag never moves; a fix is the next version.
 - **Say what was tried.** Written on a real printer, simulated, or only drawn are three different things, and each page here says which one it is.
-- Pictures are linked, never committed. Generated files are not committed, except `cad/stl/` and `cad/solidcraft/`.
+- Pictures are linked, never committed. Generated files are not committed, except `cad/stl/`, `cad/solidcraft/` and the printer's `stl/`, `a1.step` and `a1.json`.
+- CadQuery, SolidCraft and trimesh never go into one Python process: two versions of OpenCASCADE in it can crash it. Pass files between runs.
 - Docs change in the same commit as what they describe. American spelling.
 - Something wrong outside your task goes in an issue: what you tried, what happened, and what would have helped.
