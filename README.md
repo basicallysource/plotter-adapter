@@ -2,13 +2,13 @@
 
 Turn a 3D printer into a pen plotter. Made for the Bambu Lab A1.
 
-![A felt tip pen in a white printed holder, drawing on paper on a Bambu Lab A1](https://assets.basically.website/web/plotter-adapter-cover-full-2b70e0187ea4.jpg)
+![Left: a sunset drawn by a Bambu Lab A1 with a pen in the printed holder. Right: a rendering of the holder and the paper board](https://assets.basically.website/web/plotter-adapter-cover-side-by-side-full-e2872b057ccf.jpg)
 
 A printed holder puts your pen on the print head, with spring loaded suspension printed right into it. A printed board holds the paper on the bed. The app, Plotter Slicer, turns a letter, a form or a drawing into pen strokes, checks that nothing gets hit, and sends them to the printer.
 
 | The file | On paper |
 | --- | --- |
-| ![A line drawing with labels](https://assets.basically.website/web/plotter-adapter-drawing-file-full-99dcf95fb199.jpg) | ![The same drawing, half done, under the pen](https://assets.basically.website/web/plotter-adapter-drawing-paper-full-dbc31e8e7cbc.jpg) |
+| ![A line drawing with labels](https://assets.basically.website/web/plotter-adapter-drawing-file-full-99dcf95fb199.jpg) | ![The same drawing, on paper](https://assets.basically.website/web/plotter-adapter-finished-sheet-full-d67ccd75bd3b.jpg) |
 
 ## Build one
 
