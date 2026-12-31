@@ -249,8 +249,57 @@
   "head_deep": 3.3
  },
  "clip_on_plate": {
-  "_about": "The older plate, which clips on behind the cover: the holder touches the cover's face.",
-  "forward": 0.0
+  "_about": "The back plate that hangs in place of the front cover: two tabs hook over the head's top, two latches snap in below. The holder touches its face, so it sits where the cover's face was. Its screws are where `plate` has them.",
+  "forward": 0.0,
+  "size": [
+   53.0,
+   74.0
+  ],
+  "corner": 3.75,
+  "floor": 4.0,
+  "rim": 1.5,
+  "rim_height": 5.8,
+  "rib": [
+   16.9,
+   18.9,
+   2.0
+  ],
+  "tabs": {
+   "at_x": 13.65,
+   "width": 4.0,
+   "past_rim": 2.0,
+   "hook": 0.8,
+   "hook_from": 0.6
+  },
+  "gear_window": {
+   "at": [
+    6.15,
+    2.93
+   ],
+   "d": 23.0
+  },
+  "screw_hole": 3.4,
+  "head_d": 6.4,
+  "head_deep": 1.9,
+  "latch": {
+   "_about": "two separate clips, printed flat, put in from the front. Three print lines thick. No wider: right of x 15.5 the head's edge steps down",
+   "at_x": [
+    -11.05,
+    12.25
+   ],
+   "width": 5.4,
+   "inner_y": -15.3,
+   "thick": 1.22,
+   "past_rim": 2.1,
+   "hook": 0.45,
+   "hook_from": 0.95,
+   "flange": [
+    1.2,
+    6.0
+   ],
+   "play": 0.15,
+   "room": 1.1
+  }
  },
  "holder": {
   "x": [
@@ -601,6 +650,28 @@
    "x": [
     -28.0,
     28.0
+   ]
+  }
+ },
+ "screws": {
+  "_about": "Socket head screws, all cutting their own thread in the print. length: what fits everywhere; for M5, from and to. cad/check.py measures it.",
+  "m3": {
+   "d": 3.0,
+   "head_d": 5.6,
+   "head_high": 3.0,
+   "key": 2.9,
+   "length": [
+    8.0
+   ]
+  },
+  "m5": {
+   "d": 4.9,
+   "head_d": 8.5,
+   "head_high": 5.0,
+   "key": 4.6,
+   "length": [
+    16.0,
+    20.0
    ]
   }
  },
