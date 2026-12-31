@@ -1,30 +1,37 @@
-# A pen for the Bambu Lab A1
+# Plotter Adapter
 
-<!-- human -->
-A holder on the A1's own front cover (a flat plate taped to its face, the holder screwed to that), a board for a sheet of letter paper, and software that writes letters, forms and drawings with any pen.
+Turn a 3D printer into a pen plotter. Made for the Bambu Lab A1.
 
-## Writing a page
+![A felt tip pen in a white printed holder, drawing on paper on a Bambu Lab A1](https://assets.basically.website/web/plotter-adapter-cover-full-2b70e0187ea4.jpg)
 
-1. Plate on the printer, board on the plate, card and paper on the board, clips on. Holder on the head, **no pen in it**.
-2. Turn a page into a file: `python -m a1pen write letter.txt --out letter.gcode.3mf` in `software/`. It says how long it takes, and refuses if anything could be hit.
-3. Run the file on the printer like any print, with the filament unit, timelapse and bed leveling off, at standard speed.
-4. The head lifts and waits 20 seconds. If a pen is still in, take it out now. Then the printer finds its corners.
-5. The head comes to the front right and waits two minutes. Slot the pen in until it stops, and take your hands away.
-6. It draws a small zigzag in the margin and waits 45 seconds. If the line is solid, do nothing. If not, stop the print.
-7. It writes. At the end the bed comes forward: take the pen out first, then the page.
+A printed holder puts your pen on the print head, with spring loaded suspension printed right into it. A printed board holds the paper on the bed. The software turns a letter, a form or a drawing into a page, checks that nothing gets hit, and sends it to the printer.
 
-**Another page with the same pen:** leave the pen in and change the sheet without pushing the head or the bed. The motors stay on and hold the place, so the next page starts at once, without homing. The app offers it ("Same pen, next page") as long as nothing else happened to the printer; if you are not sure, let it home with the pen out.
+| The file | On paper |
+| --- | --- |
+| ![A line drawing with labels](https://assets.basically.website/web/plotter-adapter-drawing-file-full-99dcf95fb199.jpg) | ![The same drawing, half done, under the pen](https://assets.basically.website/web/plotter-adapter-drawing-paper-full-dbc31e8e7cbc.jpg) |
 
-**A time-lapse:** the app makes one of every page with the printer's own camera. The pen stops now and then for a picture, which makes a page up to a quarter longer. A switch under Options turns it off.
+## Build one
 
-**If you stop it or the power goes:** lift the head on the printer's screen, take the pen out, and answer No if it offers to go on. The page can go on from any stroke with `--start-at`, as long as the paper has not moved.
+**[Download the parts](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)** (STL, STEP and SolidCraft), print them, then follow the **[assembly, step by step](printers/bambu-lab-a1/assembly/README.md)**.
 
-**Several colors:** each color in the drawing is a pen. When one is done the head comes to the front right and waits two minutes: swap the pen, and it goes on. Try `software/examples/hills.svg` with an orange, a blue and a green felt tip.
+![Every printed part, side by side, with its name](https://assets.basically.website/web/plotter-adapter-parts-full-7b0f20c01b7f.jpg)
 
-**What a pen can do:** write the page `pens` with up to six of them. Its lines show how wide each one writes, how fast it stays clean, how small its letters can be and whether it blots.
+![The holder on the printer, with a pen in it and paper on the board](https://assets.basically.website/web/plotter-adapter-hero-full-a31d7af62aae.jpg)
 
-**The first time with a new pen:** write the test page `corners`, measure how far the frame is from the paper's edges (it should be 25 mm), and write the page `heights` to find how low the pen hangs. If its line skips, give it more press, 0.2 mm at a time: a felt tip needed 2.6 to 2.8 mm.
-<!-- /human -->
+The pen hangs on two thin printed blades that bend, so it presses on the paper like on a spring:
 
-- `params.json`: every size, shared by the parts and the software.
-- `software/`: pages to files. `simulation/`: a pretend printer that runs them. `app/`: the same with a screen. `cad/`, `print/`: the parts.
+![The pen in the air, and on the paper with the blades bent](https://assets.basically.website/web/plotter-adapter-suspension-full-7e3dd1b9add9.jpg)
+
+It holds pens from 7 to 18.5 mm thick. The [CAD](printers/bambu-lab-a1/cad/README.md) is Python, with every size in one file.
+
+## Draw something
+
+<img src="https://assets.basically.website/web/plotter-adapter-sunset-timelapse-ab29482d2ce7.webp" alt="Time-lapse of a sunset being drawn" width="420">
+
+![The app, halfway through drawing a wave](https://assets.basically.website/web/plotter-adapter-app-writing-full-1b43dcfd87e3.jpg)
+
+[Set up the software](software/README.md), or point your AI agent at [docs/for-agents.md](docs/for-agents.md) and tell it what to draw.
+
+## Where it stands
+
+It drew its first pages on December 31, 2026. Two things need work: [the holder does not mount well to the head](https://github.com/basicallysource/plotter-adapter/issues/1), and [the paper board drifts on the bed](https://github.com/basicallysource/plotter-adapter/issues/2).
