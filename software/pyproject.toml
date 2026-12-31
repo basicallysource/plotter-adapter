@@ -1,0 +1,13 @@
+[project]
+name = "a1pen"
+version = "0.1.0"
+description = "Letters, forms and drawings as pen strokes for a Bambu Lab A1"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pillow", "pymupdf", "scikit-image", "scipy", "svgelements"]
+
+[tool.setuptools]
+packages = ["a1pen", "a1pen.sources"]
+package-data = { a1pen = ["placeholder.json", "sources/fonts/*"] }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

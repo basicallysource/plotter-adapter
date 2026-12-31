@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+node_modules/
+dist/
+out/
+.DS_Store
+AGENTS.local.md
+docs.local/

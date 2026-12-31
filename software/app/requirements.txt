@@ -1,0 +1,9 @@
+aiohttp>=3.9
+paho-mqtt>=2.0
+numpy
+scipy
+pymupdf
+svgelements
+pillow
+scikit-image
+av

@@ -1,0 +1,17 @@
+{
+  "note": "Stands in for whatever a1-pen/params.json does not say yet. Bed mm, heights above the bare plate.",
+  "pen": {"dx": 7.6, "dy": -37.6, "tip_below_nozzle": 10.6, "float": 4.1, "press": {"ballpoint": 2.4, "gel": 1.2, "felt tip": 2.6, "marker": 2.6}, "radius_low": 3},
+  "sheet": {"x": [20.05, 235.95], "y": [-48.5, 230.9], "thickness": 0.1},
+  "board": {"thickness": 8, "backing": 0.35, "box": [19, -51, 237, 234.3]},
+  "clamps": [
+    {"name": "left rail", "box": [16, -15.7, 23.1, 234.3], "top": 10.5},
+    {"name": "right rail", "box": [233.4, -15.7, 240, 234.3], "top": 10.5},
+    {"name": "back rail", "box": [16, 228, 240, 237.3], "top": 10.5},
+    {"name": "front clip", "box": [28, -62, 64, -41.5], "top": 10.8},
+    {"name": "front clip", "box": [110, -62, 146, -41.5], "top": 10.8},
+    {"name": "front clip", "box": [192, -62, 228, -41.5], "top": 10.8},
+    {"name": "hook", "box": [74, 234.3, 85, 260.6], "top": 8},
+    {"name": "hook", "box": [171, 234.3, 182, 260.6], "top": 8}
+  ],
+  "holder": {"box": [-29, -80, 29, 0], "bottom_above_nozzle": 15}
+}

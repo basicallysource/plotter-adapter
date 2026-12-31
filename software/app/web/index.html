@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen Printer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='white'/><path d='M7 21c4-12 7-12 6-4s2 6 5 0 5-6 7-2' fill='none' stroke='%231f3a93' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="waiting">
+
+<main class="stage" id="stage">
+  <canvas id="back"></canvas>
+  <canvas id="ink"></canvas>
+  <canvas id="front"></canvas>
+  <div class="grip"></div>
+
+  <div class="empty" id="empty">
+    <p class="empty-title">Drop a page here</p>
+    <p class="quiet">PDF, SVG or text</p>
+    <div class="row center">
+      <button class="button" id="choose">Choose a file</button>
+      <button class="button" id="write">Write a letter</button>
+    </div>
+  </div>
+
+  <div class="tools" id="tools">
+    <div class="segments" id="views" role="radiogroup" aria-label="View">
+      <button role="radio" data-view="page" aria-checked="true">Page</button>
+      <button role="radio" data-view="close">Close up</button>
+      <button role="radio" data-view="printer">Printer</button>
+    </div>
+    <button class="button" id="preview" title="Watch it before it is written">Preview</button>
+    <button class="button" id="film" title="Only the drawing (F)">Full view</button>
+  </div>
+
+  <div class="film" id="film-words" hidden>
+    <span class="film-time" id="film-time"></span>
+    <button class="button" id="film-close">Close</button>
+    <div class="film-bar"><i id="film-bar"></i></div>
+  </div>
+</main>
+
+<aside class="panel" id="panel">
+  <header class="printer">
+    <i class="dot" id="printer-dot"></i>
+    <span id="printer-name"></span>
+    <span class="quiet" id="printer-state"></span>
+    <button class="button small" id="options">Options</button>
+  </header>
+
+  <section class="body" id="setup">
+    <div class="scroll">
+      <div class="title">
+        <h1 id="name">New page</h1>
+        <button class="button small" id="replace" title="Put another file on the page">Replace</button>
+        <button class="button small" id="remove" title="Empty the page">Clear</button>
+      </div>
+
+      <div class="group" id="letter" hidden>
+        <textarea id="text" rows="7" spellcheck="false" placeholder="Dear…"></textarea>
+        <label class="line"><span>Handwriting</span><select id="hand"></select></label>
+        <label class="line"><span>Letters</span><input type="range" id="letter-size" min="1.4" max="5" step="0.1"><output id="letter-size-out"></output></label>
+      </div>
+
+      <div class="group" id="place">
+        <div class="line" id="sheet-line" hidden>
+          <span>Page</span>
+          <button class="button small" id="sheet-back" aria-label="Page before">‹</button>
+          <output id="sheet-out"></output>
+          <button class="button small" id="sheet-on" aria-label="Next page">›</button>
+        </div>
+        <label class="line"><span>Size</span><input type="range" id="size" min="-2" max="2" step="0.01"><output id="size-out"></output></label>
+        <div class="line"><span>Turn</span>
+          <button class="button small" id="turn-left">Left</button><button class="button small" id="turn-right">Right</button><output id="turn-out"></output></div>
+        <div class="line"><span>Place</span>
+          <button class="button small" id="fit">Fit</button><button class="button small" id="reset">Reset</button></div>
+      </div>
+
+      <div class="group">
+        <div class="heading"><h2 id="pens-title">Pen</h2><button class="button small" id="mine" title="Add your own, and test them">My pens</button></div>
+        <div id="pens"></div>
+      </div>
+
+      <div class="group">
+        <label class="line check" title="Runs the whole page 20 mm above the paper"><span>Rehearse in the air</span><input type="checkbox" id="rehearsal"></label>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p class="big"><span id="time">–</span><small id="swaps"></small></p>
+      <p class="note" id="setup-note"></p>
+      <div class="segments wide" id="speeds" role="radiogroup" aria-label="Speed">
+        <button role="radio" data-speed="careful">Careful</button>
+        <button role="radio" data-speed="normal">Normal</button>
+        <button role="radio" data-speed="fast">Fast</button>
+      </div>
+      <div class="pair">
+        <button class="button" id="save" title="For a card, without the network">Save file</button>
+        <button class="button primary" id="begin">Get ready</button>
+      </div>
+      <button class="button primary" id="next" title="The printer still knows where it is: it writes without homing" hidden>Same pen, next page</button>
+    </footer>
+  </section>
+
+  <section class="body" id="run" hidden>
+    <div class="scroll">
+      <div class="title"><h1 id="run-name"></h1></div>
+      <ol class="steps" id="steps"></ol>
+      <section class="lapse" id="lapse" hidden>
+        <video id="lapse-film" muted autoplay playsinline controls></video>
+        <div class="line"><span id="lapse-words"></span><button class="button small" id="lapse-show">Show in Finder</button></div>
+      </section>
+    </div>
+    <footer class="foot tall">
+      <h2 class="ask" id="now-title"></h2>
+      <div class="ask-text"><p id="now-text"></p><div id="now-pens"></div></div>
+      <p class="big" id="now-big"></p>
+      <div class="track">
+        <div class="bar" id="bar"><i></i></div>
+        <input type="range" id="written" min="0" max="1" step="1" aria-label="Written up to here">
+      </div>
+      <p class="note" id="run-note"></p>
+      <div class="pair">
+        <button class="button" id="second"></button>
+        <button class="button primary" id="first"></button>
+      </div>
+    </footer>
+  </section>
+</aside>
+
+<dialog class="sheet" id="printer-sheet">
+  <h2>Printer</h2>
+  <div id="printers" role="radiogroup" aria-label="Printer"></div>
+  <div class="about" id="about-practice">
+    <div class="line"><span>Runs</span>
+      <div class="segments" id="paces" role="radiogroup" aria-label="How fast it runs">
+        <button role="radio" data-pace="1">1×</button><button role="radio" data-pace="5">5×</button><button role="radio" data-pace="20">20×</button>
+      </div></div>
+    <div class="line"><span>Try</span>
+      <button class="button small" id="try-cut">Lose the link</button><button class="button small" id="try-off">Switch it off</button><button class="button small" id="try-fault">Fault</button></div>
+  </div>
+  <div class="about" id="about-printer">
+    <label class="line"><span>Address</span><input type="text" id="host" spellcheck="false" autocomplete="off"></label>
+    <label class="line"><span>Access code</span><input type="password" id="code" spellcheck="false" autocomplete="off"></label>
+    <p class="about-text" id="about-text"></p>
+  </div>
+  <div class="line"><span>Holder on</span>
+    <div class="segments" id="mounts" role="radiogroup" aria-label="What the holder is screwed to">
+      <button role="radio" data-mount="clip-on">Clip-on plate</button><button role="radio" data-mount="flat">Flat plate, taped</button>
+    </div></div>
+  <div class="line" title="The page stops now and then for a picture by the printer’s own camera, and takes up to a quarter longer"><span>Time-lapse of every page</span>
+    <button class="button small" id="films">Show them</button><input type="checkbox" id="filming" aria-label="Time-lapse of every page"></div>
+  <form method="dialog" class="row"><button class="button">Close</button><button type="button" class="button primary" id="connect">Connect</button></form>
+</dialog>
+
+<dialog class="sheet" id="save-sheet">
+  <h2>Save file</h2>
+  <ol class="plain" id="save-steps"></ol>
+  <p class="quiet">From a card nobody is asked: it goes on by itself. Stop is on the printer’s screen.</p>
+  <form method="dialog" class="row"><button class="button">Cancel</button><a class="button primary" id="save-go" href="/api/file" download>Save</a></form>
+</dialog>
+
+<dialog class="sheet" id="quit-sheet">
+  <h2>Quit now?</h2>
+  <p class="quiet">The printer still waits for you on this page. Only this window can stop it if nobody is there.</p>
+  <form method="dialog" class="row">
+    <button class="button">Cancel</button><button class="button" id="quit-go">Quit</button><button class="button primary" id="quit-stop">Stop and quit</button>
+  </form>
+</dialog>
+
+<dialog class="sheet wide" id="pens-sheet">
+  <h2>My pens</h2>
+  <div class="list" id="all-pens"></div>
+  <form method="dialog" class="row"><button class="button">Close</button><button type="button" class="button" id="pen-add">Add a pen</button><button type="button" class="button primary" id="tests">Test pens</button></form>
+</dialog>
+
+<dialog class="sheet wide" id="pen-sheet">
+  <h2 id="pen-title"></h2>
+  <label class="line"><span>Name</span><input type="text" id="pen-name" maxlength="40" spellcheck="false" autocomplete="off" placeholder="What is written on it"></label>
+  <div class="line"><span>Kind</span><div class="segments" id="kinds" role="radiogroup" aria-label="Kind"></div></div>
+  <div class="line"><span>Color</span><div class="inks" id="inks"><input type="color" id="own-color" title="Another color" aria-label="Another color"></div></div>
+  <div class="line"><span>Thickness</span><div class="segments" id="adapters" role="radiogroup" aria-label="Which adapter it sits in"></div><input type="number" id="barrel" min="7" max="18.5" step="0.1"><small>mm</small></div>
+  <label class="line" title="How far it is pushed up while it writes. A line that skips needs more"><span>Press</span><input type="number" id="press" step="0.1"><small>mm</small></label>
+  <div class="line" id="tip-line"><span>Tip</span><button type="button" class="button small" id="measure" title="If it writes a little beside where it should">Measure where it is</button></div>
+  <div class="facts">
+    <div><span>Line</span><b id="fact-width"></b></div><div><span>Up to</span><b id="fact-speed"></b></div><div><span>Letters from</span><b id="fact-letters"></b></div>
+    <p class="quiet" id="fact-from"></p>
+  </div>
+  <div class="row"><button class="button" id="pen-back">Back</button><button class="button" id="pen-remove">Remove</button><button class="button primary" id="pen-save">Save</button></div>
+</dialog>
+
+<dialog class="sheet wide" id="tests-sheet">
+  <h2>Test pens</h2>
+  <p class="quiet">A strip for each pen on a spare sheet. Put each pen in an adapter of its own first: a swap has two minutes.</p>
+  <div class="list" id="tried" role="group" aria-label="Pens to test"></div>
+  <div class="row"><button class="button" id="tests-back">Back</button><button class="button" id="tests-read">Read the last page</button><button class="button primary" id="tests-go"></button></div>
+</dialog>
+
+<dialog class="sheet reading" id="read-sheet">
+  <div class="read-pen" id="read-pen"></div>
+  <p class="ask" id="read-question"></p>
+  <div class="picture" id="read-picture"></div>
+  <div class="segments wide" id="read-choices" role="radiogroup" aria-label="What the paper shows"></div>
+  <p class="note" id="read-means"></p>
+  <div class="row"><button class="button" id="read-back">Back</button><button class="button primary" id="read-next">Next</button></div>
+</dialog>
+
+<dialog class="sheet" id="measure-sheet">
+  <form method="dialog">
+    <h2 id="measure-name"></h2>
+    <div class="line part"><span>Corners page</span><button type="button" class="button small" data-test="corners">Open</button></div>
+    <label class="line"><span>Frame from left</span><input type="number" id="left" min="10" max="40" step="0.1"><small>mm</small></label>
+    <label class="line"><span>Frame from top</span><input type="number" id="top" min="10" max="40" step="0.1"><small>mm</small></label>
+    <div class="line part"><span>Heights page</span><button type="button" class="button small" data-test="heights">Open</button></div>
+    <label class="line"><span>Highest line</span><input type="number" id="highest" min="-3" max="3" step="0.1"><small>mm</small></label>
+    <div class="row"><button type="button" class="button" id="measure-back">Back</button><button type="button" class="button primary" id="measure-save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="pause-sheet">
+  <h2>Pause?</h2>
+  <p class="quiet">The printer parks its head at the far left. Nobody has seen yet that the holder fits there.</p>
+  <form method="dialog" class="row">
+    <button class="button">Cancel</button><button class="button" id="pause-stop">Stop instead</button><button class="button" id="pause-go">Pause anyway</button>
+  </form>
+</dialog>
+
+<input type="file" id="file" accept=".pdf,.svg,.txt,.md" hidden>
+<p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>
