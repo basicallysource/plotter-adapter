@@ -30,5 +30,5 @@ Every color and size is a token in `web/css/tokens.css`, light and dark. Add one
 - **Every overlay has a visible way out**, and Escape.
 - **Movement** only when it shows something: the way from one view of the sheet to another (0.7 s), and the machine itself.
 
-Look at every change in the app's own window (`PEN_PRINTER_HIDDEN=1` draws it without showing it) at 1440 x 900 and at its
+Look at every change in the app's own window (`PLOTTER_SLICER_HIDDEN=1` draws it without showing it) at 1440 x 900 and at its
 smallest, 860 x 640, light and dark, with a long letter, a page out of reach, three colors, no link, and a stop.

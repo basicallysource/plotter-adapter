@@ -164,7 +164,7 @@ export function drawPrinters({ printer, run, lapse }, picked, pick, asksForNetwo
   setText("about-text", linked ? "Linked."
     : wrong === "code" ? "Wrong access code. It is on the printer’s own screen: Settings, LAN Only."
       : wrong === "full" ? "It is there but takes no connection. Too many may be open: close Bambu Studio, or use Save file."
-        : wrong === "unreachable" ? `Can’t reach it. Is it on, and on this Wi-Fi?${asksForNetwork ? " If you pressed Don’t Allow: System Settings, Privacy & Security, Local Network, turn on Pen Printer." : ""}`
+        : wrong === "unreachable" ? `Can’t reach it. Is it on, and on this Wi-Fi?${asksForNetwork ? " If you pressed Don’t Allow: System Settings, Privacy & Security, Local Network, turn on Plotter Slicer." : ""}`
           : !p.coded && !$("code").value ? "The access code is on the printer’s own screen: Settings, LAN Only. It is asked once."
             : asked ? "If macOS asks about “devices on local networks”, press Allow, the button on the right. It links by itself then."
               : chosen ? "Connecting…"

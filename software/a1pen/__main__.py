@@ -5,6 +5,7 @@ import time
 from dataclasses import replace
 
 from . import MOUNTS, PENS, SPEEDS, check, fit, load, notes, package, params, plan
+from .params import MOUNT
 
 
 def main():
@@ -19,7 +20,7 @@ def main():
     p.add_argument("--air", type=float, default=0.0, help="write this many mm above the paper: a first try")
     p.add_argument("--homed", action="store_true", help="the page before this one is done, nothing has moved since, and its pen is still in: write without homing")
     p.add_argument("--photos", type=lambda n: n if n == "auto" else int(n), help="stop this many times for a picture by the printer's camera, or auto")
-    p.add_argument("--mount", default="flat", choices=list(MOUNTS), help="what the holder is screwed to")
+    p.add_argument("--mount", default=MOUNT, choices=list(MOUNTS), help="what the holder is screwed to: the plate that clips on (the default), or the flat one taped to the cover")
     p.add_argument("--params", help="another params.json")
     p.add_argument("--set", action="append", default=[], metavar="NAME=VALUE", help="an option of the source, such as hand=print or size_mm=2.6")
     a = p.parse_args()

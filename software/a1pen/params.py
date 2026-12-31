@@ -12,7 +12,8 @@ HERE = Path(__file__).parent
 SHARED = HERE.parents[1] / "printers" / "bambu-lab-a1" / "params.json"  # the one printer there is so far
 MAX_DRAW = 250.0  # mm/s: the fastest any line may be drawn, half of what the printer moves at
 STILL = 4  # s it stands still for a picture: the A1's camera sends one every 2.8 s or so, now and then only after 5
-MOUNTS = {"flat": "plate", "clip-on": "clip_on_plate"}  # what the holder is screwed to, and where params.json has it
+MOUNTS = {"clip-on": "clip_on_plate", "flat": "plate"}  # what the holder is screwed to, and where params.json has it
+MOUNT = "clip-on"  # unless told: the one the first real pages were drawn with
 
 
 @dataclass(frozen=True)
@@ -136,7 +137,7 @@ class Params:
         return [self._rect_on_sheet(b.x0, b.y0, b.x1, b.y1) for b in (c.grown(self.pen_radius) for c in self.clamps)]
 
 
-def params(path=None, mount="flat"):
+def params(path=None, mount=MOUNT):
     """The shared numbers, for a holder on this mount (one of MOUNTS); what the design has not settled yet comes from placeholder.json and is listed in .guessed."""
     path = Path(path or os.environ.get("A1PEN_PARAMS") or (SHARED if SHARED.exists() else HERE / "placeholder.json"))
     d, back = json.loads(path.read_text()), json.loads((HERE / "placeholder.json").read_text())

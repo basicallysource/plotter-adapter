@@ -1,6 +1,6 @@
 """Real shapes against each other, wherever the program takes them: holder, adapter, pen, head, beam, frame, screen, bed, board.
 
-python clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]
+python clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]     (a page planned with --mount flat)
 
 PARTS: what cad/export.py writes: head/ (seen from the nozzle's tip) and bed/ (on the plate).
 PRINTER: a folder with a model of the A1 as STL (toolhead, frame, body, display, axis, buildplate, heatbed: Y up, Z to the front).
@@ -87,7 +87,7 @@ def main():
         sys.exit(__doc__)
     ours, printer, page = sys.argv[1:4]
     size = sys.argv[4] if len(sys.argv) > 4 else "medium"
-    setup = params().for_pen(Pen(barrel_mm=12.0))  # the pen in the shapes
+    setup = params(mount="flat").for_pen(Pen(barrel_mm=12.0))  # the plate and the pen in the shapes
     head, pen, bed, frame, beam = shapes(ours, printer, setup, size)
     our_side = {**{k: v for k, v in head.items() if k != "head"}, **pen}
     load = {k: v for k, v in bed.items() if k not in ("steel plate", "bed")}  # what we put on the bed; the bed itself runs in the frame

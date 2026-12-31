@@ -12,10 +12,10 @@ import { fileURLToPath } from "node:url";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, screen, session } from "electron";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const PYTHON = process.env.PEN_PRINTER_PYTHON || "/opt/homebrew/opt/python@3.11/libexec/bin/python";
+const PYTHON = process.env.PLOTTER_SLICER_PYTHON || "/opt/homebrew/opt/python@3.11/libexec/bin/python";
 const APP = app.isPackaged ? join(process.resourcesPath, "plotter-adapter", "software", "app") : dirname(HERE);
-const FOLDER = process.env.PEN_PRINTER_FOLDER || join(app.getPath("appData"), "Pen Printer");
-const HIDDEN = !!process.env.PEN_PRINTER_HIDDEN; // for tests: drawn, but never on the screen
+const FOLDER = process.env.PLOTTER_SLICER_FOLDER || join(app.getPath("appData"), "Plotter Slicer");
+const HIDDEN = !!process.env.PLOTTER_SLICER_HIDDEN; // for tests: drawn, but never on the screen
 const BEHIND = process.argv.includes("--behind"); // an update opens it again: not in front of what the person is doing now
 const LOG = join(FOLDER, "app.log");
 const PLACE = join(FOLDER, "window.json");
@@ -29,7 +29,7 @@ let quitting = false;
 
 mkdirSync(FOLDER, { recursive: true, mode: 0o700 });
 app.setPath("userData", join(FOLDER, "window"));
-app.setName("Pen Printer");
+app.setName("Plotter Slicer");
 // Nothing here is worth a place in the keychain, and asking for one shows a question.
 app.commandLine.appendSwitch("use-mock-keychain");
 if (HIDDEN) app.dock?.hide();
@@ -90,7 +90,7 @@ function trouble({ error, missing }) {
   const [title, text, line] = missing
     ? ["A package is missing", "Paste this into Terminal, then try again.", `${PYTHON} -m pip install ${missing.join(" ")}`]
     : error === "ENOENT"
-      ? ["Python is missing", "Pen Printer needs Python 3.11. With Homebrew, paste this into Terminal, then try again.", "brew install python@3.11"]
+      ? ["Python is missing", "Plotter Slicer needs Python 3.11. With Homebrew, paste this into Terminal, then try again.", "brew install python@3.11"]
       : ["The app didn’t start", "What it said last:", lastWords()];
   origin = "";
   win.loadFile(join(HERE, "trouble.html"), { query: { title, text, line } });
@@ -114,7 +114,7 @@ function window() {
   if (HIDDEN) view().on("will-download", (_event, item) => item.setSavePath(join(FOLDER, item.getFilename())));
   win = new BrowserWindow({
     width: 1280, height: 840, ...place(), minWidth: 860, minHeight: 640,
-    show: false, title: "Pen Printer",
+    show: false, title: "Plotter Slicer",
     titleBarStyle: "hidden", trafficLightPosition: { x: 16, y: 16 },
     backgroundColor: nativeTheme.shouldUseDarkColors ? "#17181a" : "#e6e7ea",
     webPreferences: {
@@ -173,7 +173,7 @@ async function choose() {
 function menu() {
   const see = (label, what, accelerator) => ({ label, accelerator, click: () => tell(what) });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: "Pen Printer", submenu: [
+    { label: "Plotter Slicer", submenu: [
       { role: "about" }, { type: "separator" }, { role: "hide" }, { role: "hideOthers" }, { role: "unhide" }, { type: "separator" }, { role: "quit" }] },
     { label: "File", submenu: [
       { label: "Open…", accelerator: "Command+O", click: choose }, see("Save File…", "save", "Command+S"), { type: "separator" }, { role: "close" }] },

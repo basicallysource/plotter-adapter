@@ -1,8 +1,8 @@
 {
-  "name": "pen-printer",
-  "productName": "Pen Printer",
+  "name": "plotter-slicer",
+  "productName": "Plotter Slicer",
   "version": "1.0.0",
-  "description": "Puts a page on the sheet and shows the printer writing it.",
+  "description": "Plotter Slicer turns a letter, a form or a drawing into pen strokes for your printer, checks them, and sends them.",
   "private": true,
   "type": "module",
   "main": "main.js",

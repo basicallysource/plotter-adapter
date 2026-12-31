@@ -1,39 +1,26 @@
 # The app: put a page on the sheet, watch the printer write it
 
-<!-- human -->
-Drop in a PDF, a drawing or a text, or type a letter. You see it on the sheet exactly as the pen will write it, and how long it takes. "Get ready" walks you through the board, the pen and a test line, in the one order that is safe. Then the page inks in on the screen in step with the machine.
+Plotter Slicer turns a letter, a form or a drawing into pen strokes for your printer, checks them, and sends them. This page is how the app works inside. To install it and write a page, see [software/README.md](../README.md).
 
-A drawing in several colors is written pen by pen: it says when to swap, and which pen goes in. Your own pens go on a list, and a test page finds out how thick, how fast and how small each one writes.
-
-Without a printer it practices: everything works the same against a printer that is not there, at one, five or twenty times the speed.
-<!-- /human -->
-
-It is a Mac app, "Pen Printer". One command builds it and puts it into /Applications, in place of an older one:
-
-```sh
-cd a1-pen/app/electron
-npm install && node node_modules/electron/install.js    # once
-npm run install-app
-```
-
-It refuses while a page is being written. The installed app carries its own copy of the engine and `params.json`, so a change
-of either needs this again. It needs Python 3.11 from Homebrew with the packages in `requirements.txt`; if one is missing, its
+It is a Mac app, built by `npm run install-app` in `software/app/electron`, which also takes the place of an older one. It
+refuses while a page is being written. The installed app carries its own copy of the engine and of the printer's `params.json`, so a change
+of either needs this again. It runs on Python 3.11 from Homebrew with the packages in `requirements.txt`; if one is missing, its
 window says which and how to get it.
 
 To work on it, without building anything:
 
 ```sh
-pip install -r a1-pen/app/requirements.txt
-python a1-pen/app                                       # then open the address it prints
-cd a1-pen/app/electron && npm start                     # the same in its own window
-cd a1-pen/app && python -m pytest -q tests
+cd software
+uv run --with-requirements app/requirements.txt python app                # then open the address it prints
+cd app && uv run --with-requirements requirements.txt --with pytest python -m pytest -q tests     # about three minutes
+cd electron && npm start                                                  # its own window, with Homebrew's Python
 ```
 
 It listens on 127.0.0.1 only and refuses requests from other websites; started by its window, from anyone else at all.
 
 ## Its folder
 
-All that is this computer's own is in `~/Library/Application Support/Pen Printer` (for `python a1-pen/app`: `a1-pen/app/local`,
+All that is this computer's own is in `~/Library/Application Support/Plotter Slicer` (for `python app`: `software/app/local`,
 which git ignores; `--folder` picks another). Installing never touches it.
 
 | file | what |
@@ -56,7 +43,7 @@ A full-size A1 with LAN Only and Developer Mode on. `printers.json` lists them, 
 ```
 
 The app offers them by name under Options, and practices until one is chosen. An entry without a code is asked for it once;
-the codes are never logged and never reach the window. The first time, macOS asks whether Pen Printer may "find devices on
+the codes are never logged and never reach the window. The first time, macOS asks whether Plotter Slicer may "find devices on
 local networks", with Don't Allow as the marked button. It has to be Allow; after a No the switch is in System Settings,
 Privacy & Security, Local Network. A No held when the app was built again; an Allow should too, which nobody has tried.
 
@@ -112,7 +99,7 @@ line when the page is done. A page for a card and a rehearsal have no stops.
 | `penapp/timeline.py`, `follow.py` | what second of the program each mark stands for, and where the machine is now |
 | `penapp/printer/` | the real protocol: `link.py` (MQTT), `files.py` (FTP in TLS), `camera.py` (pictures in TLS), `report.py` (its state, folded from partial messages) |
 | `penapp/practice/` | the printer that is not there: a broker, a card, a camera, and a machine that runs the file line by line and notes what would have broken |
-| `penapp/engine.py` | the one place that imports `a1-pen/software` |
+| `penapp/engine.py` | the one place that imports the planner, `software/a1pen` |
 | `web/` | the window: plain modules, no build. `ink.js` draws every piece of ink on the graphics card |
 | `electron/` | its own window: `main.js` starts the server, hands it a new key each time, shows it and ends it; `build.mjs` builds and installs |
 | `tests/alone.py` | the practice printer in a process of its own, to close and open the app while it writes |

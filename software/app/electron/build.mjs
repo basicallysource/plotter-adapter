@@ -1,11 +1,11 @@
-// Builds Pen Printer.app into dist/, whole: the app, the engine and params.json
+// Builds Plotter Slicer.app into dist/, whole: the app, the engine and params.json
 // go in as copies, so it does not need this folder afterwards.
 //
 //   node build.mjs             builds it
 //   node build.mjs --install   and puts it into /Applications, in place of the old one
 //
 // The person's own things (printers, pens, the page under way) are in
-// ~/Library/Application Support/Pen Printer. Nothing here touches them.
+// ~/Library/Application Support/Plotter Slicer. Nothing here touches them.
 
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync } from "node:fs";
@@ -16,7 +16,7 @@ import { packager } from "@electron/packager";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, "..", "..", ".."), DIST = join(HERE, "dist");
 const PYTHON = "/opt/homebrew/opt/python@3.11/libexec/bin/python";
-const NAME = "Pen Printer", INSTALLED = `/Applications/${NAME}.app`;
+const NAME = "Plotter Slicer", INSTALLED = `/Applications/${NAME}.app`;
 const UNDER_WAY = join(homedir(), "Library", "Application Support", NAME, "run.json");
 const IN_THE_WINDOW = ["package.json", "main.js", "preload.cjs", "trouble.html"];
 
@@ -53,11 +53,11 @@ for side in (16, 32, 128, 256, 512):
 async function build() {
   const [folder] = await packager({
     dir: HERE, out: DIST, overwrite: true, quiet: true, prune: false,
-    name: NAME, appBundleId: "app.pen-printer", appVersion: JSON.parse(readFileSync(join(HERE, "package.json"))).version,
+    name: NAME, appBundleId: "app.plotter-slicer", appVersion: JSON.parse(readFileSync(join(HERE, "package.json"))).version,
     appCategoryType: "public.app-category.graphics-design", icon: icon(), extraResource: stage(), asar: true,
     ignore: (path) => path !== "" && !IN_THE_WINDOW.includes(path.slice(1)),
     extendInfo: {
-      NSLocalNetworkUsageDescription: "The printer is on your network. Pen Printer sends the page to it.",
+      NSLocalNetworkUsageDescription: "The printer is on your network. Plotter Slicer sends the page to it.",
       CFBundleDocumentTypes: [{
         CFBundleTypeName: "Page", CFBundleTypeRole: "Viewer", LSHandlerRank: "Alternate",
         LSItemContentTypes: ["com.adobe.pdf", "public.svg-image", "public.plain-text", "net.daringfireball.markdown"],

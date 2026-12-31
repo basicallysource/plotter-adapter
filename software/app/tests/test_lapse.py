@@ -22,9 +22,9 @@ from penapp.run import Refused
 from penapp.server import serve
 
 
-async def writing(folder, **camera):
+async def writing(folder, speed=FAST, **camera):
     """A page under way; `camera`: how the practice printer's is before that."""
-    printer = PracticePrinter(Clock(FAST))
+    printer = PracticePrinter(Clock(speed))
     for name, value in camera.items():
         setattr(printer.camera, name, value)
     app = await opened(folder, printer)
@@ -60,7 +60,7 @@ def pink(frame):
 
 def test_a_film_of_a_page(tmp_path):
     async def main():
-        app = await writing(tmp_path)
+        app = await writing(tmp_path, FAST / 4)  # slow enough that a busy computer takes each picture at its moment
         stops = len(app.run.program.shots)
         assert stops >= 6
         await until(app, lambda: app.run.step == "done")
