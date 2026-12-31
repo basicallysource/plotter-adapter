@@ -14,7 +14,7 @@
     "down": "Front face down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15,
+    "infill_percent": 25,
     "notes": "0.4 mm nozzle: the blades are two lines thick."
    },
    "versions": [
@@ -57,7 +57,7 @@
     "down": "Smooth face down, rim up.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -99,7 +99,7 @@
     "down": "On its side.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15,
+    "infill_percent": 25,
     "notes": "0.4 mm nozzle: three lines thick, so it bends along its lines."
    },
    "versions": [
@@ -141,8 +141,8 @@
     "material": "PLA",
     "down": "Holder side down, screw pockets up.",
     "supports": false,
-    "walls": 3,
-    "infill_percent": 15
+    "walls": 4,
+    "infill_percent": 40
    },
    "versions": [
     {
@@ -204,7 +204,7 @@
     "down": "Top end down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -286,7 +286,7 @@
     "down": "Pocket up.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -327,7 +327,7 @@
     "down": "Flat face down, feet up.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -410,7 +410,7 @@
     "down": "Paper side up.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -451,7 +451,7 @@
     "down": "Lip down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -492,7 +492,7 @@
     "down": "Lip down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -533,7 +533,7 @@
     "down": "Lip down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {
@@ -573,8 +573,9 @@
     "material": "PLA",
     "down": "On its side, toe up.",
     "supports": false,
-    "walls": 3,
-    "infill_percent": 15
+    "walls": 4,
+    "infill_percent": 40,
+    "brim_mm": 3
    },
    "versions": [
     {
@@ -641,8 +642,9 @@
     "material": "PLA",
     "down": "On its side, toe up.",
     "supports": false,
-    "walls": 3,
-    "infill_percent": 15
+    "walls": 4,
+    "infill_percent": 40,
+    "brim_mm": 3
    },
    "versions": [
     {
@@ -710,7 +712,7 @@
     "down": "On its side.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15
+    "infill_percent": 25
    },
    "versions": [
     {

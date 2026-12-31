@@ -20,7 +20,7 @@
 | **Right hook**<br>`hook-right` | Holds the board to the back edge of the bed. | 1 | On its side, toe up. | 2.0.0 |
 | **Front clip**<br>`clip` | Clamps the page to the board's front edge. | 3 | On its side. | 1.0.0 |
 
-- **Printing:** PLA, 3 walls, 15 % infill, no supports, 0.4 mm nozzle. The files in `stl/` lie the way they print. The middle needs the whole 250 mm of the A1's plate.
+- **Printing:** PLA, 0.2 mm layers, 0.4 mm nozzle, no supports, 3 walls and 25 % infill. The middle takes 15 %; the hooks and the flat plate 4 walls and 40 %, the hooks with a 3 mm brim. The files in `stl/` lie the way they print. The middle needs the whole 250 mm of the A1's plate.
 - **Screws:** 21 socket heads M3 x 8 (17 in the board, 4 in the holder) and one socket head M5 x 16 to 20 for each pen adapter. They cut their own thread. M3 x 10 works too, but it just reaches the bottom of the holes in the front piece's sides, and behind the flat back plate it is 0.3 mm too long.
 
 ## Two back plates

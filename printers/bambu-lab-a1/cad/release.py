@@ -17,6 +17,17 @@ from kit import CAD, P
 REPO = "https://github.com/basicallysource/plotter-adapter"
 
 
+def settings(parts):
+    """How to print, in lines: parts that print alike together."""
+    alike = {}
+    for part in parts.values():
+        how = part["print"]
+        words = f"{how['walls']} walls, {how['infill_percent']} % infill" + (f", {how['brim_mm']} mm brim" if "brim_mm" in how else "")
+        alike.setdefault(words, []).append(part["name"])
+    most = max(alike, key=lambda words: len(alike[words]))
+    return [f"PLA, 0.2 mm layers, 0.4 mm nozzle, no supports, {most}.", *(f"{', '.join(names)}: {words}." for words, names in alike.items() if words != most)]
+
+
 def readme(book):
     parts, tag = book["parts"], book["release"]["tag"]
     lines = [f"Plotter Adapter for the Bambu Lab A1, {tag}, {book['release']['date']}", REPO, "",
@@ -30,11 +41,10 @@ def readme(book):
         for variant, name in names.items():
             pens = "pens {:g} to {:g} mm thick".format(*part["variants"][variant]["pen_mm"]) if variant else count
             lines.append(f"  {name + '-v' + part['versions'][0]['version'] + '.stl':32} {versions.title(name) + ':':24} {pens}")
-    print_as = next(iter(parts.values()))["print"]
     m3, m5 = P["screws"]["m3"], P["screws"]["m5"]
     bed, head = len(together.bed_seats()), len(together.head_seats())
     lines += ["", "One adapter and one pad for each pen, in the size that fits it.",
-              f"{print_as['material']}, {print_as['walls']} walls, {print_as['infill_percent']} % infill, no supports, 0.4 mm nozzle. The middle needs the whole 250 mm of the A1's plate.", "", "SCREWS", "",
+              *settings(parts), "The middle needs the whole 250 mm of the A1's plate.", "", "SCREWS", "",
               f"  {bed + head} socket heads M3 x {m3['length'][0]:g}: {bed} in the board, {head} in the holder.",
               "  M3 x 10 works too, except behind the flat back plate, where it is 0.3 mm too long.",
               f"  1 socket head M5 x {m5['length'][0]:g} to {m5['length'][-1]:g} for each pen adapter.",
