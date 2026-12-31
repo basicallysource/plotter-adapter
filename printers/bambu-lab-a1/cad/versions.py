@@ -1,0 +1,146 @@
+"""The parts' versions, kept in parts.json. A part, a version and a variant together name exactly one shape.
+
+python versions.py check                          fails if a shape changed without a new version, or a print file or the README's table is old
+python versions.py bump PART major|minor|patch "what changed"
+python versions.py table                          the parts table of README.md
+
+major: does not fit with the old one. minor: fits, but differs in a way you would want to know. patch: nobody would notice.
+"""
+import hashlib
+import json
+import math
+import struct
+import sys
+import tempfile
+from datetime import date
+
+import cadquery as cq
+import numpy as np
+
+from build import PARTS, printed
+from kit import CAD, P, settle, write
+
+BOOK = CAD / "parts.json"
+STEPS = ("major", "minor", "patch")
+CLOSE = {"volume_mm3": 0.02, "area_mm2": 0.02, "box_mm": 0.005, "center_mm": 0.0005, "spread_mm": 0.00005}     # what may differ between two computers
+
+
+def load():
+    return json.loads(BOOK.read_text())
+
+
+def files(handle, part):
+    """{variant: the name of its print file}; a part without variants has one, called ""."""
+    return {v: f"{handle}-{v}" for v in part["variants"]} if "variants" in part else {"": handle}
+
+
+def shape(solid):
+    """The numbers that pin a shape, taken as it lies to print. spread: how far its volume lies from its center along each axis, which also moves when two features change places evenly."""
+    s, r = solid.val(), lambda v: [round(x, 5) for x in v]
+    b, inertia, volume = s.BoundingBox(), cq.Shape.matrixOfInertia(s), s.Volume()
+    return {"volume_mm3": round(volume, 4), "area_mm2": round(s.Area(), 4), "box_mm": r((b.xlen, b.ylen, b.zlen)), "center_mm": r(cq.Shape.centerOfMass(s).toTuple()),
+            "spread_mm": r(math.sqrt(inertia[i][i] / volume) for i in range(3))}
+
+
+def pin(numbers):
+    """The hash of a shape's numbers: its short name."""
+    return hashlib.sha256(json.dumps({k: numbers[k] for k in CLOSE}, separators=(",", ":")).encode()).hexdigest()[:12]
+
+
+def differs(a, b):
+    """The numbers in which two shapes differ."""
+    far = lambda k: float(np.abs(np.subtract(a[k], b[k])).max())
+    return [f"{k} {a[k]} -> {b[k]}" for k, near in CLOSE.items() if far(k) > max(near, 1e-7 * float(np.max(np.abs(a[k]))))]
+
+
+def mesh(path):
+    """Volume, area and box of a print file."""
+    raw = path.read_bytes()
+    n = struct.unpack("<I", raw[80:84])[0]
+    t = np.frombuffer(raw, np.dtype([("normal", "<3f4"), ("v", "<9f4"), ("rest", "<u2")]), n, 84)["v"].reshape(-1, 3, 3).astype(float)
+    across, ends = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), t.reshape(-1, 3)
+    return np.array([(t[:, 0] * np.cross(t[:, 1], t[:, 2])).sum() / 6, np.linalg.norm(across, axis=1).sum() / 2, *(ends.max(0) - ends.min(0))])
+
+
+def check():
+    """What is wrong, in words."""
+    book, wrong = load()["parts"], []
+    made = {name for h, p in book.items() for name in files(h, p).values()}
+    if made != set(PARTS):
+        wrong.append(f"parts.json and build.py name different parts: {sorted(made ^ set(PARTS))}")
+    for handle, part in book.items():
+        if part.get("variants", {}) != {v: {"pen_mm": d} for v, d in P["adapter"]["sizes"].items()} and "variants" in part:
+            wrong.append(f"{handle}: its variants are not the sizes in params.json")
+        now, seen = part["versions"][0], {}
+        for old in part["versions"]:
+            for variant, numbers in old["shapes"].items():
+                if numbers["hash"] != pin(numbers):
+                    wrong.append(f"{handle} {old['version']} {variant}: its numbers were edited by hand")
+                if seen.setdefault(numbers["hash"], (old["version"], variant)) != (old["version"], variant):
+                    wrong.append(f"{handle}: {old['version']} and {seen[numbers['hash']][0]} are the same shape")
+        for variant, name in files(handle, part).items():
+            solid = settle(name, printed(name))
+            changed = differs(now["shapes"][variant], shape(solid))
+            if changed:
+                wrong.append(f"{name}: changed since {now['version']}, needs a new version: {'; '.join(changed)}")
+            file = CAD / "stl" / f"{name}.stl"
+            with tempfile.TemporaryDirectory() as scratch:
+                cq.exporters.export(solid, f"{scratch}/part.stl", tolerance=0.02, angularTolerance=0.15)
+                fresh = mesh(type(CAD)(scratch) / "part.stl")
+            if not file.exists() or not np.allclose(mesh(file), fresh, rtol=1e-4, atol=0.005):
+                wrong.append(f"stl/{name}.stl is not this part: python build.py {name}")
+    readme = CAD / "README.md"
+    if readme.exists() and table() not in readme.read_text():
+        wrong.append("the parts table in README.md is old: python versions.py table")
+    return wrong
+
+
+def bump(handle, step, message, day=None):
+    book = load()
+    part = book["parts"][handle]
+    old, names = part["versions"][0], files(handle, part)
+    shapes = {v: shape(settle(n, printed(n))) for v, n in names.items()}
+    if set(shapes) == set(old["shapes"]) and not any(differs(old["shapes"][v], s) for v, s in shapes.items()):
+        raise SystemExit(f"{handle} is still the shape of {old['version']}: nothing to name")
+    n, i = [int(x) for x in old["version"].split(".")], STEPS.index(step)
+    version = ".".join(str(x) for x in n[:i] + [n[i] + 1] + [0] * (2 - i))
+    part["versions"].insert(0, {"version": version, "date": day or date.today().isoformat(), "message": message, "shapes": {v: {"hash": pin(s), **s} for v, s in shapes.items()}})
+    for name in names.values():
+        write(name, printed(name))
+    BOOK.write_text(json.dumps(book, indent=1) + "\n")
+    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md, and the new table in README.md.")
+
+
+def amount(part):
+    return f"{part['needed']}" + (f" for each {part['per']}" if "per" in part else "")
+
+
+def title(name):
+    """What a person would call the part in this print file: "Pen adapter, thin"."""
+    for handle, part in load()["parts"].items():
+        for variant, file in files(handle, part).items():
+            if file == name:
+                return part["name"] + (f", {variant}" if variant else "")
+    raise KeyError(name)
+
+
+def table():
+    rows = ["| Part | What it is for | How many | How it lies to print | Version |", "| --- | --- | --- | --- | --- |"]
+    for handle, part in load()["parts"].items():
+        sizes = "".join(f"<br>`{handle}-{v}`: pens {d['pen_mm'][0]:g} to {d['pen_mm'][1]:g} mm" for v, d in part.get("variants", {}).items())
+        name = f"**{part['name']}**" + (sizes or f"<br>`{handle}`")
+        rows.append(f"| {name} | {part['for']} | {amount(part)} | {part['print']['down']} | {part['versions'][0]['version']} |")
+    return "\n".join(rows)
+
+
+if __name__ == "__main__":
+    match sys.argv[1:]:
+        case ["check"]:
+            wrong = check()
+            raise SystemExit("\n".join(wrong) if wrong else print("every part is the shape its version says"))
+        case ["bump", handle, step, message] if step in STEPS:
+            bump(handle, step, message)
+        case ["table"]:
+            print(table())
+        case _:
+            raise SystemExit(__doc__)

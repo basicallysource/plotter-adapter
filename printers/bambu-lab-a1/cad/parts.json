@@ -1,0 +1,746 @@
+{
+ "_about": "Every part, with its versions, newest first. The key is the part's handle and never changes; a part with variants has one print file for each. Changed only by versions.py.",
+ "release": {
+  "tag": "bambu-lab-a1-v1",
+  "date": "2026-12-31"
+ },
+ "parts": {
+  "holder": {
+   "name": "Holder",
+   "for": "Carries the pen on two thin printed blades that bend, so the pen can rise 4 mm and presses on the paper like on a spring.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Front face down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15,
+    "notes": "0.4 mm nozzle: the blades are two lines thick."
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "cf48076992ef",
+       "volume_mm3": 49954.2227,
+       "area_mm2": 25559.7537,
+       "box_mm": [
+        66.0,
+        77.5,
+        18.5
+       ],
+       "center_mm": [
+        0.64325,
+        0.98985,
+        8.20816
+       ],
+       "spread_mm": [
+        23.08636,
+        22.47423,
+        31.46345
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "clip-on-plate": {
+   "name": "Clip-on back plate",
+   "for": "Hangs in place of the head's front cover; the holder screws to it.",
+   "needed": 1,
+   "mount": "clip-on",
+   "print": {
+    "material": "PLA",
+    "down": "Smooth face down, rim up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "5f11cbe86fa2",
+       "volume_mm3": 15853.3939,
+       "area_mm2": 11354.8287,
+       "box_mm": [
+        53.0,
+        74.0,
+        11.8
+       ],
+       "center_mm": [
+        -0.41308,
+        -0.11801,
+        2.72356
+       ],
+       "spread_mm": [
+        23.35414,
+        16.80564,
+        28.61683
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "latch": {
+   "name": "Small clip",
+   "for": "Snaps the clip-on plate to the bottom of the head.",
+   "needed": 2,
+   "mount": "clip-on",
+   "print": {
+    "material": "PLA",
+    "down": "On its side.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15,
+    "notes": "0.4 mm nozzle: three lines thick, so it bends along its lines."
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "b61ac5b53102",
+       "volume_mm3": 110.5528,
+       "area_mm2": 231.655,
+       "box_mm": [
+        6.0,
+        11.9,
+        5.4
+       ],
+       "center_mm": [
+        0.00681,
+        -1.53656,
+        2.7
+       ],
+       "spread_mm": [
+        4.08258,
+        1.89104,
+        3.92218
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "plate": {
+   "name": "Flat back plate",
+   "for": "Tapes onto the head's own front cover; the holder screws to it.",
+   "needed": 1,
+   "mount": "flat",
+   "print": {
+    "material": "PLA",
+    "down": "Holder side down, screw pockets up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-31",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "9db31dd9ca49",
+       "volume_mm3": 14096.3474,
+       "area_mm2": 8202.3224,
+       "box_mm": [
+        53.0,
+        74.0,
+        4.5
+       ],
+       "center_mm": [
+        -0.9174,
+        0.73989,
+        2.24043
+       ],
+       "spread_mm": [
+        23.07261,
+        15.97554,
+        28.00322
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "adapter": {
+   "name": "Pen adapter",
+   "for": "Stays on the pen and clicks into the holder.",
+   "needed": 1,
+   "per": "pen",
+   "variants": {
+    "thin": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ]
+    },
+    "medium": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ]
+    },
+    "thick": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ]
+    }
+   },
+   "print": {
+    "material": "PLA",
+    "down": "Top end down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "thin": {
+       "hash": "d793be11779b",
+       "volume_mm3": 13504.5473,
+       "area_mm2": 7823.8701,
+       "box_mm": [
+        26.0,
+        32.31218,
+        44.8
+       ],
+       "center_mm": [
+        -0.03209,
+        -2.70868,
+        21.74876
+       ],
+       "spread_mm": [
+        16.06988,
+        14.90133,
+        10.97444
+       ]
+      },
+      "medium": {
+       "hash": "d85333831317",
+       "volume_mm3": 15814.267,
+       "area_mm2": 8901.3632,
+       "box_mm": [
+        26.0,
+        36.62158,
+        44.8
+       ],
+       "center_mm": [
+        -0.0274,
+        -3.08525,
+        21.84555
+       ],
+       "spread_mm": [
+        16.95193,
+        15.30838,
+        12.84153
+       ]
+      },
+      "thick": {
+       "hash": "869688966493",
+       "volume_mm3": 18741.9223,
+       "area_mm2": 10140.4774,
+       "box_mm": [
+        25.7,
+        40.93098,
+        44.8
+       ],
+       "center_mm": [
+        -0.02342,
+        -3.59573,
+        21.93381
+       ],
+       "spread_mm": [
+        17.97819,
+        15.9057,
+        14.91213
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "shoe": {
+   "name": "Pad",
+   "for": "Sits on the tip of the adapter's screw and presses on the pen.",
+   "needed": 1,
+   "per": "adapter",
+   "print": {
+    "material": "PLA",
+    "down": "Pocket up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "560066a55e99",
+       "volume_mm3": 231.9543,
+       "area_mm2": 276.256,
+       "box_mm": [
+        10.0,
+        10.0,
+        3.5
+       ],
+       "center_mm": [
+        -0.0,
+        0.0,
+        1.62049
+       ],
+       "spread_mm": [
+        2.78303,
+        2.78303,
+        3.68397
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "gauge": {
+   "name": "Height stand",
+   "for": "Holds an adapter over the table while you set how far its pen sticks out.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Flat face down, feet up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "a77e964193dc",
+       "volume_mm3": 23426.7072,
+       "area_mm2": 10485.2488,
+       "box_mm": [
+        40.0,
+        74.0,
+        41.5
+       ],
+       "center_mm": [
+        -0.00889,
+        2.68765,
+        7.96252
+       ],
+       "spread_mm": [
+        24.18118,
+        15.8504,
+        26.77622
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "board-middle": {
+   "name": "Middle",
+   "for": "Lies on the steel plate and carries the paper.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Paper side up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15,
+    "notes": "Needs the whole 250 mm of the plate."
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "61e94d2caba2",
+       "volume_mm3": 434396.5809,
+       "area_mm2": 117968.3844,
+       "box_mm": [
+        250.0,
+        218.0,
+        8.0
+       ],
+       "center_mm": [
+        -0.0,
+        -0.0,
+        4.00137
+       ],
+       "spread_mm": [
+        62.87632,
+        72.06465,
+        95.58273
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "board-front": {
+   "name": "Front piece",
+   "for": "Carries the last 33 mm of the page, in front of the steel plate.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Paper side up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "06f6aaa1eec8",
+       "volume_mm3": 92895.5283,
+       "area_mm2": 27847.8105,
+       "box_mm": [
+        218.0,
+        50.3,
+        12.0
+       ],
+       "center_mm": [
+        -1.43581,
+        -5.93315,
+        5.64395
+       ],
+       "spread_mm": [
+        11.91668,
+        63.13521,
+        64.05336
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "rail-left": {
+   "name": "Left rail",
+   "for": "Holds down the page's left edge and guides it.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Lip down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "70dc396cdfa8",
+       "volume_mm3": 9022.8549,
+       "area_mm2": 8556.0001,
+       "box_mm": [
+        6.95,
+        250.0,
+        10.2
+       ],
+       "center_mm": [
+        1.3744,
+        0.16955,
+        4.38462
+       ],
+       "spread_mm": [
+        71.89905,
+        3.48369,
+        71.84801
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "rail-right": {
+   "name": "Right rail",
+   "for": "Holds down the page's right edge and guides it.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Lip down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "54458d3f477b",
+       "volume_mm3": 8842.8549,
+       "area_mm2": 8404.5601,
+       "box_mm": [
+        6.65,
+        250.0,
+        10.2
+       ],
+       "center_mm": [
+        -1.29462,
+        0.17301,
+        4.44944
+       ],
+       "spread_mm": [
+        71.89201,
+        3.44542,
+        71.83943
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "rail-back": {
+   "name": "Back rail",
+   "for": "Stops and holds down the page's top edge.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Lip down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "92b501e8bb12",
+       "volume_mm3": 6417.4874,
+       "area_mm2": 6740.3154,
+       "box_mm": [
+        224.0,
+        9.3,
+        10.2
+       ],
+       "center_mm": [
+        -1.24066,
+        1.39005,
+        3.33562
+       ],
+       "spread_mm": [
+        3.889,
+        74.3959,
+        74.37516
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "hook-left": {
+   "name": "Left hook",
+   "for": "Holds the board to the back edge of the bed.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "On its side, toe up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "2.0.0",
+     "date": "2026-12-31",
+     "message": "Can be screwed in: the leg has a slot, open at the top, that slides onto a loose screw, and the bend moved back 0.7 mm to make room for the screw's head.",
+     "shapes": {
+      "": {
+       "hash": "8e95a138a6f1",
+       "volume_mm3": 1314.0093,
+       "area_mm2": 1641.9972,
+       "box_mm": [
+        13.0,
+        26.3,
+        17.2
+       ],
+       "center_mm": [
+        -0.53978,
+        1.05599,
+        7.55867
+       ],
+       "spread_mm": [
+        9.68781,
+        5.46729,
+        8.96711
+       ]
+      }
+     }
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version. Cannot be mounted: it left no room to get the screw in.",
+     "shapes": {
+      "": {
+       "hash": "2b3627b24692",
+       "volume_mm3": 1397.3983,
+       "area_mm2": 1673.6848,
+       "box_mm": [
+        13.0,
+        26.3,
+        17.2
+       ],
+       "center_mm": [
+        -0.69789,
+        0.5122,
+        7.4701
+       ],
+       "spread_mm": [
+        9.77402,
+        5.35792,
+        9.15122
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "hook-right": {
+   "name": "Right hook",
+   "for": "Holds the board to the back edge of the bed.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "On its side, toe up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "2.0.0",
+     "date": "2026-12-31",
+     "message": "Can be screwed in: the leg has a slot, open at the top, that slides onto a loose screw, and the bend moved back 0.7 mm to make room for the screw's head.",
+     "shapes": {
+      "": {
+       "hash": "d63d8730c35e",
+       "volume_mm3": 1310.3943,
+       "area_mm2": 1638.367,
+       "box_mm": [
+        13.0,
+        26.3,
+        17.1
+       ],
+       "center_mm": [
+        0.54501,
+        1.03399,
+        7.53221
+       ],
+       "spread_mm": [
+        9.67734,
+        5.44968,
+        8.96679
+       ]
+      }
+     }
+    },
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version. Cannot be mounted: it left no room to get the screw in.",
+     "shapes": {
+      "": {
+       "hash": "6c08729f2ab2",
+       "volume_mm3": 1393.7833,
+       "area_mm2": 1670.0545,
+       "box_mm": [
+        13.0,
+        26.3,
+        17.1
+       ],
+       "center_mm": [
+        0.70322,
+        0.49011,
+        7.445
+       ],
+       "spread_mm": [
+        9.76307,
+        5.34017,
+        9.15005
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "clip": {
+   "name": "Front clip",
+   "for": "Clamps the page to the board's front edge.",
+   "needed": 3,
+   "print": {
+    "material": "PLA",
+    "down": "On its side.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 15
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "f1894374b583",
+       "volume_mm3": 2549.7848,
+       "area_mm2": 3668.3926,
+       "box_mm": [
+        14.2,
+        20.5,
+        36.0
+       ],
+       "center_mm": [
+        -0.0,
+        -1.5476,
+        18.0
+       ],
+       "spread_mm": [
+        12.10691,
+        11.86079,
+        8.4413
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

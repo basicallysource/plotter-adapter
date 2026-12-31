@@ -1,0 +1,72 @@
+"""Make the zip of a release: python release.py FOLDER. It holds the print files with their versions in their names, STEP files, the SolidCraft designs and a page on what to print.
+
+It stops if a check fails. The zip goes on the GitHub release of its tag, never into the repository."""
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+import cadquery as cq
+
+import check
+import export
+import together
+import versions
+from kit import CAD, P
+
+REPO = "https://github.com/basicallysource/plotter-adapter"
+
+
+def readme(book):
+    parts, tag = book["parts"], book["release"]["tag"]
+    lines = [f"Plotter Adapter for the Bambu Lab A1, {tag}, {book['release']['date']}", REPO, "",
+             "stl/         print files, lying the way they print. The number after the v is the part's version.",
+             "step/        every part where it sits, the holder with each back plate, and the whole board.",
+             "solidcraft/  the same as SolidCraft designs.", "", "PRINT", ""]
+    for handle, part in parts.items():
+        if part.get("mount") == "flat":
+            continue
+        count, names = versions.amount(part), versions.files(handle, part)
+        for variant, name in names.items():
+            pens = "pens {:g} to {:g} mm thick".format(*part["variants"][variant]["pen_mm"]) if variant else count
+            lines.append(f"  {name + '-v' + part['versions'][0]['version'] + '.stl':32} {versions.title(name) + ':':24} {pens}")
+    print_as = next(iter(parts.values()))["print"]
+    m3, m5 = P["screws"]["m3"], P["screws"]["m5"]
+    bed, head = len(together.bed_seats()), len(together.head_seats())
+    lines += ["", "One adapter and one pad for each pen, in the size that fits it.",
+              f"{print_as['material']}, {print_as['walls']} walls, {print_as['infill_percent']} % infill, no supports, 0.4 mm nozzle. The middle needs the whole 250 mm of the A1's plate.", "", "SCREWS", "",
+              f"  {bed + head} socket heads M3 x {m3['length'][0]:g}: {bed} in the board, {head} in the holder.",
+              "  M3 x 10 works too, except behind the flat back plate, where it is 0.3 mm too long.",
+              f"  1 socket head M5 x {m5['length'][0]:g} to {m5['length'][-1]:g} for each pen adapter.",
+              "  All of them cut their own thread in the print.", "", "TWO BACK PLATES", "",
+              "The clip-on back plate wrote every real page so far. It hangs well on the head's top, but its two small clips do not seat: one lands on a screw head of the printer.",
+              f"plate-v{parts['plate']['versions'][0]['version']}.stl is a flat plate that tapes onto the A1's own front cover instead. It is untried. Print one or the other.", "",
+              f"How it goes together: {REPO}/blob/main/printers/bambu-lab-a1/assembly/README.md", ""]
+    return "\n".join(lines)
+
+
+def release(folder):
+    wrong = versions.check() + check.main()
+    if wrong:
+        raise SystemExit("\n".join(["not released:", *wrong]))
+    book = versions.load()
+    out = Path(folder) / f"plotter-adapter-{book['release']['tag']}.zip"
+    designs = sorted((CAD / "solidcraft").glob("*.json"))
+    with tempfile.TemporaryDirectory() as scratch, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr("README.txt", readme(book))
+        for handle, part in book["parts"].items():
+            for name in versions.files(handle, part).values():
+                named = f"{name}-v{part['versions'][0]['version']}"
+                z.write(CAD / "stl" / f"{name}.stl", f"stl/{named}.stl")
+                cq.exporters.export(export.placed(name), f"{scratch}/{named}.step")
+                z.write(f"{scratch}/{named}.step", f"step/{named}.step")
+        for name, it in [(f"holder-on-{versions.files(h, p)['']}", export.head(p["mount"])) for h, p in book["parts"].items() if "mount" in p and h != "latch"] + [("board", export.bed())]:
+            it.export(f"{scratch}/{name}.step")
+            z.write(f"{scratch}/{name}.step", f"step/{name}.step")
+        for file in designs:
+            z.write(file, f"solidcraft/{file.name}")
+    print(f"{out}: {out.stat().st_size / 1e6:.1f} MB, {len(designs)} SolidCraft designs")
+
+
+if __name__ == "__main__":
+    release(sys.argv[1])
