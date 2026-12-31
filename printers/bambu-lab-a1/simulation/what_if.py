@@ -1,9 +1,10 @@
 """How far the ink is from where it should be, and how hard the pen presses, when things are not perfect.
 
-python simulation/what_if.py
+python what_if.py
 """
 import sys
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 from ink import touches
@@ -13,8 +14,7 @@ from scipy.spatial import cKDTree
 import a1pen
 from a1pen import PENS, Stroke
 
-HERE = __import__("pathlib").Path(__file__).parent
-EXAMPLES = HERE.parent / "software" / "examples"
+EXAMPLES = Path(a1pen.__file__).parents[1] / "examples"
 
 
 def fine(strokes, step=0.03):

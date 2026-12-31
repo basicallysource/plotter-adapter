@@ -1,6 +1,6 @@
 """What lands on the paper, drawn at the pens' real width.
 
-python simulation/ink.py page.gcode.3mf out.png [pen ...]
+python ink.py page.gcode.3mf out.png [pen ...]
 
 A pen is kind[:color[:width]], in the order they go in: ballpoint, "felt tip:#c4321f", "marker:#111111:1.4".
 """

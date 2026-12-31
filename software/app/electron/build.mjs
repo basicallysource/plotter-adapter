@@ -14,7 +14,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { packager } from "@electron/packager";
 
-const HERE = dirname(fileURLToPath(import.meta.url)), A1_PEN = join(HERE, "..", ".."), DIST = join(HERE, "dist");
+const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, "..", "..", ".."), DIST = join(HERE, "dist");
 const PYTHON = "/opt/homebrew/opt/python@3.11/libexec/bin/python";
 const NAME = "Pen Printer", INSTALLED = `/Applications/${NAME}.app`;
 const UNDER_WAY = join(homedir(), "Library", "Application Support", NAME, "run.json");
@@ -23,12 +23,12 @@ const IN_THE_WINDOW = ["package.json", "main.js", "preload.cjs", "trouble.html"]
 const run = (command, ...args) => execFileSync(command, args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 function stage() {
-  const to = join(DIST, "stage", "a1-pen");
+  const to = join(DIST, "stage", "plotter-adapter");
   rmSync(join(DIST, "stage"), { recursive: true, force: true });
-  const copy = (...path) => cpSync(join(A1_PEN, ...path), join(to, ...path), { recursive: true, filter: (from) => basename(from) !== "__pycache__" });
-  copy("params.json");
+  const copy = (...path) => cpSync(join(REPO, ...path), join(to, ...path), { recursive: true, filter: (from) => basename(from) !== "__pycache__" });
+  copy("printers", "bambu-lab-a1", "params.json");
   copy("software", "a1pen");
-  for (const part of ["__main__.py", "penapp", "web"]) copy("app", part);
+  for (const part of ["__main__.py", "penapp", "web"]) copy("software", "app", part);
   // Made ready here, because the finished app may not change itself.
   run(PYTHON, "-m", "compileall", "-q", "--invalidation-mode", "unchecked-hash", to);
   return to;

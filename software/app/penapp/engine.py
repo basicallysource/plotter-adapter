@@ -1,4 +1,4 @@
-"""The one place that reaches the engine in `a1-pen/software`."""
+"""The one place that reaches the engine, the package `a1pen` beside this app."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-SOFTWARE = Path(__file__).resolve().parents[2] / "software"
+SOFTWARE = Path(__file__).resolve().parents[2]
 if str(SOFTWARE) not in sys.path:
     sys.path.insert(0, str(SOFTWARE))
 

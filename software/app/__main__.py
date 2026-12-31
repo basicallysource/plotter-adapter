@@ -1,4 +1,4 @@
-"""Start the app: `python a1-pen/app`, then open the address it prints.
+"""Start the app: `python software/app`, then open the address it prints.
 
 `--window` is for the program that shows it in a window of its own. It hands
 over a key as the first line, is told the port in the first line that comes

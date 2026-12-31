@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import lfilter
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "software"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "software"))
 from a1pen.params import params  # noqa: E402
 from a1pen.read import read  # noqa: E402
 

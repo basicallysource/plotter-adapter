@@ -1,6 +1,6 @@
 """A short silent film from above: the head writes a page, first at its real speed close up, then the whole page fast.
 
-python simulation/film.py page.gcode.3mf film.mp4 [pen] [close seconds] [whole seconds]
+python film.py page.gcode.3mf film.mp4 [pen] [close seconds] [whole seconds]
 
 For a page with one pen, written as in ink.py.
 """

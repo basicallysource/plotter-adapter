@@ -1,6 +1,6 @@
 """Draws sea.svg: a moon over the sea, our own, made of long lines that are good to watch being drawn.
 
-python examples/sea.py     (from a1-pen/software)
+python examples/sea.py     (from software)
 """
 import math
 import random

@@ -1,5 +1,5 @@
 {
-  "note": "Stands in for whatever a1-pen/params.json does not say yet. Bed mm, heights above the bare plate.",
+  "note": "Stands in for whatever printers/bambu-lab-a1/params.json does not say yet. Bed mm, heights above the bare plate.",
   "pen": {"dx": 7.6, "dy": -37.6, "tip_below_nozzle": 10.6, "float": 4.1, "press": {"ballpoint": 2.4, "gel": 1.2, "felt tip": 2.6, "marker": 2.6}, "radius_low": 3},
   "sheet": {"x": [20.05, 235.95], "y": [-48.5, 230.9], "thickness": 0.1},
   "board": {"thickness": 8, "backing": 0.35, "box": [19, -51, 237, 234.3]},

@@ -15,6 +15,7 @@ from penapp.engine import SOFTWARE, a1pen
 from penapp.pens import PENS, RealPen, measured, pens
 from penapp.run import OutOfOrder, Refused
 from penapp.server import serve
+from a1pen.params import SHARED
 
 LETTER = b"Dear Nora,\n\nthe snow is deep.\n"
 
@@ -280,7 +281,7 @@ def test_a_saved_file_always_homes(tmp_path):
 
 
 def test_what_the_holder_is_screwed_to(tmp_path, monkeypatch):
-    monkeypatch.setenv("A1PEN_PARAMS", str(SOFTWARE.parent / "params.json"))
+    monkeypatch.setenv("A1PEN_PARAMS", str(SHARED))
 
     async def main():
         app = await opened(tmp_path, PracticePrinter(Clock(FAST)))
@@ -324,12 +325,12 @@ def test_a_list_of_pens_from_before_and_a_press(tmp_path):
     old = [{k: v for k, v in FLAIR.items() if k != "press"}, FLAIR]
     (tmp_path / "pens.json").write_text(json.dumps(old))
     before, now = pens(tmp_path)
-    params = a1pen.params(SOFTWARE.parent / "params.json", "clip-on")
+    params = a1pen.params(SHARED, "clip-on")
     assert (params.press_of(before.for_engine()), params.press_of(now.for_engine())) == (2.6, 2.8), "one without says what its kind needs"
     known = now.for_engine()
     assert (known.top_speed, known.smallest_mm, known.soaks, known.right, known.down, known.width_mm, known.barrel_mm) == (80, 1.8, False, 2.1, 2.1, 0.7, 10)
     for mount in a1pen.MOUNTS:
-        params = a1pen.params(SOFTWARE.parent / "params.json", mount)
+        params = a1pen.params(SHARED, mount)
         job, _ = a1pen.fit(a1pen.load(str(SOFTWARE / "examples" / "letter.txt"), pen=known), params)
         for homed in (False, True):
             assert a1pen.check(a1pen.plan(job, params, homed=homed)).ok

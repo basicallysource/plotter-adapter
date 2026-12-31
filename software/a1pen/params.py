@@ -1,4 +1,4 @@
-"""Where everything is: read from a1-pen/params.json. Bed mm (the printer's own X and Y), heights above the bare plate.
+"""Where everything is: read from params.json in the printer's own folder. Bed mm (the printer's own X and Y), heights above the bare plate.
 
 The sheet lies upright, its top edge at the back of the bed, or sideways, its top edge at the left; which one follows from
 the place params.json gives it.
@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SHARED = HERE.parents[1] / "params.json"
+SHARED = HERE.parents[1] / "printers" / "bambu-lab-a1" / "params.json"  # the one printer there is so far
 MAX_DRAW = 250.0  # mm/s: the fastest any line may be drawn, half of what the printer moves at
 STILL = 4  # s it stands still for a picture: the A1's camera sends one every 2.8 s or so, now and then only after 5
 MOUNTS = {"flat": "plate", "clip-on": "clip_on_plate"}  # what the holder is screwed to, and where params.json has it

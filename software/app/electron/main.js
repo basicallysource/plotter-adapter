@@ -13,7 +13,7 @@ import { app, BrowserWindow, dialog, Menu, nativeTheme, screen, session } from "
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PYTHON = process.env.PEN_PRINTER_PYTHON || "/opt/homebrew/opt/python@3.11/libexec/bin/python";
-const APP = app.isPackaged ? join(process.resourcesPath, "a1-pen", "app") : dirname(HERE);
+const APP = app.isPackaged ? join(process.resourcesPath, "plotter-adapter", "software", "app") : dirname(HERE);
 const FOLDER = process.env.PEN_PRINTER_FOLDER || join(app.getPath("appData"), "Pen Printer");
 const HIDDEN = !!process.env.PEN_PRINTER_HIDDEN; // for tests: drawn, but never on the screen
 const BEHIND = process.argv.includes("--behind"); // an update opens it again: not in front of what the person is doing now

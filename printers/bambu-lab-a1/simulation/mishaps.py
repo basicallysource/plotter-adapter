@@ -1,6 +1,6 @@
 """What goes wrong around a page, not in it: a forgotten pen, a stop, a power cut, a hard landing, a printer that warms its nozzle.
 
-python simulation/mishaps.py
+python mishaps.py
 """
 import re
 from dataclasses import replace

@@ -1,6 +1,6 @@
 """Draws hills.svg: a sun going down behind hills, our own, for three pens: orange, blue, green.
 
-python examples/hills.py     (from a1-pen/software)
+python examples/hills.py     (from software)
 """
 import math
 import random

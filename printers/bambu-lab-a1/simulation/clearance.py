@@ -1,6 +1,6 @@
 """Real shapes against each other, wherever the program takes them: holder, adapter, pen, head, beam, frame, screen, bed, board.
 
-python simulation/clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]
+python clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]
 
 PARTS: what cad/export.py writes: head/ (seen from the nozzle's tip) and bed/ (on the plate).
 PRINTER: a folder with a model of the A1 as STL (toolhead, frame, body, display, axis, buildplate, heatbed: Y up, Z to the front).
@@ -83,6 +83,8 @@ def poses(path):
 
 
 def main():
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
     ours, printer, page = sys.argv[1:4]
     size = sys.argv[4] if len(sys.argv) > 4 else "medium"
     setup = params().for_pen(Pen(barrel_mm=12.0))  # the pen in the shapes
