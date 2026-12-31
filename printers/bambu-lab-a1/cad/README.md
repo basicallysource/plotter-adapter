@@ -27,7 +27,7 @@
 
 Print one or the other; the holder screws to either.
 
-- **Clip-on back plate, with two small clips.** It wrote every real page so far, and it is what the assembly shows. Its tabs hang well on the head's top. The small clips do not seat: one lands on a screw head of the printer.
+- **Clip-on back plate, with two small clips.** It wrote every real page so far, and it is what the assembly shows. Its tabs hang well on the head's top. The small clips do not seat: one lands on a screw head of the printer. A rubber band around the head held it on.
 - **Flat back plate.** It tapes onto the A1's own front cover, so nothing reaches behind the cover. The holder then sits 5.5 mm further forward, which the software has to know (`--mount flat`). Drawn and printed, not tried on a printer.
 
 ## Changing a part

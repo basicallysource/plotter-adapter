@@ -1,6 +1,6 @@
 """The plate that hangs in place of the head's snap-on front cover. Two tabs hook over the head's top, two latches snap in below.
 
-It wrote every real page so far. The tabs hold well; the latches do not seat, because one of them lands on a screw head of the printer."""
+It wrote every real page so far. The tabs hold well; the latches do not seat, because one of them lands on a screw head of the printer: a rubber band around the head held it on."""
 import cadquery as cq
 from kit import P, box, rod
 

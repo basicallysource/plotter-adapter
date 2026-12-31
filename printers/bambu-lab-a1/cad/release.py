@@ -49,7 +49,7 @@ def readme(book):
               "  M3 x 10 works too, except behind the flat back plate, where it is 0.3 mm too long.",
               f"  1 socket head M5 x {m5['length'][0]:g} to {m5['length'][-1]:g} for each pen adapter.",
               "  All of them cut their own thread in the print.", "", "TWO BACK PLATES", "",
-              "The clip-on back plate wrote every real page so far. It hangs well on the head's top, but its two small clips do not seat: one lands on a screw head of the printer.",
+              "The clip-on back plate wrote every real page so far. It hangs well on the head's top, but its two small clips do not seat: one lands on a screw head of the printer. Put a rubber band around the head to hold it on.",
               f"plate-v{parts['plate']['versions'][0]['version']}.stl is a flat plate that tapes onto the A1's own front cover instead. It is untried. Print one or the other.", "",
               f"How it goes together: {REPO}/blob/main/printers/bambu-lab-a1/assembly/README.md", ""]
     return "\n".join(lines)

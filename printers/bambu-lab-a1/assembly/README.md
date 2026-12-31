@@ -34,6 +34,7 @@ PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 25% infill, no supports. The middle 
 - Hex keys: **2.5 mm** for M3, its long arm at least 40 mm, and **4 mm** for M5
 - **Letter paper** (8.5 x 11 in), and **one sheet of thin card** cut to the same size, about 0.35 mm thick and never over 0.7 mm. A cereal box is about right.
 - A pen, 7 to 18.5 mm thick where it is held
+- **A rubber band** that sits tight around the print head
 - Only for the [other mount](#the-other-mount-not-tried-yet): double-sided foam tape, 1 mm thick
 
 The screws cut their own thread in the plastic. Stop when they are snug.
@@ -89,8 +90,9 @@ The screws cut their own thread in the plastic. Stop when they are snug.
 - Tilt it and hook the two tabs over the top edge of the head.
 - Let the bottom swing in and press it gently. No pen in it yet.
 - Look from above: both tabs must be hooked.
+- Wrap the rubber band around the head, right at the back plate's rim. The lever on the head's right side must stay free.
 
-> **Known problem: the two small clips do not snap in.** One of them lands on a screw of the printer, and the plate stands about 2 mm off the head at the bottom. It hangs from the two tabs, and every page so far was drawn that way. Do not force it. See [issue 1](https://github.com/basicallysource/plotter-adapter/issues/1).
+> **Known problem: the two small clips do not snap in.** One of them lands on a screw of the printer, and the plate stands about 2 mm off the head at the bottom. It hangs from the two tabs. A rubber band helps hold it on: every page so far was drawn that way. Do not force the clips. See [issue 1](https://github.com/basicallysource/plotter-adapter/issues/1).
 
 ## On the printer
 
