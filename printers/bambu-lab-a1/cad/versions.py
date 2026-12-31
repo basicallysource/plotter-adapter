@@ -93,7 +93,7 @@ def check():
     for design in sorted((CAD / "solidcraft").glob("*.json")):
         for held in (c.get("metadata", {}) for c in json.loads(design.read_text())["components"]):
             if "revision" in held and now.get(held["part_number"]) != held["revision"]:
-                wrong.append(f"solidcraft/{design.name} holds {held['part_number']} {held['revision']}: python solidcraft_designs.py {design.stem}")
+                wrong.append(f"solidcraft/{design.name} holds {held['part_number']} {held['revision']}: python designs.py FOLDER {design.stem}, then python solidcraft_designs.py FOLDER")
     readme = CAD / "README.md"
     if readme.exists() and table() not in readme.read_text():
         wrong.append("the parts table in README.md is old: python versions.py table")
@@ -113,7 +113,7 @@ def bump(handle, step, message, day=None):
     for name in names.values():
         write(name, printed(name))
     BOOK.write_text(json.dumps(book, indent=1) + "\n")
-    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md and the new table in README.md, and run solidcraft_designs.py.")
+    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md and the new table in README.md, and run designs.py and solidcraft_designs.py.")
 
 
 def amount(part):
