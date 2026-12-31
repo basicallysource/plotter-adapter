@@ -4,7 +4,7 @@ Turn a 3D printer into a pen plotter. Made for the Bambu Lab A1.
 
 ![A felt tip pen in a white printed holder, drawing on paper on a Bambu Lab A1](https://assets.basically.website/web/plotter-adapter-cover-full-2b70e0187ea4.jpg)
 
-A printed holder puts your pen on the print head, with spring loaded suspension printed right into it. A printed board holds the paper on the bed. The software turns a letter, a form or a drawing into a page, checks that nothing gets hit, and sends it to the printer.
+A printed holder puts your pen on the print head, with spring loaded suspension printed right into it. A printed board holds the paper on the bed. The app, Plotter Slicer, turns a letter, a form or a drawing into pen strokes, checks that nothing gets hit, and sends them to the printer.
 
 | The file | On paper |
 | --- | --- |
@@ -28,9 +28,9 @@ It holds pens from 7 to 18.5 mm thick. The [CAD](printers/bambu-lab-a1/cad/READM
 
 <img src="https://assets.basically.website/web/plotter-adapter-sunset-timelapse-ab29482d2ce7.webp" alt="Time-lapse of a sunset being drawn" width="420">
 
-![The app, halfway through drawing a wave](https://assets.basically.website/web/plotter-adapter-app-writing-full-1b43dcfd87e3.jpg)
+![Plotter Slicer, halfway through drawing a wave](https://assets.basically.website/web/plotter-adapter-app-writing-full-1b43dcfd87e3.jpg)
 
-[Set up the software](software/README.md), or point your AI agent at [docs/for-agents.md](docs/for-agents.md) and tell it what to draw.
+[Set up Plotter Slicer](software/README.md), or point your AI agent at [docs/for-agents.md](docs/for-agents.md) and tell it what to draw.
 
 ## Where it stands
 

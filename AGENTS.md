@@ -17,7 +17,7 @@ printers/bambu-lab-a1/      everything that belongs to one printer
   simulation/               a pretend printer, ink, clearance, things that go wrong
   VERSIONS.md               what each released set of parts holds
 software/                   the planner and checker (Python package a1pen), for every printer
-  app/                      the Mac app
+  app/                      Plotter Slicer, the Mac app
 docs/for-agents.md          setting it up and writing pages, for an AI agent
 ```
 
