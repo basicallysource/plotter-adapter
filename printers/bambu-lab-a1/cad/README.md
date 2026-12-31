@@ -45,7 +45,8 @@ uv run --no-project --python 3.11 --with cadquery python build.py holder
 | `versions.py check` | finds a part that changed without a new version |
 | `versions.py bump PART major\|minor\|patch "what changed"` | gives it one, and writes its print file |
 | `versions.py table` | prints the table above |
-| `solidcraft_designs.py [NAME ...]` | makes the designs in `solidcraft/` again; needs `--with solidcraft` too |
+| `designs.py FOLDER [NAME ...]` | writes what goes into the SolidCraft designs: STEP files and their facts |
+| `solidcraft_designs.py FOLDER` | makes the designs in `solidcraft/` from that folder and compares them; runs with `--with solidcraft` instead of `--with cadquery`, never with both |
 | `export.py FOLDER [clip-on\|flat]` | writes STEP and STL of every part where it sits, and the whole |
 | `release.py FOLDER` | runs the checks and makes the zip of a release |
 
