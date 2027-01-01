@@ -26,6 +26,8 @@ def clip_on_plate():
     p = p.union(box((CX - w / 2 - 1, CX + w / 2 + 1), (floor - 0.5, floor + t), (CZ + a, CZ + b)))
     n = F["fins"]
     p = p.cut(box((CX - n["half"], CX + n["half"]), (Y0 + n["left"], edge + 1), (0, n["to_z"])))
+    n = F["hub_room"]
+    p = p.cut(box((CX - n["half"], CX + n["half"]), (edge - n["deep"], edge + 1), (n["from_z"], 200)))
     p = p.cut(slit()).union(sides()).union(guides())
     T = F["tabs"]
     top, tip = CZ + h / 2, edge + T["past_rim"]

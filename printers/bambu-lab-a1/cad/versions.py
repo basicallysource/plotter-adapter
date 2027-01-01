@@ -31,7 +31,7 @@ def load():
 
 def files(handle, part):
     """{variant: the name of its print file}; a part without variants has one, called ""."""
-    return {v: f"{handle}-{v}" for v in part["variants"]} if "variants" in part else {"": handle}
+    return {v: f"{handle}-{v}" if v else handle for v in part["variants"]} if "variants" in part else {"": handle}
 
 
 def shape(solid):

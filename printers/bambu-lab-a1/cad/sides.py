@@ -103,6 +103,9 @@ def sides():
 def guides():
     """Two stiff lips on the rim, one beside each side of the head, eased where the head goes in."""
     G = S["guides"]
-    a, end = HALF + G["play"], FACE + G["past_face"]
-    p = cq.Workplane("XY", origin=(0, 0, G["z"][0])).polyline([(a, FACE - 3), (a, end - 1.2), (a + 0.9, end), (a + G["thick"], end), (a + G["thick"], FACE - 3)]).close().extrude(G["z"][1] - G["z"][0])
-    return p.union(p.mirror("YZ")).translate((CX, 0, 0))
+    a, end, out = HALF + G["play"], FACE + G["past_face"], None
+    for (z0, z1), right in zip(G["z"], (False, True)):
+        p = cq.Workplane("XY", origin=(0, 0, z0)).polyline([(a, FACE - 3), (a, end - 1.2), (a + 0.9, end), (a + G["thick"], end), (a + G["thick"], FACE - 3)]).close().extrude(z1 - z0)
+        p = p if right else p.mirror("YZ")
+        out = p if out is None else out.union(p)
+    return out.translate((CX, 0, 0))

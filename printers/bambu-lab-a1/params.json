@@ -323,7 +323,7 @@
   "cavity_corner": 2.25,
   "fins": {
    "_about": "room for the hotend's cooling fins and its sock, whose place behind the face is uncertain",
-   "half": 11.5,
+   "half": 12.5,
    "to_z": 51.0,
    "left": 1.4
   },
@@ -368,23 +368,35 @@
     "thick": 2.4
    },
    "lever_window": {
-    "from_z": 55.0,
-    "behind": 0.7,
-    "round": 7.0
+    "from_z": 49.0,
+    "behind": 1.6,
+    "round": 6.0
    },
    "slit": 1.6,
    "guides": {
-    "_about": "two stiff lips on the rim that slide beside the head's two sides: left and right the plate cannot sit wrong by more than play. play: beside the head as front_body has it",
+    "_about": "two stiff lips on the rim that slide beside the head's two sides: left and right the plate cannot sit wrong by more than play. z: the left one above the fan's cover, the right one below the cutter's lever",
     "play": 0.4,
     "thick": 1.8,
     "past_face": 2.6,
     "z": [
-     54.5,
-     66.5
+     [
+      54.5,
+      66.5
+     ],
+     [
+      32.0,
+      46.0
+     ]
     ]
    },
    "root_y": 2.2,
    "seam": 0.7
+  },
+  "hub_room": {
+   "_about": "the joint of the filament tubes stands right behind the rim's top",
+   "half": 9.0,
+   "deep": 1.5,
+   "from_z": 97.0
   }
  },
  "holder": {
@@ -463,13 +475,34 @@
   },
   "bosses": [
    {
+    "_about": "the left wall is thick wherever the blades and the carriage leave room: it takes the pen's sideways drag",
     "x": [
      -32.5,
      -19.2
     ],
     "z": [
-     54.0,
-     67.0
+     22.8,
+     38.5
+    ]
+   },
+   {
+    "x": [
+     -32.5,
+     -26.5
+    ],
+    "z": [
+     37.0,
+     51.0
+    ]
+   },
+   {
+    "x": [
+     -32.5,
+     -19.2
+    ],
+    "z": [
+     49.5,
+     75.5
     ]
    }
   ],
@@ -697,7 +730,8 @@
    "edge_break": 0.4,
    "back_y": -32.0,
    "pad_half": 15.4
-  }
+  },
+  "back_half_width": 18.0
  },
  "pen": {
   "tip_z": -10.0,

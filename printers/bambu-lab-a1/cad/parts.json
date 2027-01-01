@@ -45,11 +45,30 @@
       }
      }
     }
-   ]
+   ],
+   "variants": {
+    "": {},
+    "magnet": {
+     "for": "holds the pen adapters with four round magnets, 5 x 3 mm, instead of the click"
+    }
+   }
+  },
+  "cover": {
+   "name": "Front cover",
+   "for": "Closes the holder's front over everything that moves. Two M3 screws hold it, in opposite corners.",
+   "needed": 1,
+   "print": {
+    "material": "PLA",
+    "down": "Front face down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25
+   },
+   "versions": []
   },
   "clip-on-plate": {
    "name": "Clip-on back plate",
-   "for": "Hangs in place of the head's front cover; the holder screws to it.",
+   "for": "Hangs in place of the head's front cover, reaches around both sides and clicks in behind; the holder screws to it.",
    "needed": 1,
    "mount": "clip-on",
    "print": {
@@ -83,49 +102,6 @@
         23.35414,
         16.80564,
         28.61683
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "latch": {
-   "name": "Small clip",
-   "for": "Snaps the clip-on plate to the bottom of the head.",
-   "needed": 2,
-   "mount": "clip-on",
-   "print": {
-    "material": "PLA",
-    "down": "On its side.",
-    "supports": false,
-    "walls": 3,
-    "infill_percent": 25,
-    "notes": "0.4 mm nozzle: three lines thick, so it bends along its lines."
-   },
-   "versions": [
-    {
-     "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version.",
-     "shapes": {
-      "": {
-       "hash": "b61ac5b53102",
-       "volume_mm3": 110.5528,
-       "area_mm2": 231.655,
-       "box_mm": [
-        6.0,
-        11.9,
-        5.4
-       ],
-       "center_mm": [
-        0.00681,
-        -1.53656,
-        2.7
-       ],
-       "spread_mm": [
-        4.08258,
-        1.89104,
-        3.92218
        ]
       }
      }
@@ -176,7 +152,7 @@
   },
   "adapter": {
    "name": "Pen adapter",
-   "for": "Stays on the pen and clicks into the holder.",
+   "for": "Stays on the pen, above its cap. A clamp printed inside it presses the pen into a V; one M3 screw in front tightens it.",
    "needed": 1,
    "per": "pen",
    "variants": {
@@ -197,11 +173,74 @@
       14.0,
       18.5
      ]
+    },
+    "thin-insert": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ],
+     "for": "its screw runs in a heat insert, M3 x 5.7"
+    },
+    "medium-insert": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ],
+     "for": "its screw runs in a heat insert, M3 x 5.7"
+    },
+    "thick-insert": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ],
+     "for": "its screw runs in a heat insert, M3 x 5.7"
+    },
+    "thin-magnet": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ],
+     "for": "held by four round magnets, 5 x 3 mm"
+    },
+    "medium-magnet": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ],
+     "for": "held by four round magnets, 5 x 3 mm"
+    },
+    "thick-magnet": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ],
+     "for": "held by four round magnets, 5 x 3 mm"
+    },
+    "thin-magnet-insert": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ],
+     "for": "magnets and a heat insert"
+    },
+    "medium-magnet-insert": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ],
+     "for": "magnets and a heat insert"
+    },
+    "thick-magnet-insert": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ],
+     "for": "magnets and a heat insert"
     }
    },
    "print": {
     "material": "PLA",
-    "down": "Top end down.",
+    "down": "Top end down, so that the smooth curve stands upright.",
     "supports": false,
     "walls": 3,
     "infill_percent": 25
@@ -276,55 +315,13 @@
     }
    ]
   },
-  "shoe": {
-   "name": "Pad",
-   "for": "Sits on the tip of the adapter's screw and presses on the pen.",
-   "needed": 1,
-   "per": "adapter",
-   "print": {
-    "material": "PLA",
-    "down": "Pocket up.",
-    "supports": false,
-    "walls": 3,
-    "infill_percent": 25
-   },
-   "versions": [
-    {
-     "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version.",
-     "shapes": {
-      "": {
-       "hash": "560066a55e99",
-       "volume_mm3": 231.9543,
-       "area_mm2": 276.256,
-       "box_mm": [
-        10.0,
-        10.0,
-        3.5
-       ],
-       "center_mm": [
-        -0.0,
-        0.0,
-        1.62049
-       ],
-       "spread_mm": [
-        2.78303,
-        2.78303,
-        3.68397
-       ]
-      }
-     }
-    }
-   ]
-  },
   "gauge": {
    "name": "Height stand",
-   "for": "Holds an adapter over the table while you set how far its pen sticks out.",
+   "for": "Stands on the table and holds a pen adapter at the right height: put the pen in, let its tip touch the table, tighten.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "Flat face down, feet up.",
+    "down": "Back face down, feet up.",
     "supports": false,
     "walls": 3,
     "infill_percent": 25
@@ -357,7 +354,13 @@
       }
      }
     }
-   ]
+   ],
+   "variants": {
+    "": {},
+    "magnet": {
+     "for": "for pen adapters with magnets"
+    }
+   }
   },
   "board-back": {
    "name": "Back piece",
@@ -587,6 +590,93 @@
         14.27558,
         6.71937,
         14.84838
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "retired": {
+  "latch": {
+   "name": "Small clip",
+   "for": "Snaps the clip-on plate to the bottom of the head.",
+   "needed": 2,
+   "mount": "clip-on",
+   "print": {
+    "material": "PLA",
+    "down": "On its side.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25,
+    "notes": "0.4 mm nozzle: three lines thick, so it bends along its lines."
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "b61ac5b53102",
+       "volume_mm3": 110.5528,
+       "area_mm2": 231.655,
+       "box_mm": [
+        6.0,
+        11.9,
+        5.4
+       ],
+       "center_mm": [
+        0.00681,
+        -1.53656,
+        2.7
+       ],
+       "spread_mm": [
+        4.08258,
+        1.89104,
+        3.92218
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "shoe": {
+   "name": "Pad",
+   "for": "Sits on the tip of the adapter's screw and presses on the pen.",
+   "needed": 1,
+   "per": "adapter",
+   "print": {
+    "material": "PLA",
+    "down": "Pocket up.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25
+   },
+   "versions": [
+    {
+     "version": "1.0.0",
+     "date": "2026-12-30",
+     "message": "First version.",
+     "shapes": {
+      "": {
+       "hash": "560066a55e99",
+       "volume_mm3": 231.9543,
+       "area_mm2": 276.256,
+       "box_mm": [
+        10.0,
+        10.0,
+        3.5
+       ],
+       "center_mm": [
+        -0.0,
+        0.0,
+        1.62049
+       ],
+       "spread_mm": [
+        2.78303,
+        2.78303,
+        3.68397
        ]
       }
      }
