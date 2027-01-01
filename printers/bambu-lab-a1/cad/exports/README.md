@@ -1,6 +1,21 @@
 # Parts for the Bambu Lab A1
 
-Click a picture to turn the part in 3D. **[Download everything in one zip](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)**, or take single parts below. How it all goes together: [assembly, step by step](../../assembly/README.md).
+> [!WARNING]
+> **This version works, but it has two known problems**
+> - The holder does not sit firmly on the print head, because its two small clips do not seat. A rubber band around the head holds it. ([#1](https://github.com/basicallysource/plotter-adapter/issues/1))
+> - The paper board can drift a few mm on the bed. ([#2](https://github.com/basicallysource/plotter-adapter/issues/2))
+>
+> A new version is meant to fix both. Nobody has printed it yet, and we will link it here as soon as it is ready for a volunteer.
+
+## Download everything
+
+**[plotter-adapter-bambu-lab-a1-v1.zip](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)** (2.2 MB)
+
+Every part as STL and STEP, the [SolidCraft](https://solidcraft.io) designs, and a list of what to print. How it goes together: [assembly, step by step](../../assembly/README.md).
+
+## Single parts
+
+Click a picture to turn the part in 3D.
 
 ### On the print head
 
