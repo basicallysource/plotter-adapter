@@ -332,34 +332,38 @@
    "in_to": 28.4,
    "thick": [
     [
-     1.5,
-     1.2
+     1.75,
+     1.7
     ],
     [
-     2.6,
-     1.7
+     3.3,
+     2.8
     ]
    ],
    "point": {
-    "_about": "seen from the side: straight from the plate's top corner out to the point, and straight back to its bottom corner",
+    "_about": "seen from the side: level with the plate's top as far as the lever's slot needs, then straight out to the rounded point, and straight back to the bottom corner",
     "y": 37.5,
     "z": [
-     66.0,
+     52.0,
      86.0
     ],
-    "round": 8.0
+    "round": 14.0,
+    "level_to": 17.0,
+    "rises": 4.8
    },
    "root_round": 0.8,
    "tooth": {
-    "deep": 2.9,
-    "slope_deg": 35.0,
-    "preload": 1.0,
+    "deep": 3.9,
+    "slope_deg": 53.0,
+    "preload": 2.44,
     "z": [
-     72.5,
+     73.5,
      86.0
     ],
     "flat": 0.6,
-    "lead_deg": 35.0
+    "lead_deg": 35.0,
+    "ease": 1.0,
+    "_about": "one catch for windows from 28.0 to 29.5 mm behind the face: a slope, pressed on the window's edge. preload: how far it is pushed aside where the edge is as drawn"
    },
    "grip": {
     "from_y": 26.7,
@@ -368,15 +372,19 @@
     "thick": 2.4
    },
    "lever_window": {
-    "from_z": 49.0,
+    "from_z": 50.5,
     "behind": 1.6,
-    "round": 6.0
+    "round": 6.0,
+    "_about": "closed by a strip above the lever, so that what lies behind it prints as a bridge and not in the air; the strip stands on one left-out layer and comes loose by itself",
+    "to_z": 96.0,
+    "before": 1.5,
+    "layer": 0.2
    },
    "slit": 1.6,
    "guides": {
     "_about": "two stiff lips on the rim that slide beside the head's two sides: left and right the plate cannot sit wrong by more than play. z: the left one above the fan's cover, the right one below the cutter's lever",
     "play": 0.4,
-    "thick": 1.8,
+    "thick": 1.3,
     "past_face": 2.6,
     "z": [
      [
@@ -390,7 +398,19 @@
     ]
    },
    "root_y": 2.2,
-   "seam": 0.7
+   "seam": 0.7,
+   "beside_head": 0.6,
+   "fills_from": [
+    3.3,
+    8.0
+   ],
+   "spring": {
+    "_about": "N at each tooth for each mm it is pushed outward, and the greatest strain in % for each mm: from an elastic calculation of this very shape in PLA (2600 N/mm2), the head's edge straight and stiff. Work them out again when the sides change.",
+    "left": 4.6,
+    "right": 4.2,
+    "strain": 0.245,
+    "arm": 26.0
+   }
   },
   "hub_room": {
    "_about": "the joint of the filament tubes stands right behind the rim's top",
