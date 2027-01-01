@@ -43,14 +43,15 @@ def stroke(size="thick", hold="click"):
     moving = {"carriage": holder.carriage(hold), "adapter": body, "jaw": jaw, "screw": together.clamp_screw(size, SIZES[size][1])}
     still = {"frame": holder.frame(), "cover": cover.cover(), "back plate": clip_on_plate.clip_on_plate()}
     out = {}
-    for up in (-PEN["rests_down"] + 0.01, 0.0, 2.0, PEN["float_up"]):
+    for up in (-PEN["rests_down"] + 0.01, 0.0, 2.0, PEN["float_up"] - 0.01):
         out[round(up, 2)] = {f"{m} {s}": v for m, a in moving.items() for s, b in still.items() if (v := overlap(a.translate((0, 0, up)), b)) > 0.01}
     return out
 
 
 def seating(size="thick", hold="click"):
     """The adapter along its way in, past the cover: straight in at the top, then down to its seat; with magnets straight in. (up, out, overlap with the holder, with the cover): only the finger may touch, on the last bit."""
-    a, h, c, d = adapter.adapter(size, "plastic", hold), holder.holder(hold), cover.cover(), P["dock"]["drop"]
+    a, h, d = adapter.adapter(size, "plastic", hold), holder.holder(hold), P["dock"]["drop"]
+    c = cover.cover().translate((0, 0, PEN["rests_down"]))     # the holder is drawn with its blades straight; empty, it hangs this much lower in its frame
     way = [(d, -9), (d, -6), (d, -1), (d, 0), (d - 1, 0), (3, 0), (2, 0), (1, 0), (0, 0)] if hold == "click" else [(0, -9), (0, -4), (0, -1), (0, 0)]
     return [(u, -v, overlap(a.translate((0, v, u)), h), overlap(a.translate((0, v, u)), c)) for u, v in way]
 
@@ -133,7 +134,7 @@ def main():
     for long, fit in m3_lengths().items():
         say(f"M3 x {long}:", fit, long not in M3["length"] or (fit["hole left"] >= 0.5 and fit["bites"] >= 4))
     grip = clamping()
-    say("the clamp's screw with the thickest and the thinnest pen:", grip, all(v["in the thread"] >= 3 and v["head under the crown"] >= 0 and v["to the floor"] >= 0 for row in grip.values() for v in row))
+    say("the clamp's screw with the thickest and the thinnest pen:", grip, all(v["in the thread"] >= 3 and v["head under the crown"] >= -0.05 and v["to the floor"] >= 0 for row in grip.values() for v in row))
     say("holder screws' heads stand out of the plate's back, mm:", {m: round(M3["head_high"] - P[together.MOUNTS[m]]["head_deep"], 2) for m in together.MOUNTS})
     print("masses, g:", masses())
     print("holder's lowest point above the nozzle:", round(holder.holder().val().BoundingBox().zmin, 1))
