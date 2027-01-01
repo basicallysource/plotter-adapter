@@ -31,7 +31,7 @@ def load():
 
 def files(handle, part):
     """{variant: the name of its print file}; a part without variants has one, called ""."""
-    return {v: f"{handle}-{v}" if v else handle for v in part["variants"]} if "variants" in part else {"": handle}
+    return {v: f"{handle}-{v}" for v in part["variants"]} if "variants" in part else {"": handle}
 
 
 def shape(solid):
@@ -103,7 +103,7 @@ def check():
 def bump(handle, step, message, day=None):
     book = load()
     part = book["parts"][handle]
-    old, names = part["versions"][0], files(handle, part)
+    old, names = (part["versions"] or [{"version": "0.0.0", "shapes": {}}])[0], files(handle, part)
     shapes = {v: shape(settle(n, printed(n))) for v, n in names.items()}
     if set(shapes) == set(old["shapes"]) and not any(differs(old["shapes"][v], s) for v, s in shapes.items()):
         raise SystemExit(f"{handle} is still the shape of {old['version']}: nothing to name")
@@ -117,7 +117,7 @@ def bump(handle, step, message, day=None):
 
 
 def amount(part):
-    return f"{part['needed']}" + (f" for each {part['per']}" if "per" in part else "")
+    return f"{part['needed']}" + (f" for each {part['per']}" if "per" in part else "") + (f", {part['choice']}" if "choice" in part else "")
 
 
 def title(name):

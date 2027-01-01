@@ -36,7 +36,7 @@ PARTS = {
     "cover": (cover.cover, front_down),
     "clip-on-plate": (clip_on_plate.clip_on_plate, front_down),
     "plate": (plate.plate, front_down),
-    **{"-".join(filter(None, ("adapter", size, kind))): (functools.partial(adapter.adapter, size, *how), top_down) for kind, how in adapter.KINDS.items() for size in adapter.A["sizes"]},
+    **{f"{kind}-{size}": (functools.partial(adapter.adapter, size, *how), top_down) for kind, how in adapter.KINDS.items() for size in adapter.A["sizes"]},
     "gauge": (gauge.gauge, None),
     "gauge-magnet": (lambda: gauge.gauge("magnet"), None),
     "board-back": (board.back, top_down_across),

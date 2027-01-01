@@ -46,16 +46,11 @@
      }
     }
    ],
-   "variants": {
-    "": {},
-    "magnet": {
-     "for": "holds the pen adapters with four round magnets, 5 x 3 mm, instead of the click"
-    }
-   }
+   "where": "head"
   },
   "cover": {
    "name": "Front cover",
-   "for": "Closes the holder's front over everything that moves. Two M3 screws hold it, in opposite corners.",
+   "for": "Closes the holder's front over everything that moves. Two screws in opposite corners hold it.",
    "needed": 1,
    "print": {
     "material": "PLA",
@@ -64,19 +59,21 @@
     "walls": 3,
     "infill_percent": 25
    },
-   "versions": []
+   "versions": [],
+   "where": "head"
   },
   "clip-on-plate": {
    "name": "Clip-on back plate",
-   "for": "Hangs in place of the head's front cover, reaches around both sides and clicks in behind; the holder screws to it.",
+   "for": "Hangs in place of the head's front cover, reaches around both sides and clicks in behind. The holder screws to it.",
    "needed": 1,
    "mount": "clip-on",
    "print": {
     "material": "PLA",
-    "down": "Smooth face down, rim up.",
+    "down": "Smooth face down, side pieces up.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 25
+    "infill_percent": 25,
+    "notes": "The slot in the right side is bridged. The strip that closes it comes loose the first time you bend that side outward: it is meant to."
    },
    "versions": [
     {
@@ -106,7 +103,24 @@
       }
      }
     }
-   ]
+   ],
+   "where": "head"
+  },
+  "holder-magnet": {
+   "name": "Holder for magnets",
+   "for": "Instead of the holder: four round magnets, 5 x 3 mm, hold the pen adapters. Goes with the magnet adapters and the magnet height stand.",
+   "needed": 1,
+   "where": "head",
+   "print": {
+    "material": "PLA",
+    "down": "Front face down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25,
+    "notes": "0.4 mm nozzle: the blades are two lines thick."
+   },
+   "versions": [],
+   "choice": "if you choose this kind"
   },
   "plate": {
    "name": "Flat back plate",
@@ -148,11 +162,12 @@
       }
      }
     }
-   ]
+   ],
+   "where": "head"
   },
   "adapter": {
    "name": "Pen adapter",
-   "for": "Stays on the pen, above its cap. A clamp printed inside it presses the pen into a V; one M3 screw in front tightens it.",
+   "for": "Stays on the pen, above its cap. A clamp printed inside it presses the pen into a V; one screw in front tightens it.",
    "needed": 1,
    "per": "pen",
    "variants": {
@@ -173,77 +188,15 @@
       14.0,
       18.5
      ]
-    },
-    "thin-insert": {
-     "pen_mm": [
-      7.0,
-      10.5
-     ],
-     "for": "its screw runs in a heat insert, M3 x 5.7"
-    },
-    "medium-insert": {
-     "pen_mm": [
-      10.0,
-      14.5
-     ],
-     "for": "its screw runs in a heat insert, M3 x 5.7"
-    },
-    "thick-insert": {
-     "pen_mm": [
-      14.0,
-      18.5
-     ],
-     "for": "its screw runs in a heat insert, M3 x 5.7"
-    },
-    "thin-magnet": {
-     "pen_mm": [
-      7.0,
-      10.5
-     ],
-     "for": "held by four round magnets, 5 x 3 mm"
-    },
-    "medium-magnet": {
-     "pen_mm": [
-      10.0,
-      14.5
-     ],
-     "for": "held by four round magnets, 5 x 3 mm"
-    },
-    "thick-magnet": {
-     "pen_mm": [
-      14.0,
-      18.5
-     ],
-     "for": "held by four round magnets, 5 x 3 mm"
-    },
-    "thin-magnet-insert": {
-     "pen_mm": [
-      7.0,
-      10.5
-     ],
-     "for": "magnets and a heat insert"
-    },
-    "medium-magnet-insert": {
-     "pen_mm": [
-      10.0,
-      14.5
-     ],
-     "for": "magnets and a heat insert"
-    },
-    "thick-magnet-insert": {
-     "pen_mm": [
-      14.0,
-      18.5
-     ],
-     "for": "magnets and a heat insert"
     }
    },
    "print": {
     "material": "PLA",
-    "down": "Top end down, so that the smooth curve stands upright.",
+    "down": "Top end down.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 25
+    "infill_percent": 25,
+    "notes": "The clamp prints inside and comes free with the first turn of the screw."
    },
    "versions": [
     {
@@ -313,15 +266,90 @@
       }
      }
     }
-   ]
+   ],
+   "where": "pen"
+  },
+  "adapter-insert": {
+   "name": "Pen adapter for a heat insert",
+   "for": "Like the pen adapter, but its screw runs in a brass heat insert, M3 x 5.7.",
+   "needed": 1,
+   "per": "pen",
+   "where": "pen",
+   "variants": {
+    "thin": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ]
+    },
+    "medium": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ]
+    },
+    "thick": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ]
+    }
+   },
+   "print": {
+    "material": "PLA",
+    "down": "Top end down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25,
+    "notes": "The clamp prints inside and comes free with the first turn of the screw."
+   },
+   "versions": [],
+   "choice": "if you choose this kind"
+  },
+  "adapter-magnet": {
+   "name": "Pen adapter with magnets",
+   "for": "Like the pen adapter, but four round magnets, 5 x 3 mm, hold it in the holder for magnets.",
+   "needed": 1,
+   "per": "pen",
+   "where": "pen",
+   "variants": {
+    "thin": {
+     "pen_mm": [
+      7.0,
+      10.5
+     ]
+    },
+    "medium": {
+     "pen_mm": [
+      10.0,
+      14.5
+     ]
+    },
+    "thick": {
+     "pen_mm": [
+      14.0,
+      18.5
+     ]
+    }
+   },
+   "print": {
+    "material": "PLA",
+    "down": "Top end down.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25,
+    "notes": "The clamp prints inside and comes free with the first turn of the screw."
+   },
+   "versions": [],
+   "choice": "if you choose this kind"
   },
   "gauge": {
    "name": "Height stand",
-   "for": "Stands on the table and holds a pen adapter at the right height: put the pen in, let its tip touch the table, tighten.",
+   "for": "Holds an adapter over the table while you set how far its pen sticks out.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "Back face down, feet up.",
+    "down": "Standing, as it is used.",
     "supports": false,
     "walls": 3,
     "infill_percent": 25
@@ -355,12 +383,22 @@
      }
     }
    ],
-   "variants": {
-    "": {},
-    "magnet": {
-     "for": "for pen adapters with magnets"
-    }
-   }
+   "where": "pen"
+  },
+  "gauge-magnet": {
+   "name": "Height stand for magnets",
+   "for": "The height stand for pen adapters with magnets; it takes four magnets too.",
+   "needed": 1,
+   "where": "pen",
+   "print": {
+    "material": "PLA",
+    "down": "Standing, as it is used.",
+    "supports": false,
+    "walls": 3,
+    "infill_percent": 25
+   },
+   "versions": [],
+   "choice": "if you choose this kind"
   },
   "board-back": {
    "name": "Back piece",

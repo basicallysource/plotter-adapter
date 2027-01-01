@@ -90,7 +90,7 @@ def mount_parts(mount):
 def head(size="thin", d=8.0, mount="clip-on", screws=False, thread="plastic", hold="click"):
     """The parts as (name, shape), pen in and hanging on its stop, seen from the nozzle's tip. screws: with the M3 screws of the frame too."""
     body, jaw = adapter.pieces(size, d, thread, hold)
-    parts = mount_parts(mount) + [("holder", holder.holder(hold)), ("cover", cover.cover()), (f"adapter-{size}", body), ("jaw", jaw), ("clamp-screw", clamp_screw(size, d, thread)), ("pen", pen(d))]
+    parts = mount_parts(mount) + [("holder" if hold == "click" else "holder-magnet", holder.holder(hold)), ("cover", cover.cover()), (f"{next(k for k, how in adapter.KINDS.items() if how[1] == hold and (how[0] == thread or hold == 'magnet'))}-{size}", body), ("jaw", jaw), ("clamp-screw", clamp_screw(size, d, thread)), ("pen", pen(d))]
     parts += [("insert", insert(size))] if thread == "insert" else []
     if hold == "magnet":
         parts += [(f"magnet-{i}", m) for i, m in enumerate(magnets(True) + magnets(False), 1)]

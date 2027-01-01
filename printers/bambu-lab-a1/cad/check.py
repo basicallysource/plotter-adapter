@@ -149,7 +149,7 @@ def main():
     for size, d in tries:
         hits = touching(size, d)
         say(f"{size} adapter, {d} mm pen, axis y {adapter.axis_y(d):.1f}, touching what it should not:", hits or "nothing", not hits)
-    for thread, hold in list(adapter.KINDS.values())[1:]:
+    for thread, hold in (("insert", "click"), ("plastic", "magnet"), ("insert", "magnet")):
         hits = touching("medium", 11.0, "clip-on", thread, hold)
         say(f"medium, {thread}, {hold}, touching what it should not:", hits or "nothing", not hits)
     hits = touching("medium", 11.0, "flat")

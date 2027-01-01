@@ -15,7 +15,7 @@ S, J, L = A["screw"], A["jaw"], A["bell"]
 Z0, Z1 = A["z"]
 MID = (Z0 + Z1) / 2
 SIN, TAN = math.sin(math.radians(A["v_deg"] / 2)), math.tan(math.radians(90 - A["v_deg"] / 2))
-KINDS = {"": ("plastic", "click"), "insert": ("insert", "click"), "magnet": ("plastic", "magnet"), "magnet-insert": ("insert", "magnet")}
+KINDS = {"adapter": ("plastic", "click"), "adapter-insert": ("insert", "click"), "adapter-magnet": ("plastic", "magnet")}     # {part: (what its screw runs in, what holds it)}
 
 
 def axis_y(d):
