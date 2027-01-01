@@ -1,7 +1,9 @@
-"""The dock between the holder and a pen's adapter.
+"""The dock between the holder and a pen's adapter: a click, or magnets.
 
-The adapter goes in from the front 9 mm above its seat and slides down until its shoulder lies on the carriage. A printed
-finger clicks behind the adapter's nub and keeps pressing it left, back and down, so it always lies on the same faces.
+Click: the adapter goes in from the front 6 mm above its seat and slides down onto the groove's floor. A printed finger clicks
+behind the adapter's nub and keeps pressing it left, back and down, so it always lies on the same faces.
+
+Magnets: a blunt pyramid on the adapter's back finds its place in the carriage; magnets on both sides only pull it in.
 """
 import math
 
@@ -9,6 +11,7 @@ import cadquery as cq
 from kit import P, box, rod
 
 D = P["dock"]
+M = D["magnets"]
 X, FACE = D["x"], P["holder"]["y"][0]
 FLANK = math.tan(math.radians(D["flank_deg"]))
 DEPTH = tuple(P["holder"]["blades"]["y"])
@@ -36,33 +39,32 @@ def under_45(z1):
 
 
 def tongues():
-    """What the adapter has on its back: two tongues, the nub between them, the shoulder on top."""
-    deep, s = D["tongue_deep"], D["shoulder"]
+    """What the adapter has on its back: two tongues and the nub. The lower tongue has only its left half, so that the finger's nose passes beside it."""
+    deep, r, free = D["tongue_deep"], D["rib"], D["low_right"]
     out = None
     for z0, z1 in (D["low"], D["high"]):
         t = dovetail(z0, z1, deep, out=1.0).cut(under_45(z1))
-        out = t if out is None else out.union(t)
-    r = D["rib"]
-    out = out.cut(box((X + r["x"][0] - r["air"], X + r["x"][1] + r["air"]), (FACE, 0), (0, D["shoulder"]["z"])))
+        out = t.cut(box((X + free, X + 40), (FACE, 0), (0, 99))) if out is None else out.union(t)
+    out = out.cut(box((X + r["x"][0] - r["air"], X + r["x"][1] + r["air"]), (FACE, 0), (0, 99)))
     left, (_, bottom), (right, top) = D["nub"][0][0], D["nub"][0], D["nub"][-2]
     roof = [(left, top - 0.01), (right, top - 0.01), (right, top + deep), (left, top + deep)]
-    wide = 2.6
-    block = [(left, bottom), (left + wide, bottom), (left + wide, top + deep), (left, top + deep)]
+    block = [(left, bottom), (free, bottom), (free, top + deep), (left, top + deep)]
     out = out.union(slab(D["nub"], FACE, FACE + deep, deep * FLANK).cut(box((X - 40, X + left), (-60, 0), (0, 99))))
     for points, lean in ((roof, deep * FLANK), (block, 0.0)):
         out = out.union(slab(points, FACE - 0.5 if not lean else FACE, FACE + deep, lean).cut(under_45(top + deep)).cut(box((X - 40, X + left), (-60, 0), (0, 99))))
-    return out.union(box((X - s["half_width"], X + s["half_width"]), (FACE - 1, s["back_y"]), (s["z"], s["z"] + s["thick"])).edges("|Z and >Y").fillet(2.0))
+    return out
 
 
-def groove(z0, z1):
-    """The way for the tongues: two pairs of lips with windows above them, and an eased front edge."""
-    deep, l, r = D["groove_deep"], D["clear_left"], D["clear_right"]
-    g = dovetail(z0 - 1, z1 + 1, deep, l, r)
-    ease = cq.Workplane("XY", origin=(0, 0, z0 - 1)).polyline([(X - D["half_width"] - l - 0.6, FACE - 0.01), (X + D["half_width"] + r + 0.6, FACE - 0.01), (X + D["half_width"] + r, FACE + 0.6), (X - D["half_width"] - l, FACE + 0.6)]).close().extrude(z1 - z0 + 2)
-    g = g.union(ease)
-    w = D["half_width"] + deep * FLANK + 1.0
-    for a, b in ((D["low"][1] - 0.3, D["high"][0] - 0.3), (D["high"][1] - 0.3, z1 + 1)):
-        g = g.union(box((X - w, X + w), (FACE - 1, FACE + deep), (a, b)))
+def groove(top):
+    """The way for the tongues, open at the top and closed under the lower one: that floor carries the adapter. Two pairs of lips, windows above them, an eased front edge."""
+    deep, l, r, a = D["groove_deep"], D["clear_left"], D["clear_right"], D["half_width"]
+    floor, free = D["low"][0], D["nub"][0][1] - 0.3
+    w = a + deep * FLANK + 1.0
+    g = dovetail(floor, top + 1, deep, l, r)
+    ease = cq.Workplane("XY", origin=(0, 0, floor)).polyline([(X - a - l - 0.6, FACE - 0.01), (X + a + r + 0.6, FACE - 0.01), (X + a + r, FACE + 0.6), (X - a - l, FACE + 0.6)]).close().extrude(top + 1 - floor)
+    g = g.union(ease).cut(box((X + D["low_right"] + 0.6, X + 40), (-60, 0), (0, free)))
+    for x0, x1, z0, z1 in ((X - w, X, D["low"][1] - 0.3, D["high"][0] - 0.3), (X, X + w, free, D["high"][0] - 0.3), (X - w, X + w, D["high"][1] - 0.3, top + 1)):
+        g = g.union(box((x0, x1), (FACE - 1, FACE + deep), (z0, z1)))
     return g
 
 
@@ -71,19 +73,19 @@ def rib(z0, z1):
 
 
 def finger(back):
-    """(what to cut from the carriage, the finger itself): a leaf hanging from the carriage's top, an arm, and a round nose."""
+    """(what to cut from the carriage, the finger itself): a leaf standing up from below, an arm, and a round nose."""
     F = D["finger"]
     nx, nz = F["nose"]
-    a, b = F["leaf_x"]
+    (a, b), foot = F["leaf_x"], F["anchor_z"]
     lo, hi = nz - F["arm_half"], nz + F["arm_half"]
     room = 0.9
-    cut = slab([(a - F["slot_left"], lo - room), (b + F["slot_right"], lo - room), (b + F["slot_right"], F["anchor_z"]), (a - F["slot_left"], F["anchor_z"])], FACE - 1, back + 9)
-    rib = D["rib"]["x"][1]
-    cut = cut.union(slab([(rib, lo - room), (a, lo - room), (a, hi + room), (rib, hi + room)], FACE - 1, back + 9))
-    leaf = slab([(a, lo), (b, lo), (b, F["anchor_z"] + 0.5), (a, F["anchor_z"] + 0.5)], FACE, back)
+    cut = slab([(a - F["slot_left"], foot), (b + F["slot_right"], foot), (b + F["slot_right"], hi + room), (a - F["slot_left"], hi + room)], FACE - 1, back + 9)
+    edge = D["rib"]["x"][1]
+    cut = cut.union(slab([(edge, lo - room), (a, lo - room), (a, hi + room), (edge, hi + room)], FACE - 1, back + 9))
+    leaf = slab([(a, foot - 0.5), (b, foot - 0.5), (b, hi), (a, hi)], FACE, back)
     for x, s in ((a, -1), (b, 1)):
         r = 1.0
-        leaf = leaf.union(slab([(x, F["anchor_z"] - r), (x + s * r, F["anchor_z"]), (x, F["anchor_z"] + 0.1)], FACE, back))
+        leaf = leaf.union(slab([(x, foot + r), (x + s * r, foot), (x, foot - 0.1)], FACE, back))
     r, deep = F["nose_r"], D["tongue_deep"]
     arm = slab([(nx + deep * FLANK + 0.3, lo), (a + 0.5, lo), (a + 0.5, hi), (nx + deep * FLANK + 0.3, hi)], FACE, back)
     octagon = [(nx + r * math.cos(math.radians(t)), nz + r * math.sin(math.radians(t))) for t in range(0, 360, 20)]
@@ -92,7 +94,55 @@ def finger(back):
     return cut, leaf.union(arm).union(web).union(nose)
 
 
-def leaf_edge_relief():
-    """The finger's front edge lies in the carriage's face: the adapter keeps this much air over it."""
-    F = D["finger"]
-    return box((X + 1.0, X + 40), (FACE - P["adapter"]["finger_relief"], FACE + 0.01), (F["nose"][1] - F["arm_half"] - 1.2, F["nose"][1] + F["arm_half"] + 1.2))
+def finger_relief():
+    """The finger's front edge lies in the carriage's face: the adapter keeps a little air over it, and over the way it bends."""
+    F, y = D["finger"], (FACE - P["adapter"]["finger_relief"], FACE + 0.01)
+    (a, b), z = F["leaf_x"], F["nose"][1]
+    arm = box((X + 1.0, X + b + 1.8), y, (z - F["arm_half"] - 1.2, z + F["arm_half"] + 1.2))
+    return arm.union(box((X + a - 1.0, X + b + 1.8), y, (0, z)))
+
+
+def pyramid(deep, front=0.0):
+    """The blunt pyramid, from `front` before the carriage's face to `deep` behind it."""
+    p, out = M["plug"], []
+    side, end = math.tan(math.radians(p["side_deg"])), math.tan(math.radians(p["end_deg"]))
+    for y in (-front, deep):
+        w, (a, b) = p["half"] - y * side, p["z"]
+        out.append(cq.Workplane("XZ", origin=(0, FACE + y, 0)).polyline([(X - w, a + y * end), (X + w, a + y * end), (X + w, b - y * end), (X - w, b - y * end)]).close().wire().val())
+    return cq.Workplane(obj=cq.Solid.makeLoft(out, True))
+
+
+def ribs_in(hole, x, z, y0, y1):
+    """Three low ribs along a magnet's hole, so that it stays where it is pushed."""
+    r = M["hole"] / 2
+    for t in (90, 210, 330):
+        c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
+        far = r + 0.4 - M["rib"]
+        hole = hole.cut(rod(0.8, (x + far * c, y0, z + far * s), (x + far * c, y1, z + far * s)))
+    return hole
+
+
+def magnet_holes(back):
+    """In the carriage or the stand: holes from behind, a thin skin left in front, where the magnets end up."""
+    out = pyramid(M["plug"]["deep"] + 0.4, 0.01)
+    for x, z in M["at"]:
+        y0 = FACE + M["skin"]
+        out = out.union(ribs_in(rod(M["hole"], (X + x, y0, z), (X + x, back + 1, z)), X + x, z, y0 - 1, back + 2))
+    return out
+
+
+def magnet_slots():
+    """In the adapter: on each side one hole from behind, and from it a slot up and down, behind a thin skin. The two magnets push each other to its ends."""
+    y1 = FACE - M["face_gap"] - M["skin"]
+    y0, h, out = y1 - M["slot"], M["hole"] / 2, None
+    for x in sorted({x for x, _ in M["at"]}):
+        zs = sorted(z for a, z in M["at"] if a == x)
+        mid = sum(zs) / 2
+        cut = box((X + x - h, X + x + h), (y0, y1), tuple(zs)).union(rod(M["entry"], (X + x, y0, mid), (X + x, FACE + 1, mid)))
+        for z in zs:
+            cut = cut.union(rod(M["hole"], (X + x, y0, z), (X + x, y1, z)))
+        for s in (-1, 1):     # a low bump each is pushed over
+            z = mid + s * (abs(zs[1] - mid) - M["d"] / 2 - 0.3)
+            cut = cut.cut(rod(0.8, (X + x - 9, y0 - 0.4 + M["bump"], z), (X + x + 9, y0 - 0.4 + M["bump"], z)))
+        out = cut if out is None else out.union(cut)
+    return out
