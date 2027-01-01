@@ -17,158 +17,150 @@
   "backing_max": 0.7
  },
  "board": {
-  "thickness": 8.0,
-  "middle": {
-   "length": 250.0,
-   "width": 218.0,
-   "bottom_chamfer": 0.5,
-   "top_round": 1.0,
-   "lies_x": [
-    19.0,
-    237.0
+  "_about": "The printer's own steel plate is the board: the sheet lies on it, on a card. A back piece and a front shelf clasp the bed's corners and hold the sheet's four corners. thickness: how far the card lies above the steel plate.",
+  "thickness": 0.0,
+  "backing": 0.35,
+  "box": [
+   20.0,
+   -53.0,
+   236.8,
+   231.0
+  ],
+  "plate": 4.2,
+  "paper_corner": {
+   "_about": "The same at all four corners: stops beside the sheet, and a thin leaf whose nose presses on it. x is the left side's; the right side mirrors it about the bed's middle, x 128.",
+   "stop_x": 20.0,
+   "right_play": 0.75,
+   "back_stop_y": 230.95,
+   "front_stop_y": -50.3,
+   "stop_reach_x": 31.0,
+   "slot": 0.6,
+   "leaf": {
+    "root_x": 6.5,
+    "nose_x": 24.4,
+    "width": 7.0,
+    "thick": 1.2
+   },
+   "nose": {
+    "low": -0.25,
+    "tip_d": 1.8,
+    "slope_deg": 30.0
+   },
+   "side_stop": {
+    "back": 8.0,
+    "front": 2.8
+   }
+  },
+  "clasp": {
+   "_about": "What holds the bed: a jaw under it, pulled up by one screw from above. Its heel stands on the plate from below, its toe reaches under the bed, and it leans by itself to a bed between bed_thick[0] and [1] below the steel plate's top; drawn as it touches one of `touch`. The toe is seven times as far from the screw as the heel is, so the bed feels little of the screw's pull. It lands behind the bed's own screws.",
+   "jaw_x": [
+    4.5,
+    17.5
    ],
-   "lies_y": [
-    -15.7,
-    234.3
+   "post": 9.5,
+   "screw_in": 3.5,
+   "arm": 36.0,
+   "arm_thick": 5.5,
+   "toe": 4.0,
+   "back_face_y": 261.0,
+   "front_face_y": -10.6,
+   "cheek_deep": 7.0,
+   "wall_deep": 8.0,
+   "seat_z": 2.6,
+   "lean_deg": 3.0,
+   "touch": -13.8,
+   "bed_thick": [
+    -15.3,
+    -12.8
    ]
   },
-  "joint": {
-   "z": 3.6,
-   "hole": 2.8,
-   "depth": 14.0,
-   "short_edges_at": [
-    12.0,
-    60.5,
-    109.0,
-    157.5,
-    206.0
+  "back": {
+   "bar_y": [
+    233.0,
+    242.5
    ],
-   "long_edges_at": [
-    25.0,
-    125.0,
-    225.0
-   ]
+   "bar_z": 1.6,
+   "stop_y": 259.05,
+   "stop_x": [
+    17.7,
+    21.3
+   ],
+   "side_wall": [
+    -4.0,
+    -1.55
+   ],
+   "tab_relief": {
+    "_about": "the bed's own little stops for the plate stand up here",
+    "x": [
+     7.3,
+     14.7
+    ],
+    "y": [
+     256.5,
+     261.0
+    ],
+    "z": 1.5
+   },
+   "spring": {
+    "_about": "a leaf on the right side that pushes the piece against the bed's left side",
+    "x": [
+     -3.9,
+     -1.9
+    ],
+    "from_y": 222.0,
+    "root_y": 248.0,
+    "bump_y": 226.0,
+    "press": 0.8
+   },
+   "corner": {
+    "_about": "middle of the rounding of the bed's back left corner, its radius, and the air around it",
+    "at": [
+     6.0,
+     251.5
+    ],
+    "r": 7.5,
+    "air": 0.45
+   }
   },
-  "_about": "Middle: a plain plate drawn 250 x 218 (x, y as printed), lying turned by 90 degrees on the printer: 218 along X, 250 along Y.",
-  "front": {
-   "y": [
-    -51.0,
-    -15.7
+  "shelf": {
+   "low": -14.0,
+   "skin": 1.2,
+   "wall": 1.3,
+   "front_y": -53.0,
+   "plate_to_y": 22.0,
+   "strip_x": 4.6,
+   "window_y": [
+    -37.3,
+    -21.0
    ],
-   "below": 4.0,
-   "corner": 4.0,
+   "window_x": 27.0,
+   "gap": 0.8,
+   "lip_gap": 0.6,
+   "screws": [
+    [
+     0.9,
+     -25.0
+    ],
+    [
+     0.9,
+     -48.0
+    ]
+   ],
+   "wall_right": [
+    -3.1,
+    -1.9
+   ],
+   "ribs": 10,
    "tongue": {
-    "_about": "reaches under the middle's edge: to the bed's front on the left, to the plate's front lip on the right",
-    "top": 0.0,
-    "parts": [
-     {
-      "x": [
-       19.0,
-       66.0
-      ],
-      "to_y": -0.7
-     },
-     {
-      "x": [
-       84.0,
-       237.0
-      ],
-      "to_y": -10.3
-     }
-    ]
-   },
-   "web": 3.0,
-   "through": 3.6,
-   "head_d": 6.4,
-   "side_screw": {
-    "y": -30.0,
-    "deep": 7.0
-   },
-   "head_flat": 3.0
+    "_about": "the jaw pulls on a tongue of the corner, free but at its inner end, so that its bending does not tilt the shelf",
+    "slot": 0.8,
+    "x": 2.4,
+    "root_y": 14.0
+   }
   },
-  "rail": {
-   "leg": 3.0,
-   "gap": 1.0,
-   "lip": 1.4,
-   "over_sheet": 3.0,
-   "stop_play": 0.1,
-   "side_play_right": 0.4,
-   "through": 3.6,
-   "round": 1.0,
-   "side_y": [
-    -38.0,
-    212.0
-   ]
-  },
-  "back_rail": {
-   "screws_at_x": [
-    31.0,
-    225.0
-   ],
-   "hook_notches": [
-    [
-     73.0,
-     88.0
-    ],
-    [
-     168.0,
-     183.0
-    ]
-   ],
-   "homing_notch": [
-    87.0,
-    161.0
-   ]
-  },
-  "hook": {
-   "_about": "slides up onto a loose screw in the middle's back edge at hole_x, whose head sits between leg and bend; the arm holds the bed's back edge at Y 259, its toe rides against the plate's stopper",
-   "hole_x": [
-    79.5,
-    176.5
-   ],
-   "body": [
-    [
-     74.0,
-     87.0
-    ],
-    [
-     169.0,
-     182.0
-    ]
-   ],
-   "toe_to": [
-    91.2,
-    164.9
-   ],
-   "toe_from_y": 249.5,
-   "leg": 3.0,
-   "height": 7.5,
-   "strip": 2.4,
-   "spring": 1.55,
-   "bend_y": [
-    241.2,
-    248.3
-   ],
-   "bend_top": 8.0,
-   "head_d": 6.2,
-   "face_y": 259.0,
-   "preload": 0.8,
-   "down": 5.0,
-   "toe": 2.4
-  },
-  "clip": {
-   "at_x": [
-    46.0,
-    128.0,
-    210.0
-   ],
-   "width": 36.0,
-   "thick": 1.5,
-   "throat": 19.0,
-   "grip": 7.0,
-   "closed_by": 0.8
-  },
-  "backing": 0.35
+  "hole": 2.8,
+  "through": 3.4,
+  "head_d": 6.2
  },
  "head": {
   "_about": "The A1's head seen from its nozzle's tip: x right, y back, z up. From a CAD model measured on a real A1, checked against the maker's front photo. Depth: another maker's drawn offset says 20 instead of 15; a cross test settles it.",
@@ -689,84 +681,194 @@
  },
  "clamps": [
   {
-   "name": "left rail",
+   "name": "back corner",
    "box": [
-    16,
-    -38,
-    23.1,
-    212
+    -4,
+    214.8,
+    20,
+    259
    ],
-   "top": 10.4
+   "top": 4.2
   },
   {
-   "name": "right rail",
+   "name": "back corner's screw",
    "box": [
-    233.4,
-    -38,
-    240,
-    212
+    2.4,
+    259,
+    21.3,
+    271
    ],
-   "top": 10.4
+   "top": 5.6
   },
   {
-   "name": "back rail",
+   "name": "back tongue",
    "box": [
-    16,
-    228,
-    240,
-    237.3
+    20,
+    223.35,
+    27.9,
+    231
    ],
-   "top": 10.4
+   "top": 4.2
   },
   {
-   "name": "front clip",
+   "name": "back stop",
    "box": [
-    28,
-    -62,
-    64,
-    -41.5
+    20,
+    230.9,
+    31,
+    242.5
    ],
-   "top": 10.8
+   "top": 4.2
   },
   {
-   "name": "front clip",
+   "name": "front corner",
    "box": [
-    110,
-    -62,
-    146,
-    -41.5
+    -4,
+    -21,
+    19,
+    22
    ],
-   "top": 10.8
+   "top": 5.6
   },
   {
-   "name": "front clip",
+   "name": "front corner",
    "box": [
-    192,
-    -62,
-    228,
-    -41.5
+    -4,
+    -53,
+    4.6,
+    -21
    ],
-   "top": 10.8
+   "top": 5.6
   },
   {
-   "name": "hook",
+   "name": "front corner",
    "box": [
-    74,
-    234.3,
-    91.2,
-    260.6
+    4.6,
+    -53,
+    20,
+    -37.3
    ],
-   "top": 8
+   "top": 4.2
   },
   {
-   "name": "hook",
+   "name": "front tongue",
    "box": [
-    164.9,
-    234.3,
-    182,
-    260.6
+    20,
+    -49.7,
+    27.9,
+    -42.7
    ],
-   "top": 8
+   "top": 4.2
+  },
+  {
+   "name": "front stop",
+   "box": [
+    20,
+    -53,
+    31,
+    -50.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back corner",
+   "box": [
+    236,
+    214.8,
+    260,
+    259
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back corner's screw",
+   "box": [
+    234.7,
+    259,
+    253.6,
+    271
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "back tongue",
+   "box": [
+    228.1,
+    223.35,
+    236,
+    231
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back stop",
+   "box": [
+    225,
+    230.9,
+    236,
+    242.5
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front corner",
+   "box": [
+    237,
+    -21,
+    260,
+    22
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "front corner",
+   "box": [
+    251.4,
+    -53,
+    260,
+    -21
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "front corner",
+   "box": [
+    236,
+    -53,
+    251.4,
+    -37.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front tongue",
+   "box": [
+    228.1,
+    -49.7,
+    236,
+    -42.7
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front stop",
+   "box": [
+    225,
+    -53,
+    236,
+    -50.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back bar",
+   "box": [
+    31,
+    233,
+    225,
+    242.5
+   ],
+   "top": 4.2
   }
  ]
 }

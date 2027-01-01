@@ -47,16 +47,8 @@ def head_seats(mount="clip-on"):
 
 
 def bed_seats():
-    """The M3 screws of the board, all into the edges of its middle piece but two, which go into the front piece's sides."""
-    J, B, H = P["board"]["joint"], P["board"], P["board"]["hook"]
-    (x0, x1), (y0, y1), z = B["middle"]["lies_x"], B["middle"]["lies_y"], J["z"]
-    leg, web, deep, low = B["rail"]["leg"], B["front"]["web"], J["depth"], B["front"]["side_screw"]
-    out = {f"front-{i}": ((x0 + a, y0 - web, z), (0, -1, 0), web, deep) for i, a in enumerate(J["short_edges_at"], 1)}
-    along = [(low["y"], low["deep"])] + sorted((y1 - a, deep) for a in J["long_edges_at"])
-    for i, (y, far) in enumerate(along, 1):
-        out |= {f"left-{i}": ((x0 - leg, y, z), (-1, 0, 0), leg, far), f"right-{i}": ((x1 + leg, y, z), (1, 0, 0), leg, far)}
-    out |= {f"back-{i}": ((x, y1 + leg, z), (0, 1, 0), leg, deep) for i, x in enumerate(B["back_rail"]["screws_at_x"], 1)}
-    return out | {f"hook-{side}": ((x, y1 + leg, z), (0, 1, 0), H["leg"], deep) for side, x in zip(("left", "right"), H["hole_x"])}
+    """The M3 screws on the bed, all straight down: one for each jaw, two for each front corner on its shelf."""
+    return board.seats()
 
 
 def m3(seats, length=M3["length"][0]):
@@ -78,8 +70,7 @@ def head(size="thin", d=8.0, mount="clip-on", screws=False):
 
 
 def bed(screws=False):
-    """The board on the bed, bed coordinates: (name, shape)."""
-    parts = [("board-middle", board.middle_in_place()), ("board-front", board.front()), ("rail-left", board.side_rail("left")), ("rail-right", board.side_rail("right")), ("rail-back", board.back_rail())]
-    parts += [("hook-left", board.hook(0)), ("hook-right", board.hook(1))]
-    parts += [(f"clip-{i}", board.clip(x, 1.2)) for i, x in enumerate(P["board"]["clip"]["at_x"], 1)]
+    """What holds the sheet, on the bed, in bed coordinates: (name, shape). The jaws are drawn flush, as if the bed were not there: their toes stand inside it by what their arms bend."""
+    parts = [("board-back", board.back()), ("board-front", board.front()), ("front-corner-left", board.front_corner("left")), ("front-corner-right", board.front_corner("right"))]
+    parts += [(f"bed-jaw-{end}-{side}", board.jaw_at(end, side)) for end in board.ENDS for side in ("left", "right")]
     return parts + (m3(bed_seats()) if screws else [])

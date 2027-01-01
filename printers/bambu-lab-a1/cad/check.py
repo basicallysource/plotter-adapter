@@ -3,6 +3,7 @@ import functools
 
 import adapter
 import board
+import board_check
 import clip_on_plate
 import holder
 import plate
@@ -15,7 +16,7 @@ MEANT = {("holder", "adapter"): 3.0, ("adapter", "m5"): 15.0}     # mm3 at most:
 BRUSH = 0.5     # mm3: one head behind the clip-on plate brushes its rim on the way in, by 0.3 mm; a slight tilt lets it by
 
 
-for module, name in ((adapter, "adapter"), (holder, "holder"), (plate, "plate"), (clip_on_plate, "clip_on_plate"), (board, "middle_in_place"), (board, "front")):
+for module, name in ((adapter, "adapter"), (holder, "holder"), (plate, "plate"), (clip_on_plate, "clip_on_plate"), (board, "back"), (board, "front")):
     setattr(module, name, functools.cache(getattr(module, name)))     # drawn once, asked for often
 
 
@@ -42,20 +43,12 @@ def seating(size="thick"):
 
 
 def screws_go_in():
-    """Whether every M3 screw has a way in and its key a way to it: what each way overlaps, mm3. A screw comes along its axis, except a hook's: there the hook slides up onto the screw."""
-    parts, wide, out = {n: s for n, s in together.bed() if not n.startswith("clip")}, M3["head_d"], {}
+    """Whether every M3 screw on the head has a way in along its axis, and its key behind it: what each way overlaps, mm3. Those on the bed: board_check.py."""
+    wide, out = M3["head_d"], {}
 
     def along(seat, way, a, b, d):
         return rod(d, [p + w * a for p, w in zip(seat, way)], [p + w * b for p, w in zip(seat, way)])
 
-    for name, (seat, way, clamps, _) in together.bed_seats().items():
-        if name.startswith("hook"):
-            loose = along(seat, way, -clamps - 1, 0.4, M3["d"]).union(along(seat, way, 0.4, 0.4 + M3["head_high"], wide))
-            key = along(seat, way, M3["head_high"], 77, M3["key"])
-            out[name] = max(overlap(parts[name].translate((0, 0, -d)), loose) for d in (0, 1, 2, 4, 6, 8, 10)) + overlap(parts[name], key)
-        else:
-            path = along(seat, way, 0.01, 60, wide)
-            out[name] = sum(overlap(path, s) for s in parts.values())
     for mount in together.MOUNTS:
         back = together.mount_parts(mount)[0][1]
         for name, (seat, way, _, _) in together.head_seats(mount).items():
@@ -119,7 +112,7 @@ def main():
     say("holder screws' heads stand out of the plate's back:", {m: sunk(m) for m in together.MOUNTS}, sunk("flat") < 0)
     print("masses, g:", masses())
     print("holder's lowest point above the nozzle:", round(holder.holder().val().BoundingBox().zmin, 1))
-    return bad
+    return bad + board_check.main()
 
 
 if __name__ == "__main__":

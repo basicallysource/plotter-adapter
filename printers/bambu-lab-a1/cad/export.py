@@ -17,10 +17,10 @@ from kit import P
 from versions import title
 
 ORANGE, TEAL, PURPLE, BLUE, GRAY, DARK = (0.98, 0.69, 0.16), (0.18, 0.65, 0.59), (0.46, 0.35, 0.82), (0.2, 0.36, 0.85), (0.76, 0.78, 0.81), (0.16, 0.16, 0.2)
-LOOK = {"m3": BLUE, "m5": BLUE, "pen": DARK, "board-middle": TEAL, "clip-on-plate": TEAL, "adapter": TEAL, "latch": PURPLE, "shoe": PURPLE, "gauge": PURPLE, "plate": GRAY}
+LOOK = {"m3": BLUE, "m5": BLUE, "pen": DARK, "board-front": TEAL, "bed-jaw": PURPLE, "clip-on-plate": TEAL, "adapter": TEAL, "latch": PURPLE, "shoe": PURPLE, "gauge": PURPLE, "plate": GRAY}
 HEAD = {"clip-on": "Holder on the clip-on back plate", "flat": "Holder on the flat back plate"}
 # where a part sits, for those that build.py draws lying or at the origin
-SITS = {"board-middle": board.middle_in_place, "latch": lambda: clip_on_plate.latch(P["clip_on_plate"]["latch"]["at_x"][0]), "shoe": lambda: together.shoe_at(12.0)[0], "clip": lambda: board.clip(P["board"]["clip"]["at_x"][0])}
+SITS = {"latch": lambda: clip_on_plate.latch(P["clip_on_plate"]["latch"]["at_x"][0]), "shoe": lambda: together.shoe_at(12.0)[0]}
 
 
 def look(name):

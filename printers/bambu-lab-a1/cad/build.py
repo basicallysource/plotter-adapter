@@ -18,6 +18,11 @@ def top_down(p):
     return p.rotate((0, 0, 0), (0, 1, 0), 180)
 
 
+def top_down_across(p):
+    """From corner to corner of the plate: longer than the plate is wide."""
+    return top_down(p).rotate((0, 0, 0), (0, 0, 1), 45)
+
+
 def on_side(p):
     return p.rotate((0, 0, 0), (0, 1, 0), 90)
 
@@ -33,14 +38,11 @@ PARTS = {
     "adapter-thick": (lambda: adapter.adapter("thick"), top_down),
     "shoe": (adapter.shoe, None),
     "gauge": (gauge.gauge, front_down),
-    "board-middle": (board.middle, None),
-    "board-front": (board.front, None),
-    "rail-left": (lambda: board.side_rail("left"), top_down),
-    "rail-right": (lambda: board.side_rail("right"), top_down),
-    "rail-back": (board.back_rail, top_down),
-    "hook-left": (lambda: board.hook(0), lambda p: on_side(p).rotate((0, 0, 0), (0, 1, 0), 180)),
-    "hook-right": (lambda: board.hook(1), on_side),
-    "clip": (lambda: board.clip(0.0), on_side),
+    "board-back": (board.back, top_down_across),
+    "board-front": (board.front, top_down_across),
+    "front-corner-left": (lambda: board.front_corner("left"), top_down),
+    "front-corner-right": (lambda: board.front_corner("right"), top_down),
+    "bed-jaw": (board.jaw, on_side),
 }
 
 
