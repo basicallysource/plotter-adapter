@@ -366,6 +366,10 @@
    "name": "Back piece",
    "for": "Holds the sheet's two back corners. Lies against the bed's left side and back edge, so it always lands in the same place.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-board-back-full-e3270a49f3ee.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Top down, from corner to corner of the plate.",
@@ -408,6 +412,10 @@
    "name": "Front shelf",
    "for": "Carries the last 48 mm of the sheet in front of the bed, level with the steel plate.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-board-front-full-af043f2677c9.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Top down, from corner to corner of the plate.",
@@ -477,6 +485,10 @@
    "name": "Left front corner",
    "for": "Clasps the bed's corner, carries the shelf and holds the sheet's corner.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-front-corner-left-full-79e37b269be6.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Top down.",
@@ -518,6 +530,10 @@
    "name": "Right front corner",
    "for": "Clasps the bed's corner, carries the shelf and holds the sheet's corner.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-front-corner-right-full-299c58d96a62.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Top down.",
@@ -559,6 +575,10 @@
    "name": "Jaw",
    "for": "Hooks under the bed at each corner; one screw from above pulls it up.",
    "needed": 4,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-bed-jaw-full-653074d4f6ff.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "On its side.",

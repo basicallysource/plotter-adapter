@@ -90,7 +90,7 @@ Then show it to them, with the time it takes.
 Your person opens the page itself (the text, PDF or SVG, not the `.gcode.3mf`) in the app, picks the pen, and presses **Get ready**. Before every start, tell them:
 
 - **The holder is empty.** The printer homes first and presses its nozzle on the plate. A pen would be driven into the board.
-- The board is on, the sheet is tucked under **both side rails**, and the three front clips are on.
+- The board is on, and the sheet is tucked under **all four tongues**, one at each corner.
 - The nozzle is cold, and hands stay clear while it moves.
 - Stay at the printer until the pen is writing.
 

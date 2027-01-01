@@ -62,7 +62,7 @@ The serial number is on the printer's screen, under Settings, Device, and on the
 
 ## Write a page
 
-1. Put the board on the printer. Tuck the sheet under both side rails and put the three clips on the front.
+1. Put the board on the printer. Tuck the sheet's four corners under their tongues.
 2. Drop a file on the app, or type a letter. Pick the pen. The hatched edge is out of the pen's reach.
 3. Press **Get ready** and follow the steps. It homes with the holder empty, comes to the front for the pen, draws a small zigzag in the margin and asks if the line is solid. Then it draws the page.
 
@@ -90,7 +90,7 @@ Flat taped plate: add `--mount flat`. Without it the command line plans for the 
 - **The holder is empty whenever the printer homes.** The nozzle touches the plate then, and a pen hangs 10 mm below the nozzle.
 - **Someone stands at the printer** when a page starts and when a pen goes in.
 - **Hands stay clear** except while it waits for you at the front.
-- **The sheet is under both side rails, with the front clips on.** Once, without that, a sheet slid 8 mm in the middle of a page.
+- **All four corners of the sheet are under their tongues.** On an earlier board, a sheet that was not held at its edges slid 8 mm in the middle of a page.
 - **"Same pen, next page" does not home.** Use it only if nobody pushed the head or the bed since the last page.
 - **Never change a file after it was made.** The check read the file as it was.
 - **Take the board and the holder off** before the next 3D print.
