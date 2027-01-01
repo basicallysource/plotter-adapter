@@ -4,8 +4,9 @@ from pathlib import Path
 
 import cadquery as cq
 
-CAD = Path(__file__).resolve().parent
-P = json.loads((CAD.parent / "params.json").read_text())
+SOURCE = Path(__file__).resolve().parent
+EXPORTS = SOURCE.parent / "exports"
+P = json.loads((SOURCE.parents[1] / "params.json").read_text())
 
 
 def box(x, y, z):
@@ -31,7 +32,7 @@ def settle(name, part):
     return part.translate((-(b.xmin + b.xmax) / 2, -(b.ymin + b.ymax) / 2, -b.zmin))
 
 
-def write(name, part, folder=CAD / "stl"):
+def write(name, part, folder=EXPORTS / "stl"):
     """The print file, lying as it prints."""
     part = settle(name, part)
     b = part.val().BoundingBox()

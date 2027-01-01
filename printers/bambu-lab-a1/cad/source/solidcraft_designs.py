@@ -46,7 +46,7 @@ def compare(facts, design):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    folder, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).parent / "solidcraft").resolve()
+    folder, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parents[1] / "exports" / "solidcraft").resolve()
     out.mkdir(parents=True, exist_ok=True)
     steps, wrong = sorted(folder.glob("*.step")), []
     for step in steps:

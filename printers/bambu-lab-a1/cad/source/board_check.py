@@ -20,7 +20,7 @@ FILLED = {"board-back": 0.9, "board-front": 1.0, "front-corner": 0.9, "bed-jaw":
 
 def printer():
     """The printer's own bed and steel plate, in bed coordinates."""
-    here = Path(__file__).resolve().parent.parent / "printer" / "a1.py"
+    here = Path(__file__).resolve().parents[2] / "printer" / "a1.py"
     spec = importlib.util.spec_from_file_location("a1", here)
     a1 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(a1)

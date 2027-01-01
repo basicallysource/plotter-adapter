@@ -1,6 +1,8 @@
 """Write STEP and STL of every part where it works, and one STEP each of the head's and the board's parts together, screws and all.
 
-python export.py FOLDER [clip-on|flat] [thin|medium|thick]      head/ (seen from the nozzle's tip), with the thickest pen of that size, bed/ (bed coordinates), head-together.step, bed-together.step; simulation/clearance.py reads them"""
+python export.py FOLDER [clip-on|flat] [thin|medium|thick]      head/ (seen from the nozzle's tip), with the thickest pen of that size, bed/ (bed coordinates), head-together.step, bed-together.step; simulation/source/clearance.py reads them
+python export.py step [PART ...]                                exports/step/: these parts, and the head and the board put together"""
+import re
 import sys
 from pathlib import Path
 
@@ -9,7 +11,7 @@ import cadquery as cq
 import board
 import together
 from build import PARTS
-from kit import P
+from kit import EXPORTS, P
 from versions import title
 
 ORANGE, TEAL, PURPLE, BLUE, GRAY, DARK, RED, BRASS = (0.98, 0.69, 0.16), (0.18, 0.65, 0.59), (0.46, 0.35, 0.82), (0.2, 0.36, 0.85), (0.76, 0.78, 0.81), (0.16, 0.16, 0.2), (1.0, 0.38, 0.28), (0.84, 0.67, 0.27)
@@ -71,5 +73,17 @@ def export(folder, mount="clip-on", size="medium"):
         all_of_it.export(str(out / f"{where}-together.step"))
 
 
+# the STEP files of several parts put together
+WHOLES = {**{f"head-{mount}": lambda mount=mount: head(mount) for mount in together.MOUNTS}, "board": bed}
+
+
+def step(names):
+    """The STEP files in exports/step/: these parts, each where it sits, and the wholes."""
+    for name in names:
+        cq.exporters.export(placed(name), str(EXPORTS / "step" / f"{name}.step"))
+    for name, whole in WHOLES.items():
+        whole().export(str(EXPORTS / "step" / f"{name}.step"))
+
+
 if __name__ == "__main__":
-    export(*sys.argv[1:4])
+    step(sys.argv[2:]) if sys.argv[1] == "step" else export(*sys.argv[1:4])

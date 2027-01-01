@@ -17,7 +17,7 @@ from machine import gcode_of, params
 from a1pen import Pen
 from a1pen.read import read
 
-HERE = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parents[2]
 SIZES = json.loads((HERE / "printer" / "sizes.json").read_text())
 SHAPES = json.loads((HERE / "params.json").read_text())
 # the printer's parts by what they move with, and where sizes.json says how far they may be off
