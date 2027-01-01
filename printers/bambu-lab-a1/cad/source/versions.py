@@ -140,6 +140,8 @@ def title(name):
     raise KeyError(name)
 
 
+# GitHub shows a STEP file as text instead of saving it; this copy of the repository hands it over as a file
+STEPS_AT = "https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@main/printers/bambu-lab-a1/cad/exports/step"
 PLACES = {"head": "On the print head", "pen": "On the pen", "bed": "On the bed"}
 
 
@@ -154,7 +156,7 @@ def table():
                     note = part["for"] if not variant else "For pens {:g} to {:g} mm thick.".format(*part["variants"][variant]["pen_mm"])
                     many = f"Print {amount(part)}" if part.get("mount") != "flat" else "Not needed with the clip-on plate"
                     cells.append(f'<td align="center" valign="top" width="33%"><a href="stl/{file}.stl"><img src="{part["pictures"][variant]}" alt="{title(file)}"></a><br>'
-                                 f'<b>{title(file)}</b><br>{note}<br>{many}<br><br><b>Download <a href="stl/{file}.stl?raw=true">STL</a> or <a href="step/{file}.step?raw=true">STEP</a></b></td>')
+                                 f'<b>{title(file)}</b><br>{note}<br>{many}<br><br><b>Download <a href="stl/{file}.stl?raw=true">STL</a> or <a href="{STEPS_AT}/{file}.step">STEP</a></b></td>')
         rows = ["<tr>\n" + "\n".join(cells[i:i + 3]) + "\n</tr>" for i in range(0, len(cells), 3)]
         out += [f"### {heading}", "", "<table>", *rows, "</table>", ""]
     return "\n".join(out).strip()
