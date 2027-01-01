@@ -359,42 +359,42 @@
     }
    ]
   },
-  "board-middle": {
-   "name": "Middle",
-   "for": "Lies on the steel plate and carries the paper.",
+  "board-back": {
+   "name": "Back piece",
+   "for": "Holds the sheet's two back corners. Lies against the bed's left side and back edge, so it always lands in the same place.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "Paper side up.",
+    "down": "Top down, from corner to corner of the plate.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 15,
-    "notes": "Needs the whole 250 mm of the plate."
+    "infill_percent": 25,
+    "notes": "226 mm over the plate's diagonal: it fits no other way."
    },
    "versions": [
     {
      "version": "1.0.0",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
      "message": "First version.",
      "shapes": {
       "": {
-       "hash": "61e94d2caba2",
-       "volume_mm3": 434396.5809,
-       "area_mm2": 117968.3844,
+       "hash": "39716045d4de",
+       "volume_mm3": 17177.0163,
+       "area_mm2": 13784.2524,
        "box_mm": [
-        250.0,
-        218.0,
-        8.0
+        220.26861,
+        217.68767,
+        12.2
        ],
        "center_mm": [
-        -0.0,
-        -0.0,
-        4.00137
+        0.83361,
+        1.23532,
+        2.68451
        ],
        "spread_mm": [
-        62.87632,
-        72.06465,
-        95.58273
+        76.47536,
+        76.77448,
+        108.30718
        ]
       }
      }
@@ -402,17 +402,45 @@
    ]
   },
   "board-front": {
-   "name": "Front piece",
-   "for": "Carries the last 33 mm of the page, in front of the steel plate.",
+   "name": "Front shelf",
+   "for": "Carries the last 48 mm of the sheet in front of the bed, level with the steel plate.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "Paper side up.",
+    "down": "Top down, from corner to corner of the plate.",
     "supports": false,
     "walls": 3,
-    "infill_percent": 25
+    "infill_percent": 25,
+    "notes": "It fits no other way."
    },
    "versions": [
+    {
+     "version": "2.0.0",
+     "date": "2026-12-31",
+     "message": "A thin shelf that hangs from the two front corners instead of a thick piece screwed to the middle.",
+     "shapes": {
+      "": {
+       "hash": "10587e243af8",
+       "volume_mm3": 35050.0138,
+       "area_mm2": 52713.6029,
+       "box_mm": [
+        207.01036,
+        207.01036,
+        14.0
+       ],
+       "center_mm": [
+        -0.27198,
+        5.14628,
+        5.2549
+       ],
+       "spread_mm": [
+        58.61438,
+        56.9501,
+        81.46435
+       ]
+      }
+     }
+    },
     {
      "version": "1.0.0",
      "date": "2026-12-30",
@@ -442,13 +470,13 @@
     }
    ]
   },
-  "rail-left": {
-   "name": "Left rail",
-   "for": "Holds down the page's left edge and guides it.",
+  "front-corner-left": {
+   "name": "Left front corner",
+   "for": "Clasps the bed's corner, carries the shelf and holds the sheet's corner.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "Lip down.",
+    "down": "Top down.",
     "supports": false,
     "walls": 3,
     "infill_percent": 25
@@ -456,288 +484,109 @@
    "versions": [
     {
      "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version.",
-     "shapes": {
-      "": {
-       "hash": "70dc396cdfa8",
-       "volume_mm3": 9022.8549,
-       "area_mm2": 8556.0001,
-       "box_mm": [
-        6.95,
-        250.0,
-        10.2
-       ],
-       "center_mm": [
-        1.3744,
-        0.16955,
-        4.38462
-       ],
-       "spread_mm": [
-        71.89905,
-        3.48369,
-        71.84801
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "rail-right": {
-   "name": "Right rail",
-   "for": "Holds down the page's right edge and guides it.",
-   "needed": 1,
-   "print": {
-    "material": "PLA",
-    "down": "Lip down.",
-    "supports": false,
-    "walls": 3,
-    "infill_percent": 25
-   },
-   "versions": [
-    {
-     "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version.",
-     "shapes": {
-      "": {
-       "hash": "54458d3f477b",
-       "volume_mm3": 8842.8549,
-       "area_mm2": 8404.5601,
-       "box_mm": [
-        6.65,
-        250.0,
-        10.2
-       ],
-       "center_mm": [
-        -1.29462,
-        0.17301,
-        4.44944
-       ],
-       "spread_mm": [
-        71.89201,
-        3.44542,
-        71.83943
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "rail-back": {
-   "name": "Back rail",
-   "for": "Stops and holds down the page's top edge.",
-   "needed": 1,
-   "print": {
-    "material": "PLA",
-    "down": "Lip down.",
-    "supports": false,
-    "walls": 3,
-    "infill_percent": 25
-   },
-   "versions": [
-    {
-     "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version.",
-     "shapes": {
-      "": {
-       "hash": "92b501e8bb12",
-       "volume_mm3": 6417.4874,
-       "area_mm2": 6740.3154,
-       "box_mm": [
-        224.0,
-        9.3,
-        10.2
-       ],
-       "center_mm": [
-        -1.24066,
-        1.39005,
-        3.33562
-       ],
-       "spread_mm": [
-        3.889,
-        74.3959,
-        74.37516
-       ]
-      }
-     }
-    }
-   ]
-  },
-  "hook-left": {
-   "name": "Left hook",
-   "for": "Holds the board to the back edge of the bed.",
-   "needed": 1,
-   "print": {
-    "material": "PLA",
-    "down": "On its side, toe up.",
-    "supports": false,
-    "walls": 4,
-    "infill_percent": 40,
-    "brim_mm": 3
-   },
-   "versions": [
-    {
-     "version": "2.0.0",
      "date": "2026-12-31",
-     "message": "Can be screwed in: the leg has a slot, open at the top, that slides onto a loose screw, and the bend moved back 0.7 mm to make room for the screw's head.",
+     "message": "First version.",
      "shapes": {
       "": {
-       "hash": "8e95a138a6f1",
-       "volume_mm3": 1314.0093,
-       "area_mm2": 1641.9972,
+       "hash": "75f17fbfb45b",
+       "volume_mm3": 7691.689,
+       "area_mm2": 6393.1627,
        "box_mm": [
-        13.0,
-        26.3,
-        17.2
+        35.0,
+        75.0,
+        18.2
        ],
        "center_mm": [
-        -0.53978,
-        1.05599,
-        7.55867
+        7.64667,
+        5.21427,
+        4.11259
        ],
        "spread_mm": [
-        9.68781,
-        5.46729,
-        8.96711
-       ]
-      }
-     }
-    },
-    {
-     "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version. Cannot be mounted: it left no room to get the screw in.",
-     "shapes": {
-      "": {
-       "hash": "2b3627b24692",
-       "volume_mm3": 1397.3983,
-       "area_mm2": 1673.6848,
-       "box_mm": [
-        13.0,
-        26.3,
-        17.2
-       ],
-       "center_mm": [
-        -0.69789,
-        0.5122,
-        7.4701
-       ],
-       "spread_mm": [
-        9.77402,
-        5.35792,
-        9.15122
+        21.63214,
+        9.04918,
+        22.69514
        ]
       }
      }
     }
    ]
   },
-  "hook-right": {
-   "name": "Right hook",
-   "for": "Holds the board to the back edge of the bed.",
+  "front-corner-right": {
+   "name": "Right front corner",
+   "for": "Clasps the bed's corner, carries the shelf and holds the sheet's corner.",
    "needed": 1,
    "print": {
     "material": "PLA",
-    "down": "On its side, toe up.",
+    "down": "Top down.",
     "supports": false,
-    "walls": 4,
-    "infill_percent": 40,
-    "brim_mm": 3
+    "walls": 3,
+    "infill_percent": 25
    },
    "versions": [
     {
-     "version": "2.0.0",
-     "date": "2026-12-31",
-     "message": "Can be screwed in: the leg has a slot, open at the top, that slides onto a loose screw, and the bend moved back 0.7 mm to make room for the screw's head.",
-     "shapes": {
-      "": {
-       "hash": "d63d8730c35e",
-       "volume_mm3": 1310.3943,
-       "area_mm2": 1638.367,
-       "box_mm": [
-        13.0,
-        26.3,
-        17.1
-       ],
-       "center_mm": [
-        0.54501,
-        1.03399,
-        7.53221
-       ],
-       "spread_mm": [
-        9.67734,
-        5.44968,
-        8.96679
-       ]
-      }
-     }
-    },
-    {
      "version": "1.0.0",
-     "date": "2026-12-30",
-     "message": "First version. Cannot be mounted: it left no room to get the screw in.",
+     "date": "2026-12-31",
+     "message": "First version.",
      "shapes": {
       "": {
-       "hash": "6c08729f2ab2",
-       "volume_mm3": 1393.7833,
-       "area_mm2": 1670.0545,
+       "hash": "1f61d225a601",
+       "volume_mm3": 6447.9815,
+       "area_mm2": 6004.3982,
        "box_mm": [
-        13.0,
-        26.3,
-        17.1
+        34.1,
+        75.0,
+        18.2
        ],
        "center_mm": [
-        0.70322,
-        0.49011,
-        7.445
+        -6.93115,
+        4.00354,
+        3.28811
        ],
        "spread_mm": [
-        9.76307,
-        5.34017,
-        9.15005
+        22.16893,
+        8.48425,
+        23.23478
        ]
       }
      }
     }
    ]
   },
-  "clip": {
-   "name": "Front clip",
-   "for": "Clamps the page to the board's front edge.",
-   "needed": 3,
+  "bed-jaw": {
+   "name": "Jaw",
+   "for": "Hooks under the bed at each corner; one screw from above pulls it up.",
+   "needed": 4,
    "print": {
     "material": "PLA",
     "down": "On its side.",
     "supports": false,
-    "walls": 3,
-    "infill_percent": 25
+    "walls": 4,
+    "infill_percent": 40
    },
    "versions": [
     {
      "version": "1.0.0",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
      "message": "First version.",
      "shapes": {
       "": {
-       "hash": "f1894374b583",
-       "volume_mm3": 2549.7848,
-       "area_mm2": 3668.3926,
+       "hash": "266f02eeeead",
+       "volume_mm3": 4859.8288,
+       "area_mm2": 2468.9519,
        "box_mm": [
-        14.2,
         20.5,
-        36.0
+        45.5,
+        13.0
        ],
        "center_mm": [
-        -0.0,
-        -1.5476,
-        18.0
+        -3.74614,
+        5.50295,
+        6.5
        ],
        "spread_mm": [
-        12.10691,
-        11.86079,
-        8.4413
+        14.27558,
+        6.71937,
+        14.84838
        ]
       }
      }
