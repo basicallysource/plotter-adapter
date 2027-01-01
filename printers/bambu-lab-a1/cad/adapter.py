@@ -118,11 +118,15 @@ def adapter(size, thread="plastic", hold="click", jaw_front=None):
     return cq.Workplane(obj=cq.Compound.makeCompound([body.val() if body.solids().size() == 1 else body.solids().val(), jaw(size, front, thread).solids().val()]))
 
 
+def apart(whole):
+    """An adapter's two pieces: (body, jaw)."""
+    return tuple(cq.Workplane(obj=s) for s in sorted(whole.solids().vals(), key=lambda s: -s.Volume()))
+
+
 @functools.cache
 def pieces(size, d, thread="plastic", hold="click"):
     """(body, jaw) with the jaw against a pen this thick."""
-    whole = adapter(size, thread, hold, front_of(d) - J["thick"])
-    return tuple(cq.Workplane(obj=s) for s in sorted(whole.solids().vals(), key=lambda s: -s.Volume()))
+    return apart(adapter(size, thread, hold, front_of(d) - J["thick"]))
 
 
 def screw_tip(size, d, thread="plastic"):

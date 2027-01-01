@@ -1,34 +1,35 @@
 # The parts
 
-![Every part with its name](https://assets.basically.website/web/plotter-adapter-parts-full-7b0f20c01b7f.jpg)
-
 | Part | What it is for | How many | How it lies to print | Version |
 | --- | --- | --- | --- | --- |
-| **Holder**<br>`holder` | Carries the pen on two thin printed blades that bend, so the pen can rise 4 mm and presses on the paper like on a spring. | 1 | Front face down. | 1.0.0 |
-| **Clip-on back plate**<br>`clip-on-plate` | Hangs in place of the head's front cover; the holder screws to it. | 1 | Smooth face down, rim up. | 1.0.0 |
-| **Small clip**<br>`latch` | Snaps the clip-on plate to the bottom of the head. | 2 | On its side. | 1.0.0 |
-| **Flat back plate**<br>`plate` | Tapes onto the head's own front cover; the holder screws to it. | 1 | Holder side down, screw pockets up. | 1.0.0 |
-| **Pen adapter**<br>`adapter-thin`: pens 7 to 10.5 mm<br>`adapter-medium`: pens 10 to 14.5 mm<br>`adapter-thick`: pens 14 to 18.5 mm | Stays on the pen and clicks into the holder. | 1 for each pen | Top end down. | 1.0.0 |
-| **Pad**<br>`shoe` | Sits on the tip of the adapter's screw and presses on the pen. | 1 for each adapter | Pocket up. | 1.0.0 |
-| **Height stand**<br>`gauge` | Holds an adapter over the table while you set how far its pen sticks out. | 1 | Flat face down, feet up. | 1.0.0 |
-| **Middle**<br>`board-middle` | Lies on the steel plate and carries the paper. | 1 | Paper side up. | 1.0.0 |
-| **Front piece**<br>`board-front` | Carries the last 33 mm of the page, in front of the steel plate. | 1 | Paper side up. | 1.0.0 |
-| **Left rail**<br>`rail-left` | Holds down the page's left edge and guides it. | 1 | Lip down. | 1.0.0 |
-| **Right rail**<br>`rail-right` | Holds down the page's right edge and guides it. | 1 | Lip down. | 1.0.0 |
-| **Back rail**<br>`rail-back` | Stops and holds down the page's top edge. | 1 | Lip down. | 1.0.0 |
-| **Left hook**<br>`hook-left` | Holds the board to the back edge of the bed. | 1 | On its side, toe up. | 2.0.0 |
-| **Right hook**<br>`hook-right` | Holds the board to the back edge of the bed. | 1 | On its side, toe up. | 2.0.0 |
-| **Front clip**<br>`clip` | Clamps the page to the board's front edge. | 3 | On its side. | 1.0.0 |
+| **Holder**<br>`holder` | Carries the pen on two thin printed blades that bend, so the pen can rise 4 mm and presses on the paper like on a spring. | 1 | Front face down. | 2.0.0 |
+| **Front cover**<br>`cover` | Closes the holder's front over everything that moves. Two screws in opposite corners hold it. | 1 | Front face down. | 1.0.0 |
+| **Clip-on back plate**<br>`clip-on-plate` | Hangs in place of the head's front cover, reaches around both sides and clicks in behind. The holder screws to it. | 1 | Smooth face down, side pieces up. | 2.0.0 |
+| **Holder for magnets**<br>`holder-magnet` | Instead of the holder: four round magnets, 5 x 3 mm, hold the pen adapters. Goes with the magnet adapters and the magnet height stand. | 1, if you choose this kind | Front face down. | 1.0.0 |
+| **Flat back plate**<br>`plate` | Tapes onto the head's own front cover; the holder screws to it. | 1, in place of the clip-on one | Holder side down, screw pockets up. | 1.1.0 |
+| **Pen adapter**<br>`adapter-thin`: pens 7 to 10.5 mm<br>`adapter-medium`: pens 10 to 14.5 mm<br>`adapter-thick`: pens 14 to 18.5 mm | Stays on the pen, above its cap. A clamp printed inside it presses the pen into a V; one screw in front tightens it. | 1 for each pen | Top end down. | 2.0.0 |
+| **Pen adapter for a heat insert**<br>`adapter-insert-thin`: pens 7 to 10.5 mm<br>`adapter-insert-medium`: pens 10 to 14.5 mm<br>`adapter-insert-thick`: pens 14 to 18.5 mm | Like the pen adapter, but its screw runs in a brass heat insert, M3 x 5.7. | 1 for each pen, if you choose this kind | Top end down. | 1.0.0 |
+| **Pen adapter with magnets**<br>`adapter-magnet-thin`: pens 7 to 10.5 mm<br>`adapter-magnet-medium`: pens 10 to 14.5 mm<br>`adapter-magnet-thick`: pens 14 to 18.5 mm | Like the pen adapter, but four round magnets, 5 x 3 mm, hold it in the holder for magnets. | 1 for each pen, if you choose this kind | Top end down. | 1.0.0 |
+| **Height stand**<br>`gauge` | Holds an adapter over the table while you set how far its pen sticks out. | 1 | Standing, as it is used. | 2.0.0 |
+| **Height stand for magnets**<br>`gauge-magnet` | The height stand for pen adapters with magnets; it takes four magnets too. | 1, if you choose this kind | Standing, as it is used. | 1.0.0 |
+| **Back piece**<br>`board-back` | Holds the sheet's two back corners. Lies against the bed's left side and back edge, so it always lands in the same place. | 1 | Top down, from corner to corner of the plate. | 1.0.0 |
+| **Front shelf**<br>`board-front` | Carries the last 48 mm of the sheet in front of the bed, level with the steel plate. | 1 | Top down, from corner to corner of the plate. | 2.0.0 |
+| **Left front corner**<br>`front-corner-left` | Clasps the bed's corner, carries the shelf and holds the sheet's corner. | 1 | Top down. | 1.0.0 |
+| **Right front corner**<br>`front-corner-right` | Clasps the bed's corner, carries the shelf and holds the sheet's corner. | 1 | Top down. | 1.0.0 |
+| **Jaw**<br>`bed-jaw` | Hooks under the bed at each corner; one screw from above pulls it up. | 4 | On its side. | 1.0.0 |
 
-- **Printing:** PLA, 0.2 mm layers, 0.4 mm nozzle, no supports, 3 walls and 25 % infill. The middle takes 15 %; the hooks and the flat plate 4 walls and 40 %, the hooks with a 3 mm brim. The files in `stl/` lie the way they print. The middle needs the whole 250 mm of the A1's plate.
-- **Screws:** 21 socket heads M3 x 8 (17 in the board, 4 in the holder) and one socket head M5 x 16 to 20 for each pen adapter. They cut their own thread. M3 x 10 works too, but it just reaches the bottom of the holes in the front piece's sides, and behind the flat back plate it is 0.3 mm too long.
+- **Printing:** PLA, 0.2 mm layers, 0.4 mm nozzle, no supports, 3 walls and 25 % infill. The jaws and the flat plate take 4 walls and 40 %. The files in `stl/` lie the way they print. The back piece and the front shelf are longer than the A1's plate is wide: they lie from corner to corner.
+- **Screws:** socket heads M3 x 8, and no other kind: 8 in the board, 3 behind the holder, 2 in its cover and 1 in each pen adapter. They cut their own thread.
+- **The right side of the clip-on back plate:** a thin strip closes its slot, so that the slot prints without support. Bend that side outward once before you use the plate: the strip cracks along one line and comes loose. It is meant to.
+- **The pen adapter** comes off the printer with its clamp inside. The first turn of the screw frees it.
 
-## Two back plates
+## Other ways to build the head
 
-Print one or the other; the holder screws to either.
+The set above needs only screws. Three parts of it come in another kind:
 
-- **Clip-on back plate, with two small clips.** It wrote every real page so far, and it is what the assembly shows. Its tabs hang well on the head's top. The small clips do not seat: one lands on a screw head of the printer.
-- **Flat back plate.** It tapes onto the A1's own front cover, so nothing reaches behind the cover. The holder then sits 5.5 mm further forward, which the software has to know (`--mount flat`). Drawn and printed, not tried on a printer.
+- **With a heat insert:** in `adapter-insert-…` the screw runs in a brass insert, M3 x 5.7, for a pen that is changed often. Everything else stays the same.
+- **With magnets:** `holder-magnet`, `adapter-magnet-…` and `gauge-magnet` hold with four round magnets each, 5 x 3 mm, in place of the click. They fit only each other.
+- **Flat back plate:** it tapes onto the A1's own front cover, so nothing reaches behind the cover. The holder then sits 5.5 mm further forward, which the software has to know (`--mount flat`). Drawn and printed, not tried on a printer.
 
 ## Changing a part
 

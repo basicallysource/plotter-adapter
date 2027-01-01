@@ -55,17 +55,21 @@ def tongues():
     return out
 
 
-def groove(top):
-    """The way for the tongues, open at the top and closed under the lower one: that floor carries the adapter. Two pairs of lips, windows above them, an eased front edge."""
+def groove(top, standing=False):
+    """The way for the tongues, open at the top and closed under the lower one: that floor carries the adapter. Two pairs of lips, windows above them, an eased front edge.
+    standing: the part prints upright, so the upper lips grow out of the sides at 45 degrees."""
     deep, l, r, a = D["groove_deep"], D["clear_left"], D["clear_right"], D["half_width"]
     floor, free = D["low"][0], D["nub"][0][1] - 0.3
     w = a + deep * FLANK + 1.0
     g = dovetail(floor, top + 1, deep, l, r)
     ease = cq.Workplane("XY", origin=(0, 0, floor)).polyline([(X - a - l - 0.6, FACE - 0.01), (X + a + r + 0.6, FACE - 0.01), (X + a + r, FACE + 0.6), (X - a - l, FACE + 0.6)]).close().extrude(top + 1 - floor)
     g = g.union(ease).cut(box((X + D["low_right"] + 0.6, X + 40), (-60, 0), (0, free)))
-    for x0, x1, z0, z1 in ((X - w, X, D["low"][1] - 0.3, D["high"][0] - 0.3), (X, X + w, free, D["high"][0] - 0.3), (X - w, X + w, D["high"][1] - 0.3, top + 1)):
-        g = g.union(box((x0, x1), (FACE - 1, FACE + deep), (z0, z1)))
-    return g
+    lips = D["high"][0] - 0.3
+    windows = box((X - w, X), (FACE - 1, FACE + deep), (D["low"][1] - 0.3, lips)).union(box((X, X + w), (FACE - 1, FACE + deep), (free, lips)))
+    if standing:
+        for s, inner in ((-1, a + l), (1, a + r)):
+            windows = windows.cut(slab([(s * inner, lips), (s * (w + 1), lips), (s * (w + 1), lips - (w + 1 - inner))], FACE - 2, FACE + deep + 1))
+    return g.union(windows).union(box((X - w, X + w), (FACE - 1, FACE + deep), (D["high"][1] - 0.3, top + 1)))
 
 
 def rib(z0, z1):

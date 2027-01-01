@@ -863,7 +863,7 @@
   }
  },
  "screws": {
-  "_about": "Socket head screws, all cutting their own thread in the print. length: what fits everywhere; for M5, from and to. cad/check.py measures it.",
+  "_about": "Socket head screws, all cutting their own thread in the print. length: what fits everywhere. cad/check.py measures it.",
   "m3": {
    "d": 3.0,
    "head_d": 5.6,
@@ -871,16 +871,6 @@
    "key": 2.9,
    "length": [
     8.0
-   ]
-  },
-  "m5": {
-   "d": 4.9,
-   "head_d": 8.5,
-   "head_high": 5.0,
-   "key": 4.6,
-   "length": [
-    16.0,
-    20.0
    ]
   }
  },

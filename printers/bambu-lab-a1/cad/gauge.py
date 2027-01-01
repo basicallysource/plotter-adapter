@@ -20,4 +20,4 @@ def gauge(hold="click"):
         p = p.union(cq.Workplane("YZ", origin=(a, 0, 0)).polyline(side).close().extrude(R["thick"]))
     a, (z0, z1) = W["half"], W["z"]
     p = p.cut(cq.Workplane("XZ", origin=(x, back + 1, 0)).polyline([(-a, z0), (a, z0), (a, z1 - a + 3), (3, z1), (-3, z1), (-a, z1 - a + 3)]).close().extrude(t + 2))     # its top at 45 degrees, for printing
-    return p.cut(magnet_holes(back) if hold == "magnet" else groove(top))
+    return p.cut(magnet_holes(back) if hold == "magnet" else groove(top, standing=True))

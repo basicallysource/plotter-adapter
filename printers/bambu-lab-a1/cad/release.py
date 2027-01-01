@@ -35,22 +35,22 @@ def readme(book):
              "step/        every part where it sits, the head with each back plate (head-...), and the whole board.",
              "solidcraft/  the same as SolidCraft designs, made with SolidCraft 0.67.1.", "", "PRINT", ""]
     for handle, part in parts.items():
-        if part.get("mount") == "flat":
+        if part.get("mount") == "flat" or "choice" in part:
             continue
         count, names = versions.amount(part), versions.files(handle, part)
         for variant, name in names.items():
             pens = "pens {:g} to {:g} mm thick".format(*part["variants"][variant]["pen_mm"]) if variant else count
-            lines.append(f"  {name + '-v' + part['versions'][0]['version'] + '.stl':32} {versions.title(name) + ':':24} {pens}")
-    m3, m5 = P["screws"]["m3"], P["screws"]["m5"]
-    bed, head = len(together.bed_seats()), len(together.head_seats())
-    lines += ["", "One adapter and one pad for each pen, in the size that fits it.",
-              *settings(parts), "The middle needs the whole 250 mm of the A1's plate.", "", "SCREWS", "",
-              f"  {bed + head} socket heads M3 x {m3['length'][0]:g}: {bed} in the board, {head} in the holder.",
-              "  M3 x 10 works too, except behind the flat back plate, where it is 0.3 mm too long.",
-              f"  1 socket head M5 x {m5['length'][0]:g} to {m5['length'][-1]:g} for each pen adapter.",
-              "  All of them cut their own thread in the print.", "", "TWO BACK PLATES", "",
-              "The clip-on back plate wrote every real page so far. It hangs well on the head's top, but its two small clips do not seat: one lands on a screw head of the printer.",
-              f"plate-v{parts['plate']['versions'][0]['version']}.stl is a flat plate that tapes onto the A1's own front cover instead. It is untried. Print one or the other.", "",
+            lines.append(f"  {name + '-v' + part['versions'][0]['version'] + '.stl':28} {versions.title(name) + ':':24} {pens}")
+    m3, flat = P["screws"]["m3"]["length"][0], parts["plate"]["versions"][0]["version"]
+    bed, head, front = len(together.bed_seats()), len(together.head_seats()), len(together.cover_seats())
+    lines += ["", "One adapter for each pen, in the size that fits it.",
+              *settings(parts), "", "SCREWS", "",
+              f"  {bed + head + front} socket heads M3 x {m3:g}: {bed} in the board, {head} behind the holder, {front} in its cover; and 1 for each pen adapter.",
+              "  All of them cut their own thread in the print.", "", "OTHER WAYS TO BUILD IT", "",
+              "Everything above is one set, and it needs only screws. Instead of some of its parts:", "",
+              "  adapter-insert-...: the adapter's screw runs in a brass heat insert, M3 x 5.7.",
+              f"  holder-magnet, adapter-magnet-..., gauge-magnet: magnets in place of the click, {len(P['dock']['magnets']['at'])} round ones of {P['dock']['magnets']['d']:g} x {P['dock']['magnets']['thick']:g} mm in each. They fit only each other.",
+              f"  plate-v{flat}.stl: a flat back plate that tapes onto the printer's own front cover, in place of the clip-on one.", "",
               f"How it goes together: {REPO}/blob/main/printers/bambu-lab-a1/assembly/README.md", ""]
     return "\n".join(lines)
 
