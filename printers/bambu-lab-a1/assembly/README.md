@@ -2,7 +2,9 @@
 
 Everything for the Bambu Lab A1, from printed parts to the first page. You need no glue and no soldering. The colors are only for the pictures: blue is always a screw.
 
-![Every part with its name](https://assets.basically.website/web/plotter-adapter-parts-full-7b0f20c01b7f.jpg)
+> **These parts are for pages from our own program only.** A normal 3D print would run into them: take the board and the holder off and put the printer's own front cover back first.
+
+![Every part with its name](https://assets.basically.website/web/plotter-adapter-v2-parts-full-9f2f2e3c7462.jpg)
 
 ## What to print
 
@@ -17,23 +19,21 @@ PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 25% infill, no supports. The four ja
 | Left front corner, right front corner | `front-corner-left.stl`, `front-corner-right.stl` | 1 each | |
 | Jaw | `bed-jaw.stl` | 4 | all the same, 4 walls, 40% infill |
 | Holder | `holder.stl` | 1 | the two thin blades are printed right into it |
-| Clip-on back plate | `clip-on-plate.stl` | 1 | |
-| Small clip | `latch.stl` | 2 | |
+| Front cover | `cover.stl` | 1 | |
+| Clip-on back plate | `clip-on-plate.stl` | 1 | if you have calipers, [measure B](#measure-this-for-us) before you print it |
 | Pen adapter | `adapter-thin.stl` | 1 per pen | pens 7 to 10.5 mm thick |
 | | `adapter-medium.stl` | | pens 10 to 14.5 mm thick |
 | | `adapter-thick.stl` | | pens 14 to 18.5 mm thick |
-| Pad | `shoe.stl` | 1 per adapter | |
 | Height stand | `gauge.stl` | 1 | sets how far the pen sticks out |
 | Flat back plate | `plate.stl` | 0 | only for the [other mount](#the-other-mount-not-tried-yet) |
 
 ## What to get
 
-- **12 M3 x 8 mm** socket head screws: 8 for the board, 4 for the holder
-- **1 M5 socket head screw, 16 to 20 mm long**, for each pen adapter
-- Hex keys: **2.5 mm** for M3, its long arm at least 40 mm, and **4 mm** for M5
+- **14 M3 x 8 mm** socket head screws: 8 for the board, 5 for the holder, 1 for the pen adapter. One more for every further adapter.
+- Hex key: **2.5 mm**
+- Calipers, if you have them
 - **Letter paper** (8.5 x 11 in), and **one sheet of thin card** cut to the same size, about 0.35 mm thick and never over 0.7 mm. A cereal box is about right.
 - A pen, 7 to 18.5 mm thick where it is held
-- **A rubber band** that sits tight around the print head
 - Only for the [other mount](#the-other-mount-not-tried-yet): double-sided foam tape, 1 mm thick
 
 The screws cut their own thread in the plastic. Stop when they are snug.
@@ -71,13 +71,15 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 ## The holder
 
-### 4. Holder onto its back plate
+> **New, and not tried on a real print head yet.** The back plate that clicks on is drawn from photos and a model of the head.
 
-![Two small clips into the back plate, then four screws from behind](https://assets.basically.website/web/plotter-adapter-step-04-holder-full-0dfbc709b6b0.jpg)
+### 4. Holder, back plate and front cover
 
-- Push the two small clips into the back plate from its smooth side, the barb at the tip pointing up. They are meant to hold the bottom to the head, and do not do that well yet: see step 6.
-- Lay the smooth side against the back of the holder.
-- 4 M3 screws from behind.
+![The holder between its back plate and its front cover, three screws from behind and two from the front](https://assets.basically.website/web/plotter-adapter-v2-step-04-holder-full-4ed8a9cf5833.jpg)
+
+- Push the part in the middle of the holder up with a finger. It moves about 4 mm and comes back down by itself.
+- Lay the back plate against the back of the holder, its two side pieces pointing away from it. 3 M3 screws from behind.
+- Lay the front cover on the front. 2 M3 screws, one at the top left and one at the bottom right.
 
 ### 5. The printer's front cover comes off
 
@@ -87,16 +89,29 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 - Grab the front cover of the head by its bottom edge and pull it gently toward you. It is only clipped on.
 - Keep it. For the next 3D print the holder and the board come off and the cover goes back on.
 
+### Measure this for us
+
+![Where A, B and C are on the print head, seen from the left, from the front and from the right](https://assets.basically.website/web/plotter-adapter-v2-measure-a-b-c-full-a165f17d5fa0.jpg)
+
+With calipers, now that the cover is off. We know these three sizes only from photos and a model:
+
+| | What | We think |
+| --- | --- | --- |
+| **A** | Width of the head, side to side | 53.0 mm |
+| **B** | Front face back to the front edge of the window, on the left and on the right | 28.5 mm |
+| **C** | Top edge down to the bottom edge of the window | 29.0 mm |
+
+**B decides the fit**: the side pieces click in behind that edge. If yours is 0.5 mm longer, the holder starts to rock. Please send us all three, even if they are the same, in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
+
 ### 6. Hang the holder on the head
 
-![The back plate hooks over the top of the head and swings in](https://assets.basically.website/web/plotter-adapter-step-06-hang-full-6af05e275278.jpg)
+![Tilted, both tabs over the top edge, pushed in until both sides click, and off again with the two grips](https://assets.basically.website/web/plotter-adapter-v2-step-06-hang-full-7db5b3bb8df3.jpg)
 
-- Tilt it and hook the two tabs over the top edge of the head.
-- Let the bottom swing in and press it gently. No pen in it yet.
-- Look from above: both tabs must be hooked.
-- Wrap the rubber band around the head, right at the back plate's rim. The lever on the head's right side must stay free.
+- No pen in it yet. Tilt it and hook the two tabs over the top edge of the head.
+- Swing the bottom in and push until **both side pieces click**. Pull at it gently: it must not rock.
+- Off again: pull the two grips outward with thumb and finger, about 2 mm, swing the bottom toward you and lift it off.
 
-> **Known problem: the two small clips do not snap in.** One of them lands on a screw of the printer, and the plate stands about 2 mm off the head at the bottom. It hangs from the two tabs. A rubber band helps hold it on: every page so far was drawn that way. Do not force the clips. See [issue 1](https://github.com/basicallysource/plotter-adapter/issues/1).
+> **It goes on by hand.** The round knob on the front of the head and the hotend below it are the places where it could touch. If it does not go on, stop, do not press harder, and send us a photo in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
 
 ## On the printer
 
@@ -142,39 +157,50 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 ## The pen
 
-### 11. Pad and screw
+### 11. Pen into its adapter
 
-![The pad drops into the adapter with its hole toward the screw](https://assets.basically.website/web/plotter-adapter-step-09-pad-full-35b2bc52d0f3.jpg)
+![The screw goes in from the front, the pen from above, and the clamp inside presses the pen back](https://assets.basically.website/web/plotter-adapter-v2-step-11-pen-into-adapter-full-e3cb7f1cb5c5.jpg)
 
-- Take the adapter that fits your pen. Turn the M5 screw in from the front until its tip just shows inside.
-- Drop the pad in from the top and set it on the tip, its hole toward the screw.
-- Slide the pen in between the pad and the V at the back. Tighten only lightly: the pen stays put, but slides when you push it.
+- Take the adapter that fits your pen. The clamp inside is printed in place: push it back and forth once, so that it slides.
+- 1 M3 screw from the front, only a few turns.
+- Take the cap off and slide the pen in from above, tip first. Tighten only lightly: the pen stays put, but slides when you push it.
 
 ### 12. Set the height
 
-![The adapter in the height stand, the pen's tip on the table](https://assets.basically.website/web/plotter-adapter-step-10-height-full-f9e30ea3414d.jpg)
+![The adapter in the height stand, the tip on the table, and the cap back on](https://assets.basically.website/web/plotter-adapter-v2-step-12-height-full-b7a1b2d34fa8.jpg)
 
-- Put the stand on a flat table and slide the adapter down into it until its shoulder rests on top.
-- Take the cap off and let the tip touch the table.
-- Tighten the M5 screw. The pen stays in its adapter from now on.
+- Put the stand on a flat table, its two feet toward you. Slide the adapter down into it until it clicks.
+- With the cap off, let the tip touch the table. Then tighten the screw. The pen stays in its adapter from now on.
+- The cap goes back on with the adapter on the pen. There is room for a cap that reaches 63 mm up from the tip.
 
 ### 13. Try the pen in the holder
 
-![The adapter goes in 1 cm above its seat and slides down until it clicks](https://assets.basically.website/web/plotter-adapter-step-11-pen-full-86f531a63fea.jpg)
+![The adapter goes in just above its seat, slides down until it clicks, and comes out again upward](https://assets.basically.website/web/plotter-adapter-v2-step-13-try-the-pen-full-3112ee65a271.jpg)
 
-- With the printer still off, hold the adapter against the holder about 1 cm above its seat, then slide it down until it clicks.
+- With the printer still off, put the adapter into the opening of the front cover about 5 mm above its seat, then slide it down until it clicks.
 - Push the pen up with a finger. It should rise about 4 mm and come back down by itself.
 - **Now take it out again:** push it up past the click and pull it toward you.
 
-> **The holder must be empty whenever the printer homes**, which it does at the start of a page. The pen hangs 10 mm below the nozzle and would be driven into the board.
+> **The holder must be empty whenever the printer homes**, which it does at the start of a page. The pen hangs 10 mm below the nozzle and would be driven into the bed.
 
 ### 14. The first page
 
 <img src="https://assets.basically.website/web/plotter-adapter-photo-writing-full-fb55c9b66dd7.jpg" alt="The finished holder drawing with a felt tip pen" width="380">
 
+*Drawn with the first version of these parts.*
+
 - Set up the software and make a page: **[Plotter Slicer](../../../software/README.md)**.
 - With nothing in the holder, switch the printer on and start the page. The printer homes, then the head comes to the front and waits there for the pen.
 - Make the first page the test page `corners`, and keep a hand near the power switch.
+
+## Other kinds of adapter
+
+![The plain adapter, the one for a heat insert and the one with magnets](https://assets.basically.website/web/plotter-adapter-v2-adapter-kinds-full-260daa7e8c6b.jpg)
+
+The steps show the plain one. Its screw cuts its own thread, and it is all you need. The other two are only drawn, not tried:
+
+- **Heat insert**: `adapter-medium-insert.stl`, and the same for thin and thick. The screw runs in a brass insert, Ruthex M3 x 5.7 mm, melted in from the front with a soldering iron.
+- **Magnets**: `adapter-medium-magnet.stl`, and the same for thin and thick, with `holder-magnet.stl` and `gauge-magnet.stl`. Magnets hold the pen instead of the click: 12 round ones, 5 x 3 mm, four in each part. Check which way each one pulls before you push it in.
 
 ## The other mount, not tried yet
 
@@ -182,6 +208,6 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 A flat plate that sticks to the printer's own front cover, so nothing has to clip. It is drawn and printed, but **it has not been tried on a real printer**.
 
-- In step 4, screw `plate.stl` to the holder instead of the clip-on plate, with the recessed screw holes facing away from the holder. Use M3 x 8 mm screws: 10 mm is too long here. The small clips are not needed.
-- Skip step 5 and leave the printer's cover on. Clean it, then stick the plate to its face, the round window over the round bulge, with double-sided foam tape 1 mm thick, clear of the screw heads. The software counts on that thickness.
+- In step 4, screw `plate.stl` to the holder instead of the clip-on plate, with the recessed screw holes facing away from the holder. Use M3 x 8 mm screws: 10 mm is too long here.
+- Skip steps 5 and 6 and leave the printer's cover on. Clean it, then stick the plate to its face, the round window over the round bulge, with double-sided foam tape 1 mm thick, clear of the screw heads. The software counts on that thickness.
 - The pen now stands 5.5 mm further forward, and the software has to know: choose "Flat plate, taped" under Options, Holder on, in the app, or add `--mount flat` on the command line.
