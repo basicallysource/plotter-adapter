@@ -22,7 +22,7 @@ The pen hangs on two thin printed blades that bend, so it presses on the paper l
 
 ![The pen in the air, and on the paper with the blades bent](https://assets.basically.website/web/plotter-adapter-suspension-full-7e3dd1b9add9.jpg)
 
-It holds pens from 7 to 18.5 mm thick. The [CAD](printers/bambu-lab-a1/cad/README.md) is Python, with every size in one file.
+It holds pens from 7 to 18.5 mm thick. Every part with its picture, as STL or STEP: [the parts](printers/bambu-lab-a1/cad/exports). They are [drawn in Python](printers/bambu-lab-a1/cad/source), with every size in one file.
 
 ## Draw something
 

@@ -6,7 +6,7 @@ Everything for the Bambu Lab A1, from printed parts to the first page. You need 
 
 ## What to print
 
-**[Download the parts](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)**, or take the [STL files](../cad/stl). Each file already lies the way it prints.
+**[Download the parts](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)**, or take [single parts](../cad/exports). Each file already lies the way it prints.
 
 PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 25% infill, no supports. The middle needs only 15% infill. The two hooks get 4 walls, 40% infill and a 3 mm brim.
 

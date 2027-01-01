@@ -80,7 +80,7 @@ uv run python -m a1pen write form.pdf --set answers=answers.json --out form.gcod
 
 ```sh
 unzip -p page.gcode.3mf Metadata/plate_1.png > page.png
-uv run --with opencv-python-headless python ../printers/bambu-lab-a1/simulation/ink.py page.gcode.3mf ink.png "felt tip:#c2187f:0.7"
+uv run --with opencv-python-headless python ../printers/bambu-lab-a1/simulation/source/ink.py page.gcode.3mf ink.png "felt tip:#c2187f:0.7"
 ```
 
 Then show it to them, with the time it takes.

@@ -1,8 +1,8 @@
 """The parts' versions, kept in parts.json. A part, a version and a variant together name exactly one shape.
 
-python versions.py check                          fails if a shape changed without a new version, or a print file, a SolidCraft design or the README's table is old
+python versions.py check                          fails if a shape changed without a new version, or a print file, a SolidCraft design a STEP file or the list in exports/README.md is old
 python versions.py bump PART major|minor|patch "what changed"
-python versions.py table                          the parts table of README.md
+python versions.py table                          the pictures and downloads of exports/README.md
 
 major: does not fit with the old one. minor: fits, but differs in a way you would want to know. patch: nobody would notice.
 """
@@ -13,14 +13,15 @@ import struct
 import sys
 import tempfile
 from datetime import date
+from pathlib import Path
 
 import cadquery as cq
 import numpy as np
 
 from build import PARTS, printed
-from kit import CAD, P, settle, write
+from kit import EXPORTS, P, SOURCE, settle, write
 
-BOOK = CAD / "parts.json"
+BOOK = SOURCE / "parts.json"
 STEPS = ("major", "minor", "patch")
 CLOSE = {"volume_mm3": 0.02, "area_mm2": 0.02, "box_mm": 0.005, "center_mm": 0.0005, "spread_mm": 0.00005}     # what may differ between two computers
 
@@ -83,21 +84,30 @@ def check():
             changed = differs(now["shapes"][variant], shape(solid))
             if changed:
                 wrong.append(f"{name}: changed since {now['version']}, needs a new version: {'; '.join(changed)}")
-            file = CAD / "stl" / f"{name}.stl"
+            file = EXPORTS / "stl" / f"{name}.stl"
             with tempfile.TemporaryDirectory() as scratch:
                 cq.exporters.export(solid, f"{scratch}/part.stl", tolerance=0.02, angularTolerance=0.15)
-                fresh = mesh(type(CAD)(scratch) / "part.stl")
+                fresh = mesh(Path(scratch) / "part.stl")
             if not file.exists() or not np.allclose(mesh(file), fresh, rtol=1e-4, atol=0.005):
                 wrong.append(f"stl/{name}.stl is not this part: python build.py {name}")
+            step = EXPORTS / "step" / f"{name}.step"
+            held = cq.importers.importStep(str(step)).val() if step.exists() else None
+            if not held or not np.allclose([held.Volume(), held.Area()], [now["shapes"][variant][k] for k in ("volume_mm3", "area_mm2")], rtol=1e-4):
+                wrong.append(f"step/{name}.step is not this part: python export.py step {name}")
     now = {name: part["versions"][0]["version"] for handle, part in book.items() for name in files(handle, part).values()}
-    for design in sorted((CAD / "solidcraft").glob("*.json")):
+    for design in sorted((EXPORTS / "solidcraft").glob("*.json")):
         for held in (c.get("metadata", {}) for c in json.loads(design.read_text())["components"]):
             if "revision" in held and now.get(held["part_number"]) != held["revision"]:
                 wrong.append(f"solidcraft/{design.name} holds {held['part_number']} {held['revision']}: python designs.py FOLDER {design.stem}, then python solidcraft_designs.py FOLDER")
-    readme = CAD / "README.md"
+    readme = EXPORTS / "README.md"
     if readme.exists() and table() not in readme.read_text():
-        wrong.append("the parts table in README.md is old: python versions.py table")
+        wrong.append("the parts in exports/README.md are old: python versions.py table")
     return wrong
+
+
+def steps(names):
+    from export import step  # export.py reads the parts' names from here
+    step(names)
 
 
 def bump(handle, step, message, day=None):
@@ -112,8 +122,9 @@ def bump(handle, step, message, day=None):
     part["versions"].insert(0, {"version": version, "date": day or date.today().isoformat(), "message": message, "shapes": {v: {"hash": pin(s), **s} for v, s in shapes.items()}})
     for name in names.values():
         write(name, printed(name))
+        steps([name])
     BOOK.write_text(json.dumps(book, indent=1) + "\n")
-    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md and the new table in README.md, and run designs.py and solidcraft_designs.py.")
+    print(f"{handle} {old['version']} -> {version}. Put it in ../VERSIONS.md and the new list in exports/README.md, and run designs.py and solidcraft_designs.py.")
 
 
 def amount(part):
@@ -129,13 +140,24 @@ def title(name):
     raise KeyError(name)
 
 
+PLACES = {"head": "On the print head", "pen": "On the pen", "bed": "On the bed"}
+
+
 def table():
-    rows = ["| Part | What it is for | How many | How it lies to print | Version |", "| --- | --- | --- | --- | --- |"]
-    for handle, part in load()["parts"].items():
-        sizes = "".join(f"<br>`{handle}-{v}`: pens {d['pen_mm'][0]:g} to {d['pen_mm'][1]:g} mm" for v, d in part.get("variants", {}).items())
-        name = f"**{part['name']}**" + (sizes or f"<br>`{handle}`")
-        rows.append(f"| {name} | {part['for']} | {amount(part)} | {part['print']['down']} | {part['versions'][0]['version']} |")
-    return "\n".join(rows)
+    """Every print file with its picture and its download, three in a row."""
+    out = []
+    for place, heading in PLACES.items():
+        cells = []
+        for handle, part in load()["parts"].items():
+            for variant, file in files(handle, part).items():
+                if part["where"] == place:
+                    note = part["for"] if not variant else "For pens {:g} to {:g} mm thick.".format(*part["variants"][variant]["pen_mm"])
+                    many = f"Print {amount(part)}" if part.get("mount") != "flat" else "Not needed with the clip-on plate"
+                    cells.append(f'<td align="center" valign="top" width="33%"><a href="stl/{file}.stl"><img src="{part["pictures"][variant]}" alt="{title(file)}"></a><br>'
+                                 f'<b>{title(file)}</b><br>{note}<br>{many}<br><br><b>Download <a href="stl/{file}.stl?raw=true">STL</a> or <a href="step/{file}.step?raw=true">STEP</a></b></td>')
+        rows = ["<tr>\n" + "\n".join(cells[i:i + 3]) + "\n</tr>" for i in range(0, len(cells), 3)]
+        out += [f"### {heading}", "", "<table>", *rows, "</table>", ""]
+    return "\n".join(out).strip()
 
 
 if __name__ == "__main__":

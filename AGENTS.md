@@ -9,12 +9,14 @@ Setting it up or writing pages for someone? Read `docs/for-agents.md`. This file
 ```
 printers/bambu-lab-a1/      everything that belongs to one printer
   params.json               every size, shared by the parts and the software
-  cad/                      the parts, drawn in Python (CadQuery)
-    parts.json              each part: name, use, material, version, variants
+  cad/exports/README.md     every part with its picture and its downloads, for people who only want the files
     stl/                    print files, lying as they print
+    step/                   every part where it sits, and the head and the board put together
     solidcraft/             the same parts as SolidCraft designs, made from the Python
+  cad/source/               the parts, drawn in Python (CadQuery)
+    parts.json              each part: name, use, material, version, variants, picture
   assembly/README.md        the assembly, step by step
-  simulation/               a pretend printer, ink, clearance, things that go wrong
+  simulation/README.md      what the simulation says; the scripts are in source/
   VERSIONS.md               what each released set of parts holds
 software/                   the planner and checker (Python package a1pen), for every printer
   app/                      Plotter Slicer, the Mac app
@@ -28,9 +30,10 @@ Another printer is another folder in `printers/` with the same files.
 - **Never start a printer without a person beside it who said go.** Never home the height with a pen in the holder: the pen hangs below the nozzle and would be driven into the board.
 - **Sizes live in `params.json` and nowhere else.** The parts and the software read the same numbers, so a part that changes size changes both.
 - **Every page goes through `check()` before it is written or sent.** A page it refuses is wrong; never loosen the check to get a page through.
-- **A part, a version and a variant name one geometry.** When a part's shape changes, bump its version with a message (`cad/versions.py bump PART major|minor|patch "why"`): major does not fit with the old one, minor fits but differs in a way you would want to know, patch is something nobody would notice. `cad/versions.py check` finds a change without a bump.
+- **A part, a version and a variant name one geometry.** When a part's shape changes, bump its version with a message (`cad/source/versions.py bump PART major|minor|patch "why"`): major does not fit with the old one, minor fits but differs in a way you would want to know, patch is something nobody would notice. `cad/source/versions.py check` finds a change without a bump.
 - **A released set is a tag** such as `bambu-lab-a1-v1`, with the parts zip on its GitHub release and a line in `VERSIONS.md`. A tag never moves; a fix is the next version.
 - **Say what was tried.** Written on a real printer, simulated, or only drawn are three different things, and each page here says which one it is.
-- Pictures are linked, never committed. Generated files are not committed, except `cad/stl/` and `cad/solidcraft/`.
+- Pictures are linked, never committed. Generated files are not committed, except those in `cad/exports/`.
+- **A folder a visitor opens shows what they came for:** its README and the files to take. Code goes into a `source/` folder in it.
 - Docs change in the same commit as what they describe. American spelling.
 - Something wrong outside your task goes in an issue: what you tried, what happened, and what would have helped.

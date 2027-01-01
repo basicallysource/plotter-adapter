@@ -2,17 +2,14 @@
 
 It stops if a check fails. The zip goes on the GitHub release of its tag, never into the repository."""
 import sys
-import tempfile
 import zipfile
 from pathlib import Path
-
-import cadquery as cq
 
 import check
 import export
 import together
 import versions
-from kit import CAD, P
+from kit import EXPORTS, P
 
 REPO = "https://github.com/basicallysource/plotter-adapter"
 
@@ -61,18 +58,17 @@ def release(folder):
         raise SystemExit("\n".join(["not released:", *wrong]))
     book = versions.load()
     out = Path(folder) / f"plotter-adapter-{book['release']['tag']}.zip"
-    designs = sorted((CAD / "solidcraft").glob("*.json"))
-    with tempfile.TemporaryDirectory() as scratch, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    designs = sorted((EXPORTS / "solidcraft").glob("*.json"))
+    export.step([])
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr("README.txt", readme(book))
         for handle, part in book["parts"].items():
             for name in versions.files(handle, part).values():
                 named = f"{name}-v{part['versions'][0]['version']}"
-                z.write(CAD / "stl" / f"{name}.stl", f"stl/{named}.stl")
-                cq.exporters.export(export.placed(name), f"{scratch}/{named}.step")
-                z.write(f"{scratch}/{named}.step", f"step/{named}.step")
-        for name, it in [(f"head-{mount}", export.head(mount)) for mount in together.MOUNTS] + [("board", export.bed())]:
-            it.export(f"{scratch}/{name}.step")
-            z.write(f"{scratch}/{name}.step", f"step/{name}.step")
+                z.write(EXPORTS / "stl" / f"{name}.stl", f"stl/{named}.stl")
+                z.write(EXPORTS / "step" / f"{name}.step", f"step/{named}.step")
+        for name in export.WHOLES:
+            z.write(EXPORTS / "step" / f"{name}.step", f"step/{name}.step")
         for file in designs:
             z.write(file, f"solidcraft/{file.name}")
     print(f"{out}: {out.stat().st_size / 1e6:.1f} MB, {len(designs)} SolidCraft designs")

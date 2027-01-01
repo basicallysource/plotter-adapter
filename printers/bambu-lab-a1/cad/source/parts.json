@@ -9,6 +9,10 @@
    "name": "Holder",
    "for": "Carries the pen on two thin printed blades that bend, so the pen can rise 4 mm and presses on the paper like on a spring.",
    "needed": 1,
+   "where": "head",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-holder-full-81aeb1244476.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Front face down.",
@@ -51,6 +55,10 @@
    "name": "Clip-on back plate",
    "for": "Hangs in place of the head's front cover; the holder screws to it.",
    "needed": 1,
+   "where": "head",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-clip-on-plate-full-5cb20d03285d.jpg"
+   },
    "mount": "clip-on",
    "print": {
     "material": "PLA",
@@ -93,6 +101,10 @@
    "name": "Small clip",
    "for": "Snaps the clip-on plate to the bottom of the head.",
    "needed": 2,
+   "where": "head",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-latch-full-a0461edf47a9.jpg"
+   },
    "mount": "clip-on",
    "print": {
     "material": "PLA",
@@ -136,6 +148,10 @@
    "name": "Flat back plate",
    "for": "Tapes onto the head's own front cover; the holder screws to it.",
    "needed": 1,
+   "where": "head",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-plate-full-b464a6d98727.jpg"
+   },
    "mount": "flat",
    "print": {
     "material": "PLA",
@@ -178,6 +194,12 @@
    "name": "Pen adapter",
    "for": "Stays on the pen and clicks into the holder.",
    "needed": 1,
+   "where": "pen",
+   "pictures": {
+    "thin": "https://assets.basically.website/web/plotter-adapter-part-adapter-thin-full-770418c799fe.jpg",
+    "medium": "https://assets.basically.website/web/plotter-adapter-part-adapter-medium-full-2b0095c31181.jpg",
+    "thick": "https://assets.basically.website/web/plotter-adapter-part-adapter-thick-full-f6a3a4c39a67.jpg"
+   },
    "per": "pen",
    "variants": {
     "thin": {
@@ -280,6 +302,10 @@
    "name": "Pad",
    "for": "Sits on the tip of the adapter's screw and presses on the pen.",
    "needed": 1,
+   "where": "pen",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-shoe-full-70c6730eb39e.jpg"
+   },
    "per": "adapter",
    "print": {
     "material": "PLA",
@@ -322,6 +348,10 @@
    "name": "Height stand",
    "for": "Holds an adapter over the table while you set how far its pen sticks out.",
    "needed": 1,
+   "where": "pen",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-gauge-full-653d0407039b.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Flat face down, feet up.",
@@ -363,6 +393,10 @@
    "name": "Middle",
    "for": "Lies on the steel plate and carries the paper.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-board-middle-full-53bca02614ae.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Paper side up.",
@@ -405,6 +439,10 @@
    "name": "Front piece",
    "for": "Carries the last 33 mm of the page, in front of the steel plate.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-board-front-full-4c6fc3b8afa0.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Paper side up.",
@@ -446,6 +484,10 @@
    "name": "Left rail",
    "for": "Holds down the page's left edge and guides it.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-rail-left-full-b761874aca51.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Lip down.",
@@ -487,6 +529,10 @@
    "name": "Right rail",
    "for": "Holds down the page's right edge and guides it.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-rail-right-full-063a770025f0.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Lip down.",
@@ -528,6 +574,10 @@
    "name": "Back rail",
    "for": "Stops and holds down the page's top edge.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-rail-back-full-17e3bf01bd27.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "Lip down.",
@@ -569,6 +619,10 @@
    "name": "Left hook",
    "for": "Holds the board to the back edge of the bed.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-hook-left-full-979106621d56.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "On its side, toe up.",
@@ -638,6 +692,10 @@
    "name": "Right hook",
    "for": "Holds the board to the back edge of the bed.",
    "needed": 1,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-hook-right-full-175a69c4a8eb.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "On its side, toe up.",
@@ -707,6 +765,10 @@
    "name": "Front clip",
    "for": "Clamps the page to the board's front edge.",
    "needed": 3,
+   "where": "bed",
+   "pictures": {
+    "": "https://assets.basically.website/web/plotter-adapter-part-clip-full-95a796e2bc88.jpg"
+   },
    "print": {
     "material": "PLA",
     "down": "On its side.",

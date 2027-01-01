@@ -2,11 +2,11 @@
 
 A pretend printer that reads the finished file and nothing else. It shows what lands on the paper, how hard the pen presses, and how much air there is around every part.
 
-Everything here is calculated. Speeds and limits are the maker's published ones, the printer's shape is someone's model of a real A1 (0.2 mm), and the frame's frequencies, the play in the holder and friction are estimates (`World` in `machine.py`). The first real pages corrected one of its answers, the press of a felt tip; nothing else has been measured against a real page.
+Everything here is calculated. Speeds and limits are the maker's published ones, the printer's shape is someone's model of a real A1 (0.2 mm), and the frame's frequencies, the play in the holder and friction are estimates (`World` in `source/machine.py`). The first real pages corrected one of its answers, the press of a felt tip; nothing else has been measured against a real page.
 
 ```sh
 cd software                            # the planner's own environment
-S=../printers/bambu-lab-a1/simulation
+S=../printers/bambu-lab-a1/simulation/source
 uv run python -m a1pen write examples/letter.txt --out letter.gcode.3mf
 uv run --with opencv-python-headless python $S/ink.py letter.gcode.3mf letter.png ballpoint
 uv run --with opencv-python-headless python $S/what_if.py
@@ -14,7 +14,9 @@ uv run --with opencv-python-headless python $S/what_if.py
 
 They take the holder to be on the clip-on plate, as the planner does; `clearance.py` takes the flat one, with a page planned with `--mount flat`.
 
-`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh` and `python-fcl`, the parts written by `cad/export.py FOLDER flat`, and a model of the printer, which is not in this repository.
+`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh` and `python-fcl`, the parts written by `cad/source/export.py FOLDER flat`, and a model of the printer, which is not in this repository.
+
+The scripts are in [`source/`](source).
 
 | Run | What it does |
 |---|---|

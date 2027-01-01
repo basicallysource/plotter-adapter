@@ -1,6 +1,6 @@
 # Versions
 
-Every released set of parts for the Bambu Lab A1, newest first. Each is a tag with a zip of print files, STEP files and SolidCraft designs on its [release](https://github.com/basicallysource/plotter-adapter/releases). What changed in a single part is in [`cad/parts.json`](cad/parts.json).
+Every released set of parts for the Bambu Lab A1, newest first. Each is a tag with a zip of print files, STEP files and SolidCraft designs on its [release](https://github.com/basicallysource/plotter-adapter/releases). What changed in a single part is in [`cad/source/parts.json`](cad/source/parts.json).
 
 ## bambu-lab-a1-v1, December 31, 2026
 
