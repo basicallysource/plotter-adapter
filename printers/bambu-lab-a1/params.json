@@ -885,19 +885,32 @@
   }
  },
  "gauge": {
-  "_about": "Stands on the table, its two feet forward, under the pen.",
+  "_about": "Stands on the table, its foot forward, under the pen, with a short heel behind. Prints as it stands.",
   "width": 40.0,
   "thick": 9.5,
   "foot": {
-   "wide": 6.0,
-   "high": 8.0,
-   "to_y": -80.0,
-   "brace": 22.0
+   "y": [
+    -80.0,
+    -4.0
+   ],
+   "width": 54.0,
+   "high": 5.0,
+   "between": 26.0,
+   "front": 2.0,
+   "round": 7.0
   },
-  "opening": [
-   2.0,
-   36.0
-  ]
+  "rib": {
+   "thick": 5.0,
+   "front": 30.0,
+   "behind": 14.0
+  },
+  "window": {
+   "half": 12.0,
+   "z": [
+    3.0,
+    42.0
+   ]
+  }
  },
  "clamps": [
   {

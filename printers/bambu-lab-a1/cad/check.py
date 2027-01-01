@@ -7,6 +7,7 @@ import board
 import board_check
 import clip_on_plate
 import cover
+import gauge
 import holder
 import plate
 import together
@@ -118,6 +119,18 @@ def catch(press=1.7, drag=0.5):
     return out, {"strain at the click, %": round(k["strain"] * T["deep"], 2), "N at each grip to free it": hand}
 
 
+def stand(hold="click", pen_g=50.0, long=145.0):
+    """The height stand with a heavy marker in the thick adapter: how far it may lean before it falls, degrees, and the push at the adapter's screw that tips it, N; and how far it holds the adapter from where the holder does, mm."""
+    s, a, x = gauge.gauge(hold), adapter.adapter("thick", "plastic", hold), P["dock"]["x"]
+    y, table = adapter.axis_y(SIZES["thick"][1]), PEN["tip_z"]
+    bodies = [(s.val().Volume() * 1.24e-3 * 0.65, s.val().Center().toTuple()), (a.val().Volume() * 1.24e-3 * 0.65, a.val().Center().toTuple()), (pen_g, (x, y, table + long * 0.5))]
+    m = sum(g for g, _ in bodies)
+    c = [sum(g * q[i] for g, q in bodies) / m for i in range(3)]
+    b, up = s.val().BoundingBox(), c[2] - table
+    edges = {"forward": c[1] - b.ymin, "backward": b.ymax - c[1], "to the side": min(c[0] - b.xmin, b.xmax - c[0])}
+    return {"grams": round(m), "leans": {k: round(math.degrees(math.atan2(v, up))) for k, v in edges.items()}, "push at the screw": {k: round(m * 9.81e-3 * v / (adapter.MID - table), 2) for k, v in edges.items()}, "overlap with the adapter, mm3": overlap(s, a)}
+
+
 def masses():
     """Grams, printed with 3 walls and 25 % infill: about 0.65 of solid."""
     g = lambda s: round(s.val().Volume() / 1000 * 1.24 * 0.65, 1)
@@ -157,6 +170,9 @@ def main():
     held, click = catch()
     say("the back plate's catch, by how far the window is behind the face:", held, all(held[B]["tips at, times the load"] >= 2 and held[B]["holds"] >= 0.25 for B in (28.0, 28.5, 29.0, 29.5)))
     say("clicking it on and off:", click, click["strain at the click, %"] <= 1.0 and max(click["N at each grip to free it"].values()) <= 20)
+    for hold in ("click", "magnet"):
+        s = stand(hold)
+        say(f"the height stand with a 50 g marker, {hold}:", s, min(s["leans"].values()) >= 15 and s["overlap with the adapter, mm3"] < 0.1)
     print("masses, g:", masses())
     print("holder's lowest point above the nozzle:", round(holder.holder().val().BoundingBox().zmin, 1))
     return bad

@@ -16,10 +16,6 @@ def front_down(p):
     return p.rotate((0, 0, 0), (1, 0, 0), 90)
 
 
-def back_down(p):
-    return p.rotate((0, 0, 0), (1, 0, 0), -90)
-
-
 def top_down(p):
     return p.rotate((0, 0, 0), (0, 1, 0), 180)
 
@@ -41,8 +37,8 @@ PARTS = {
     "clip-on-plate": (clip_on_plate.clip_on_plate, front_down),
     "plate": (plate.plate, front_down),
     **{"-".join(filter(None, ("adapter", size, kind))): (functools.partial(adapter.adapter, size, *how), top_down) for kind, how in adapter.KINDS.items() for size in adapter.A["sizes"]},
-    "gauge": (gauge.gauge, back_down),
-    "gauge-magnet": (lambda: gauge.gauge("magnet"), back_down),
+    "gauge": (gauge.gauge, None),
+    "gauge-magnet": (lambda: gauge.gauge("magnet"), None),
     "board-back": (board.back, top_down_across),
     "board-front": (board.front, top_down_across),
     "front-corner-left": (lambda: board.front_corner("left"), top_down),
