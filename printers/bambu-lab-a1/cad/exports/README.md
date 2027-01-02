@@ -1,7 +1,7 @@
 # Parts for the Bambu Lab A1, version 2
 
 > [!IMPORTANT]
-> **Nobody has printed this version yet.** It is drawn and checked in simulation only. If you have an A1, please print it, put it together and tell us how it went in the [pull request](PULL): pictures and videos help most.
+> **Nobody has printed this version yet.** It is drawn and checked in simulation only. If you have an A1, please print it, put it together and tell us how it went in the [pull request](https://github.com/basicallysource/plotter-adapter/pull/3): pictures and videos help most.
 > - **Use the software from this version too:** `git clone -b refined-a1-parts https://github.com/basicallysource/plotter-adapter.git`. This paper board is 8 mm lower than the first one, so the software of one version does not fit the board of the other: the pen would miss the paper, or be pushed into it.
 > - It is made for our own program. A normal 3D print with these parts on would hit them, so take them off first.
 > - The first version has written real pages. Its parts are [here](https://github.com/basicallysource/plotter-adapter/tree/main/printers/bambu-lab-a1/cad/exports).

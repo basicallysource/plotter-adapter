@@ -19,7 +19,7 @@ Drawn again after the first real pages. Nobody has printed it yet: fit and force
 **Not known yet**
 
 - Whether the back plate clicks on a real print head. It fits if the window in the head's side starts 28.0 to 29.5 mm behind its front face.
-- Everything else that only a printed set can show. [Print one and tell us](PULL).
+- Everything else that only a printed set can show. [Print one and tell us](https://github.com/basicallysource/plotter-adapter/pull/3).
 
 ## bambu-lab-a1-v1, December 31, 2026
 
