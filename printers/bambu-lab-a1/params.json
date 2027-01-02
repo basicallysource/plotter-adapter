@@ -17,158 +17,150 @@
   "backing_max": 0.7
  },
  "board": {
-  "thickness": 8.0,
-  "middle": {
-   "length": 250.0,
-   "width": 218.0,
-   "bottom_chamfer": 0.5,
-   "top_round": 1.0,
-   "lies_x": [
-    19.0,
-    237.0
+  "_about": "The printer's own steel plate is the board: the sheet lies on it, on a card. A back piece and a front shelf clasp the bed's corners and hold the sheet's four corners. thickness: how far the card lies above the steel plate.",
+  "thickness": 0.0,
+  "backing": 0.35,
+  "box": [
+   20.0,
+   -53.0,
+   236.8,
+   231.0
+  ],
+  "plate": 4.2,
+  "paper_corner": {
+   "_about": "The same at all four corners: stops beside the sheet, and a thin leaf whose nose presses on it. x is the left side's; the right side mirrors it about the bed's middle, x 128.",
+   "stop_x": 20.0,
+   "right_play": 0.75,
+   "back_stop_y": 230.95,
+   "front_stop_y": -50.3,
+   "stop_reach_x": 31.0,
+   "slot": 0.6,
+   "leaf": {
+    "root_x": 6.5,
+    "nose_x": 24.4,
+    "width": 7.0,
+    "thick": 1.2
+   },
+   "nose": {
+    "low": -0.25,
+    "tip_d": 1.8,
+    "slope_deg": 30.0
+   },
+   "side_stop": {
+    "back": 8.0,
+    "front": 2.8
+   }
+  },
+  "clasp": {
+   "_about": "What holds the bed: a jaw under it, pulled up by one screw from above. Its heel stands on the plate from below, its toe reaches under the bed, and it leans by itself to a bed between bed_thick[0] and [1] below the steel plate's top; drawn as it touches one of `touch`. The toe is seven times as far from the screw as the heel is, so the bed feels little of the screw's pull. It lands behind the bed's own screws.",
+   "jaw_x": [
+    4.5,
+    17.5
    ],
-   "lies_y": [
-    -15.7,
-    234.3
+   "post": 9.5,
+   "screw_in": 3.5,
+   "arm": 36.0,
+   "arm_thick": 5.5,
+   "toe": 4.0,
+   "back_face_y": 261.0,
+   "front_face_y": -10.6,
+   "cheek_deep": 7.0,
+   "wall_deep": 8.0,
+   "seat_z": 2.6,
+   "lean_deg": 3.0,
+   "touch": -13.8,
+   "bed_thick": [
+    -15.3,
+    -12.8
    ]
   },
-  "joint": {
-   "z": 3.6,
-   "hole": 2.8,
-   "depth": 14.0,
-   "short_edges_at": [
-    12.0,
-    60.5,
-    109.0,
-    157.5,
-    206.0
+  "back": {
+   "bar_y": [
+    233.0,
+    241.0
    ],
-   "long_edges_at": [
-    25.0,
-    125.0,
-    225.0
-   ]
+   "bar_z": 1.6,
+   "stop_y": 259.05,
+   "stop_x": [
+    17.7,
+    21.3
+   ],
+   "side_wall": [
+    -4.0,
+    -1.55
+   ],
+   "tab_relief": {
+    "_about": "the bed's own little stops for the plate stand up here",
+    "x": [
+     7.3,
+     14.7
+    ],
+    "y": [
+     256.5,
+     261.0
+    ],
+    "z": 1.5
+   },
+   "spring": {
+    "_about": "a leaf on the right side that pushes the piece against the bed's left side",
+    "x": [
+     -3.9,
+     -1.9
+    ],
+    "from_y": 222.0,
+    "root_y": 248.0,
+    "bump_y": 226.0,
+    "press": 0.8
+   },
+   "corner": {
+    "_about": "middle of the rounding of the bed's back left corner, its radius, and the air around it",
+    "at": [
+     6.0,
+     251.5
+    ],
+    "r": 7.5,
+    "air": 0.45
+   }
   },
-  "_about": "Middle: a plain plate drawn 250 x 218 (x, y as printed), lying turned by 90 degrees on the printer: 218 along X, 250 along Y.",
-  "front": {
-   "y": [
-    -51.0,
-    -15.7
+  "shelf": {
+   "low": -14.0,
+   "skin": 1.2,
+   "wall": 1.3,
+   "front_y": -53.0,
+   "plate_to_y": 22.0,
+   "strip_x": 4.6,
+   "window_y": [
+    -37.3,
+    -21.0
    ],
-   "below": 4.0,
-   "corner": 4.0,
+   "window_x": 27.0,
+   "gap": 0.8,
+   "lip_gap": 0.6,
+   "screws": [
+    [
+     0.9,
+     -25.0
+    ],
+    [
+     0.9,
+     -48.0
+    ]
+   ],
+   "wall_right": [
+    -3.1,
+    -1.9
+   ],
+   "ribs": 10,
    "tongue": {
-    "_about": "reaches under the middle's edge: to the bed's front on the left, to the plate's front lip on the right",
-    "top": 0.0,
-    "parts": [
-     {
-      "x": [
-       19.0,
-       66.0
-      ],
-      "to_y": -0.7
-     },
-     {
-      "x": [
-       84.0,
-       237.0
-      ],
-      "to_y": -10.3
-     }
-    ]
-   },
-   "web": 3.0,
-   "through": 3.6,
-   "head_d": 6.4,
-   "side_screw": {
-    "y": -30.0,
-    "deep": 7.0
-   },
-   "head_flat": 3.0
+    "_about": "the jaw pulls on a tongue of the corner, free but at its inner end, so that its bending does not tilt the shelf",
+    "slot": 0.8,
+    "x": 2.4,
+    "root_y": 14.0
+   }
   },
-  "rail": {
-   "leg": 3.0,
-   "gap": 1.0,
-   "lip": 1.4,
-   "over_sheet": 3.0,
-   "stop_play": 0.1,
-   "side_play_right": 0.4,
-   "through": 3.6,
-   "round": 1.0,
-   "side_y": [
-    -38.0,
-    212.0
-   ]
-  },
-  "back_rail": {
-   "screws_at_x": [
-    31.0,
-    225.0
-   ],
-   "hook_notches": [
-    [
-     73.0,
-     88.0
-    ],
-    [
-     168.0,
-     183.0
-    ]
-   ],
-   "homing_notch": [
-    87.0,
-    161.0
-   ]
-  },
-  "hook": {
-   "_about": "slides up onto a loose screw in the middle's back edge at hole_x, whose head sits between leg and bend; the arm holds the bed's back edge at Y 259, its toe rides against the plate's stopper",
-   "hole_x": [
-    79.5,
-    176.5
-   ],
-   "body": [
-    [
-     74.0,
-     87.0
-    ],
-    [
-     169.0,
-     182.0
-    ]
-   ],
-   "toe_to": [
-    91.2,
-    164.9
-   ],
-   "toe_from_y": 249.5,
-   "leg": 3.0,
-   "height": 7.5,
-   "strip": 2.4,
-   "spring": 1.55,
-   "bend_y": [
-    241.2,
-    248.3
-   ],
-   "bend_top": 8.0,
-   "head_d": 6.2,
-   "face_y": 259.0,
-   "preload": 0.8,
-   "down": 5.0,
-   "toe": 2.4
-  },
-  "clip": {
-   "at_x": [
-    46.0,
-    128.0,
-    210.0
-   ],
-   "width": 36.0,
-   "thick": 1.5,
-   "throat": 19.0,
-   "grip": 7.0,
-   "closed_by": 0.8
-  },
-  "backing": 0.35
+  "hole": 2.8,
+  "through": 3.4,
+  "head_d": 6.2
  },
  "head": {
   "_about": "The A1's head seen from its nozzle's tip: x right, y back, z up. From a CAD model measured on a real A1, checked against the maker's front photo. Depth: another maker's drawn offset says 20 instead of 15; a cross test settles it.",
@@ -206,7 +198,54 @@
     18,
     -6.0
    ]
-  ]
+  ],
+  "front_body": {
+   "_about": "What the back plate and its side pieces hold on to, seen with the printer's own front cover off. The letters are those of the measuring sheet. From someone's model of a real A1 (0.2 to 1 mm) and the maker's repair photos, not measured yet: put measured values here and make the back plate again. y counts from the front body's face, back; z from the nozzle's tip, up.",
+   "face_y": -2.7,
+   "A_width": 53.0,
+   "top_z": 100.5,
+   "bottom_z": 26.5,
+   "window": {
+    "_about": "open on both sides; the side pieces click behind its front edge. round: that edge's rounding, read off a photo",
+    "B_from_face": 28.5,
+    "C_below_top": 29.0,
+    "round": 2.0,
+    "strut_sum": 127.0,
+    "strut_half": 4.2
+   },
+   "D_fan_out": 1.0,
+   "fan": {
+    "y": 14.5,
+    "z": 39.9,
+    "d": 25.0
+   },
+   "lever": {
+    "_about": "the filament cutter's, on the right",
+    "y": [
+     3.5,
+     13.9
+    ],
+    "E_slot_back": 15.0,
+    "F_out": 8.0,
+    "z": [
+     54.0,
+     94.5
+    ]
+   },
+   "G_screw_heads_out": 1.0,
+   "H_post_gap": 4.0,
+   "post": {
+    "_about": "on the beam's right end, presses the lever when the head is at X 267",
+    "y": [
+     3.9,
+     13.5
+    ],
+    "z": [
+     83.0,
+     93.5
+    ]
+   }
+  }
  },
  "plate": {
   "_about": "Flat, taped onto the face of the A1's own front cover. Everything from the holder on is drawn as if it touched that face, and sits `forward` in front of it: the plate and about 1 mm of tape.",
@@ -229,10 +268,6 @@
   "screws": [
    [
     -21.6,
-    30.5
-   ],
-   [
-    -21.6,
     61.0
    ],
    [
@@ -249,13 +284,13 @@
   "head_deep": 3.3
  },
  "clip_on_plate": {
-  "_about": "The back plate that hangs in place of the front cover: two tabs hook over the head's top, two latches snap in below. The holder touches its face, so it sits where the cover's face was. Its screws are where `plate` has them.",
+  "_about": "The back plate that hangs in place of the front cover: two tabs hook over the head's top, a piece on each side reaches back and clicks behind the front edge of the head's window. The holder touches its face, so it sits where the cover's face was. Its screws are where `plate` has them.",
   "forward": 0.0,
   "size": [
-   53.0,
+   67.0,
    74.0
   ],
-  "corner": 3.75,
+  "corner": 5.0,
   "floor": 4.0,
   "rim": 1.5,
   "rim_height": 5.8,
@@ -281,29 +316,118 @@
   "screw_hole": 3.4,
   "head_d": 6.4,
   "head_deep": 1.9,
-  "latch": {
-   "_about": "two separate clips, printed flat, put in from the front. Three print lines thick. No wider: right of x 15.5 the head's edge steps down",
-   "at_x": [
-    -11.05,
-    12.25
+  "cavity": [
+   50.0,
+   71.0
+  ],
+  "cavity_corner": 2.25,
+  "fins": {
+   "_about": "room for the hotend's cooling fins and its sock, whose place behind the face is uncertain",
+   "half": 12.5,
+   "to_z": 51.0,
+   "left": 1.4
+  },
+  "sides": {
+   "_about": "from the holder's side in to the head's, angled. thick: left and right, each at the plate and at the tooth; the right one is cut open for the filament cutter's lever. profile: seen from the side, y from the head's face, z",
+   "in_to": 28.4,
+   "thick": [
+    [
+     1.75,
+     1.7
+    ],
+    [
+     3.3,
+     2.8
+    ]
    ],
-   "width": 5.4,
-   "inner_y": -15.3,
-   "thick": 1.22,
-   "past_rim": 2.1,
-   "hook": 0.45,
-   "hook_from": 0.95,
-   "flange": [
-    1.2,
-    6.0
+   "point": {
+    "_about": "seen from the side: level with the plate's top as far as the lever's slot needs, then straight out to the rounded point, and straight back to the bottom corner",
+    "y": 37.5,
+    "z": [
+     52.0,
+     86.0
+    ],
+    "round": 14.0,
+    "level_to": 17.0,
+    "rises": 4.8
+   },
+   "root_round": 0.8,
+   "tooth": {
+    "deep": 3.9,
+    "slope_deg": 53.0,
+    "preload": 2.44,
+    "z": [
+     73.5,
+     86.0
+    ],
+    "flat": 0.6,
+    "lead_deg": 35.0,
+    "ease": 1.0,
+    "_about": "one catch for windows from 28.0 to 29.5 mm behind the face: a slope, pressed on the window's edge. preload: how far it is pushed aside where the edge is as drawn"
+   },
+   "grip": {
+    "from_y": 26.7,
+    "to_y": 37.0,
+    "out": 5.5,
+    "thick": 2.4
+   },
+   "lever_window": {
+    "_about": "closed by a strip above the lever, so that what lies behind it prints as a bridge and not in the air; the strip stands on one left-out layer and comes loose by itself. round: its two bottom corners, where the side bends most. corner: its top corner at the back, cut at 45 degrees as far as the lever's air allows. post: stands in the slot while it prints and halves the bridge; it is pushed out before use",
+    "from_z": 50.5,
+    "to_z": 96.0,
+    "before": 1.5,
+    "behind": 1.6,
+    "round": 6.0,
+    "corner": 2.1,
+    "layer": 0.2,
+    "post": {
+     "z": 73.0,
+     "thick": 2.0,
+     "neck": 0.9
+    }
+   },
+   "slit": 1.6,
+   "guides": {
+    "_about": "two stiff lips on the rim that slide beside the head's two sides: left and right the plate cannot sit wrong by more than play. z: the left one above the fan's cover, the right one below the cutter's lever",
+    "play": 0.4,
+    "thick": 1.3,
+    "past_face": 2.6,
+    "z": [
+     [
+      54.5,
+      66.5
+     ],
+     [
+      32.0,
+      46.0
+     ]
+    ]
+   },
+   "root_y": 2.2,
+   "seam": 0.7,
+   "beside_head": 0.6,
+   "fills_from": [
+    3.3,
+    8.0
    ],
-   "play": 0.15,
-   "room": 1.1
+   "spring": {
+    "_about": "N at each tooth for each mm it is pushed outward, and the greatest strain in % for each mm: from an elastic calculation of this very shape in PLA (2600 N/mm2), the head's edge straight and stiff. Work them out again when the sides change.",
+    "left": 4.6,
+    "right": 4.2,
+    "strain": 0.245,
+    "arm": 26.0
+   }
+  },
+  "hub_room": {
+   "_about": "the joint of the filament tubes stands right behind the rim's top",
+   "half": 9.0,
+   "deep": 1.5,
+   "from_z": 97.0
   }
  },
  "holder": {
   "x": [
-   -32.5,
+   -33.5,
    33.5
   ],
   "y": [
@@ -312,10 +436,10 @@
   ],
   "z": [
    14.0,
-   91.5
+   100.5
   ],
   "corner": 5.0,
-  "wall_left": 6.0,
+  "wall_left": 3.2,
   "wall_right": 3.2,
   "bar_low": 3.0,
   "bar_top_from": 84.9,
@@ -332,8 +456,8 @@
     -13.5
    ],
    "x": [
-    -26.5,
-    23.5
+    -30.3,
+    19.7
    ],
    "low_z": 18.9,
    "high_z": 78.5,
@@ -341,8 +465,8 @@
    "neck": {
     "_about": "the lower blade is thicker where it is notched for the heater: stiff sideways, while the middle of a blade hardly bends up and down",
     "x": [
-     -18.5,
-     15.5
+     -22.3,
+     11.7
     ],
     "thick": 2.0
    }
@@ -350,11 +474,11 @@
   "carriage": {
    "x": [
     -17.0,
-    24.0
+    20.2
    ],
    "z": [
     21.8,
-    64.0
+    72.0
    ],
    "shallow": {
     "above_z": 53.0,
@@ -363,34 +487,48 @@
    "y_back": -15.5
   },
   "post": {
+   "_about": "joins the carriage to both blades; slim at the bottom, beside the cover's lower screw",
    "x": [
-    23.5,
+    19.7,
     29.5
    ],
    "z": [
     17.75,
     80.9
-   ]
+   ],
+   "slim_x": 23.2,
+   "slim_below": 25.2
   },
   "bosses": [
    {
+    "_about": "the left wall is thick wherever the blades and the carriage leave room: it takes the pen's sideways drag",
     "x": [
      -32.5,
-     -18.0
+     -19.2
     ],
     "z": [
-     23.0,
-     36.0
+     22.8,
+     38.5
     ]
    },
    {
     "x": [
      -32.5,
-     -18.0
+     -26.5
     ],
     "z": [
-     54.0,
-     67.0
+     37.0,
+     51.0
+    ]
+   },
+   {
+    "x": [
+     -32.5,
+     -19.2
+    ],
+    "z": [
+     49.5,
+     75.5
     ]
    }
   ],
@@ -430,10 +568,22 @@
    "above_z": 70.0,
    "below_z": 82.0,
    "y": -18.0
+  },
+  "top_pocket": {
+   "_about": "open to the back, only to save plastic",
+   "x": [
+    -15.5,
+    15.5
+   ],
+   "z": [
+    88.0,
+    97.5
+   ],
+   "from_y": -27.0
   }
  },
  "dock": {
-  "_about": "A straight dovetail in two short pieces. The left flank is the reference; a flat shoulder on the carriage's top sets the height; a printed finger clicks behind a nub and presses the adapter left, back and down.",
+  "_about": "A straight dovetail in two short pieces. The left flank is the reference; the groove's floor, under the lower tongue, sets the height; a printed finger, standing up from below, clicks behind a nub and presses the adapter left, back and down.",
   "x": -2.0,
   "half_width": 7.5,
   "flank_deg": 30.0,
@@ -442,58 +592,52 @@
   "clear_left": 0.05,
   "clear_right": 0.45,
   "low": [
-   23.5,
-   30.5
+   53.8,
+   58.0
   ],
   "high": [
-   50.5,
-   57.5
+   66.2,
+   70.9
   ],
-  "drop": 9.0,
-  "shoulder": {
-   "z": 64.0,
-   "thick": 3.0,
-   "half_width": 11.0,
-   "back_y": -22.5
-  },
+  "drop": 5.0,
   "nub": [
    [
     -0.9,
-    38.0
+    57.5
    ],
    [
     2.6,
-    38.0
+    57.5
    ],
    [
     5.1,
-    41.2
+    60.7
    ],
    [
     5.1,
-    41.6
+    61.1
    ],
    [
     3.1,
-    43.8
+    63.3
    ],
    [
     -0.9,
-    43.8
+    63.3
    ]
   ],
   "finger": {
    "nose_r": 1.0,
    "nose": [
     4.54,
-    42.82
+    62.32
    ],
    "arm_half": 1.7,
    "leaf_x": [
-    13.47,
-    14.73
+    11.6,
+    13.45
    ],
-   "anchor_z": 61.5,
+   "anchor_z": 41.3,
    "slot_left": 1.2,
    "slot_right": 2.4
   },
@@ -504,30 +648,90 @@
     -1.5
    ],
    "air": 0.6
-  }
+  },
+  "magnets": {
+   "_about": "The other way to hold an adapter: a blunt pyramid on its back finds its place in the carriage, four pairs of round magnets only pull it in. The flanks touch, the faces stay face_gap apart. The adapter's magnets go in through one hole on each side and slide apart, up and down, behind the skin.",
+   "d": 5.0,
+   "thick": 3.0,
+   "hole": 5.15,
+   "slot": 3.2,
+   "skin": 0.45,
+   "rib": 0.12,
+   "at": [
+    [
+     -10.6,
+     57.0
+    ],
+    [
+     10.6,
+     57.0
+    ],
+    [
+     -10.6,
+     68.0
+    ],
+    [
+     10.6,
+     68.0
+    ]
+   ],
+   "plug": {
+    "half": 6.5,
+    "z": [
+     55.6,
+     69.4
+    ],
+    "deep": 3.4,
+    "side_deg": 30.0,
+    "end_deg": 45.0
+   },
+   "face_gap": 0.15,
+   "br": 1.2,
+   "entry": 5.5,
+   "bump": 0.2
+  },
+  "low_right": 2.6
  },
  "adapter": {
+  "_about": "Stays on the pen. A V behind holds the barrel straight, a jaw printed in place in front presses it in, one M3 x 8 moves the jaw. It starts above a Flair's cap: that ends 60 to 62 mm from the tip, Pilot caps at 43 to 47.",
   "z": [
-   22.2,
-   67.0
+   53.6,
+   76.0
   ],
+  "dock_to": 71.2,
+  "land": 5.0,
+  "jaw": {
+   "thick": 2.8,
+   "side_gap": 0.35,
+   "end_gap": 0.2,
+   "ridge": 1.2,
+   "ridge_flat": 1.0,
+   "stud_d": 2.2,
+   "stop": 0.6,
+   "printed_gap": 0.4
+  },
+  "screw": {
+   "_about": "wall: what the thread goes through; the insert is 5.7 long. The pocket is as deep as the jaw travels plus the screw's head, so the head stays inside with every pen",
+   "length": 8.0,
+   "pocket_d": 10.0,
+   "wall": {
+    "plastic": 4.0,
+    "insert": 5.8
+   },
+   "hole": {
+    "plastic": 2.8,
+    "insert": 4.0
+   },
+   "head_hidden": 0.1
+  },
+  "insert": {
+   "_about": "Ruthex RX-M3x5.7, from its maker's page: 4.6 mm at the head, 3.9 at the shaft, hole 4.0, wall 1.6 or more",
+   "long": 5.7,
+   "head_d": 4.6
+  },
   "v_apex_y": -33.0,
   "v_deg": 120.0,
-  "land": 7.0,
   "relief": 0.6,
-  "back_half_width": 13.0,
-  "wall": 3.0,
-  "screw": {
-   "z": 44.6,
-   "hole": 4.6,
-   "wall": 6.5
-  },
-  "shoe": {
-   "d": 10.0,
-   "thick": 3.5,
-   "pocket_d": 5.0,
-   "pocket_deep": 1.8
-  },
   "sizes": {
    "thin": [
     7.0,
@@ -542,7 +746,18 @@
     18.5
    ]
   },
-  "finger_relief": 0.5
+  "finger_relief": 0.5,
+  "bell": {
+   "_about": "The outside, seen from above: one curve from the left edge of the cover's opening over the screw to the right edge, the same on both sides, and straight up and down. wall: beside the jaw's room. foot: how soon the curve leaves the cover. pad_half: the pad behind it that carries the dock, out of sight; above dock_to the adapter keeps clear of the holder's upper blade.",
+   "half": 18.0,
+   "edge_y": -33.2,
+   "wall": 3.0,
+   "foot": 1.5,
+   "edge_break": 0.4,
+   "back_y": -32.0,
+   "pad_half": 15.4
+  },
+  "back_half_width": 18.0
  },
  "pen": {
   "tip_z": -10.0,
@@ -654,7 +869,7 @@
   }
  },
  "screws": {
-  "_about": "Socket head screws, all cutting their own thread in the print. length: what fits everywhere; for M5, from and to. cad/check.py measures it.",
+  "_about": "Socket head screws, all cutting their own thread in the print. length: what fits everywhere. cad/check.py measures it.",
   "m3": {
    "d": 3.0,
    "head_d": 5.6,
@@ -663,110 +878,277 @@
    "length": [
     8.0
    ]
-  },
-  "m5": {
-   "d": 4.9,
-   "head_d": 8.5,
-   "head_high": 5.0,
-   "key": 4.6,
-   "length": [
-    16.0,
-    20.0
-   ]
   }
  },
  "gauge": {
+  "_about": "Stands on the table, its foot forward, under the pen, with a short heel behind. Prints as it stands.",
   "width": 40.0,
   "thick": 9.5,
-  "top": 64.0,
-  "leg": 32.0,
-  "leg_thick": 4.0,
-  "leg_high": 16.0,
-  "opening": [
-   -3.0,
-   17.0
-  ]
+  "foot": {
+   "y": [
+    -80.0,
+    -4.0
+   ],
+   "width": 54.0,
+   "high": 5.0,
+   "between": 26.0,
+   "front": 2.0,
+   "round": 7.0
+  },
+  "rib": {
+   "thick": 5.0,
+   "front": 30.0,
+   "behind": 14.0
+  },
+  "window": {
+   "half": 12.0,
+   "z": [
+    3.0,
+    42.0
+   ]
+  }
  },
  "clamps": [
   {
-   "name": "left rail",
+   "name": "back corner",
    "box": [
-    16,
-    -38,
-    23.1,
-    212
+    -4,
+    214.8,
+    20,
+    259
    ],
-   "top": 10.4
+   "top": 4.2
   },
   {
-   "name": "right rail",
+   "name": "back corner's screw",
    "box": [
-    233.4,
-    -38,
-    240,
-    212
+    2.4,
+    259,
+    21.3,
+    271
    ],
-   "top": 10.4
+   "top": 5.6
   },
   {
-   "name": "back rail",
+   "name": "back tongue",
    "box": [
-    16,
-    228,
-    240,
-    237.3
+    20,
+    223.35,
+    27.9,
+    231
    ],
-   "top": 10.4
+   "top": 4.2
   },
   {
-   "name": "front clip",
+   "name": "back stop",
    "box": [
-    28,
-    -62,
-    64,
-    -41.5
+    20,
+    230.9,
+    31,
+    241.0
    ],
-   "top": 10.8
+   "top": 4.2
   },
   {
-   "name": "front clip",
+   "name": "front corner",
    "box": [
-    110,
-    -62,
-    146,
-    -41.5
+    -4,
+    -21,
+    19,
+    22
    ],
-   "top": 10.8
+   "top": 5.6
   },
   {
-   "name": "front clip",
+   "name": "front corner",
    "box": [
-    192,
-    -62,
-    228,
-    -41.5
+    -4,
+    -53,
+    4.6,
+    -21
    ],
-   "top": 10.8
+   "top": 5.6
   },
   {
-   "name": "hook",
+   "name": "front corner",
    "box": [
-    74,
-    234.3,
-    91.2,
-    260.6
+    4.6,
+    -53,
+    20,
+    -37.3
    ],
-   "top": 8
+   "top": 4.2
   },
   {
-   "name": "hook",
+   "name": "front tongue",
    "box": [
-    164.9,
-    234.3,
-    182,
-    260.6
+    20,
+    -49.7,
+    27.9,
+    -42.7
    ],
-   "top": 8
+   "top": 4.2
+  },
+  {
+   "name": "front stop",
+   "box": [
+    20,
+    -53,
+    31,
+    -50.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back corner",
+   "box": [
+    236,
+    214.8,
+    260,
+    259
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back corner's screw",
+   "box": [
+    234.7,
+    259,
+    253.6,
+    271
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "back tongue",
+   "box": [
+    228.1,
+    223.35,
+    236,
+    231
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back stop",
+   "box": [
+    225,
+    230.9,
+    236,
+    241.0
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front corner",
+   "box": [
+    237,
+    -21,
+    260,
+    22
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "front corner",
+   "box": [
+    251.4,
+    -53,
+    260,
+    -21
+   ],
+   "top": 5.6
+  },
+  {
+   "name": "front corner",
+   "box": [
+    236,
+    -53,
+    251.4,
+    -37.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front tongue",
+   "box": [
+    228.1,
+    -49.7,
+    236,
+    -42.7
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "front stop",
+   "box": [
+    225,
+    -53,
+    236,
+    -50.3
+   ],
+   "top": 4.2
+  },
+  {
+   "name": "back bar",
+   "box": [
+    31,
+    233,
+    225,
+    241.0
+   ],
+   "top": 4.2
   }
- ]
+ ],
+ "cover": {
+  "_about": "The front cover, over everything that moves. Its opening is as wide as an adapter; the pen passes in the shallow channel.",
+  "thick": 2.4,
+  "over_moving": 0.7,
+  "moving": {
+   "x": [
+    -30.6,
+    30.6
+   ],
+   "z": [
+    16.5,
+    85.5
+   ]
+  },
+  "opening": {
+   "_about": "room: beside the adapter, left and right",
+   "room": 0.8,
+   "z": [
+    52.0,
+    80.9
+   ],
+   "round": 1.5
+  },
+  "channel": {
+   "half": 10.6,
+   "deep": 0.8
+  },
+  "screws": [
+   [
+    -28.3,
+    95.3
+   ],
+   [
+    28.3,
+    19.2
+   ]
+  ],
+  "head_bore": 6.2,
+  "head_deep": 3.2,
+  "floor": 1.4,
+  "cup": 8.4,
+  "through": 3.4,
+  "hole": 2.6,
+  "hole_deep": 7.8,
+  "play": 0.15,
+  "corner_boss": {
+   "_about": "in the frame's lower right corner, for the lower screw",
+   "x_from": 23.8,
+   "to_z": 23.7
+  }
+ }
 }

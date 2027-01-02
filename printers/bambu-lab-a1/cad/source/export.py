@@ -1,27 +1,22 @@
 """Write STEP and STL of every part where it works, and one STEP each of the head's and the board's parts together, screws and all.
 
-python export.py FOLDER [clip-on|flat]      head/ (seen from the nozzle's tip), bed/ (bed coordinates), head-together.step, bed-together.step; simulation/source/clearance.py reads the flat one
-python export.py step [PART ...]            exports/step/: these parts, and the head and the board put together"""
+python export.py FOLDER [clip-on|flat] [thin|medium|thick]      head/ (seen from the nozzle's tip), with the thickest pen of that size, bed/ (bed coordinates), head-together.step, bed-together.step; simulation/source/clearance.py reads them
+python export.py step [PART ...]                                exports/step/: these parts, and the head and the board put together"""
 import re
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-import adapter
 import board
-import clip_on_plate
-import gauge
 import together
 from build import PARTS
 from kit import EXPORTS, P
 from versions import title
 
-ORANGE, TEAL, PURPLE, BLUE, GRAY, DARK = (0.98, 0.69, 0.16), (0.18, 0.65, 0.59), (0.46, 0.35, 0.82), (0.2, 0.36, 0.85), (0.76, 0.78, 0.81), (0.16, 0.16, 0.2)
-LOOK = {"m3": BLUE, "m5": BLUE, "pen": DARK, "board-middle": TEAL, "clip-on-plate": TEAL, "adapter": TEAL, "latch": PURPLE, "shoe": PURPLE, "gauge": PURPLE, "plate": GRAY}
+ORANGE, TEAL, PURPLE, BLUE, GRAY, DARK, RED, BRASS = (0.98, 0.69, 0.16), (0.18, 0.65, 0.59), (0.46, 0.35, 0.82), (0.2, 0.36, 0.85), (0.76, 0.78, 0.81), (0.16, 0.16, 0.2), (1.0, 0.38, 0.28), (0.84, 0.67, 0.27)
+LOOK = {"m3": BLUE, "clamp-screw": BLUE, "pen": DARK, "jaw": RED, "insert": BRASS, "magnet": DARK, "board-front": TEAL, "bed-jaw": PURPLE, "clip-on-plate": TEAL, "adapter": PURPLE, "gauge": PURPLE, "cover": GRAY, "plate": GRAY}
 HEAD = {"clip-on": "Holder on the clip-on back plate", "flat": "Holder on the flat back plate"}
-# where a part sits, for those that build.py draws lying or at the origin
-SITS = {"board-middle": board.middle_in_place, "latch": lambda: clip_on_plate.latch(P["clip_on_plate"]["latch"]["at_x"][0]), "shoe": lambda: together.shoe_at(12.0)[0], "clip": lambda: board.clip(P["board"]["clip"]["at_x"][0])}
 
 
 def look(name):
@@ -29,18 +24,24 @@ def look(name):
 
 
 def called(name):
-    """A part's name in the whole: "Front clip 2", "M3 screw, front 1"."""
+    """A part's name in the whole: "Jaw under the bed back left", "M3 screw, front 1"."""
     if name.startswith("m3-"):
         return "M3 screw, " + name[3:].replace("-", " ")
-    if name in ("m5", "pen"):
-        return {"m5": "M5 screw", "pen": "Pen"}[name]
-    handle, number = re.fullmatch(r"(.+?)(-\d)?", name).groups()
-    return title(handle) + (number or "").replace("-", " ")
+    plain = {"clamp-screw": "M3 screw, clamp", "pen": "Pen", "jaw": "Clamp inside the adapter", "insert": "Heat insert"}
+    if name in plain or name.startswith("magnet-"):
+        return plain.get(name, "Magnet " + name[7:])
+    words = name.split("-")
+    for n in range(len(words), 0, -1):     # "bed-jaw-back-left" is a bed-jaw
+        try:
+            return " ".join([title("-".join(words[:n])), *words[n:]])
+        except KeyError:
+            continue
+    raise KeyError(name)
 
 
 def placed(name):
     """A part where it sits with the clip-on plate: head or bed coordinates."""
-    return SITS.get(name, PARTS[name][0])()
+    return PARTS[name][0]()
 
 
 def whole(name, parts):
@@ -50,8 +51,8 @@ def whole(name, parts):
     return out
 
 
-def head(mount):
-    return whole(HEAD[mount], together.head("medium", 12.0, mount, screws=True))
+def head(mount, size="medium", d=12.0):
+    return whole(HEAD[mount], together.head(size, d, mount, screws=True))
 
 
 def bed():
@@ -63,17 +64,13 @@ def save(out, name, shape):
     cq.exporters.export(shape, str(out / f"{name}.stl"), tolerance=0.03, angularTolerance=0.2)
 
 
-def export(folder, mount="clip-on"):
-    out = Path(folder)
-    for where, parts, all_of_it in (("head", together.head("medium", 12.0, mount), head(mount)), ("bed", together.bed(), bed())):
+def export(folder, mount="clip-on", size="medium"):
+    out, d = Path(folder), P["adapter"]["sizes"][size][1]
+    for where, parts, all_of_it in (("head", together.head(size, d, mount, screws=True), head(mount, size, d)), ("bed", together.bed(screws=True), bed())):
         (out / where).mkdir(parents=True, exist_ok=True)
         for name, shape in parts:
             save(out / where, name, shape)
         all_of_it.export(str(out / f"{where}-together.step"))
-    back = -together.forward(mount)
-    for size in ("thin", "thick"):
-        save(out / "head", f"adapter-{size}", adapter.adapter(size).translate((0, back, 0)))
-    save(out / "head", "gauge", gauge.gauge().translate((0, back, 0)))
 
 
 # the STEP files of several parts put together
@@ -89,4 +86,4 @@ def step(names):
 
 
 if __name__ == "__main__":
-    step(sys.argv[2:]) if sys.argv[1] == "step" else export(*sys.argv[1:3])
+    step(sys.argv[2:]) if sys.argv[1] == "step" else export(*sys.argv[1:4])

@@ -1,11 +1,12 @@
-"""Real shapes against each other, wherever the program takes them: holder, adapter, pen, head, beam, frame, screen, bed, board.
+"""Real shapes against each other, wherever the program and the printer itself take them, and what is left if the printer is not quite as we drew it.
 
-python clearance.py PARTS PRINTER page.gcode.3mf [thin|medium|thick]     (a page planned with --mount flat)
+python clearance.py PARTS [page.gcode.3mf]
 
 PARTS: what cad/export.py writes: head/ (seen from the nozzle's tip) and bed/ (on the plate).
-PRINTER: a folder with a model of the A1 as STL (toolhead, frame, body, display, axis, buildplate, heatbed: Y up, Z to the front).
-The model is not in this repository: it is someone else's, measured on a real A1 to 0.2 mm by its maker.
+The printer is our own drawing of it, ../printer; its sizes.json says by how much each size may be off. For every part of the
+printer this finds the least air between it and anything of ours, takes off what both may be off, and says so when nothing is left.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -16,36 +17,33 @@ from machine import gcode_of, params
 from a1pen import Pen
 from a1pen.read import read
 
-NOZZLE = np.array([-2.23, 157.73, 8.2])  # its tip in the printer's model
-PLATE = 83.8                             # top of the steel plate in the model
-BED_X, BED_Y = 128.0, 129.5              # printer X and Y of the model's zero, from the plate's edges
+HERE = Path(__file__).resolve().parents[2]
+SIZES = json.loads((HERE / "printer" / "sizes.json").read_text())
+SHAPES = json.loads((HERE / "params.json").read_text())
+# the printer's parts by what they move with, and where sizes.json says how far they may be off
+HEAD = {"head": "head.body", "lever": "head.lever", "knob": "head.knob", "hotend": "head.hotend", "ducts": "head.ducts", "hub": "head.hub", "plug": "head.plug"}
+BEAM = {"beam": "beam.bar", "left-end": "beam.left_end", "right-end": "beam.right_end"}
+BED = {"plate": "plate", "bed": "bed.slab"}
+FRAME = {"uprights": "frame.uprights", "base": "frame.base", "screen": "frame.screen"}
+OURS = 0.3          # mm: how far a printed part may be off where it ends
+FACE = SHAPES["head"]["front_body"]["face_y"] - SIZES["head"]["body"]["front_y"]      # mm: our plate lies on the head's face, which the drawing has this much nearer to the nozzle than the plan
+SEATS = (0.0, -FACE / 2, -FACE)     # so over the bed the nozzle may stand anywhere from the plan's distance to the drawing's; what hangs on the beam is measured from the head itself
 
 
-def shapes(ours, printer, setup, size):
-    load = lambda p: trimesh.load(p, force="mesh")
+WRITES = ("writing, over the whole sheet", "pen up between lines")
 
-    def model(name, moves_with):
-        m = load(Path(printer) / f"{name}.stl")
-        x, y, z = m.vertices.T
-        if moves_with == "beam":
-            m.vertices = np.stack([x + BED_X, NOZZLE[2] - z, y - NOZZLE[1]], 1)
-        elif moves_with == "bed":
-            m.vertices = np.stack([x + BED_X, BED_Y - z, y - PLATE], 1)
-        else:
-            m.vertices = np.stack([x + BED_X, NOZZLE[2] - z, y - PLATE], 1)
-        return m
 
-    x0, y0, x1, y1 = setup.lies
-    ours = Path(ours)
-    tool = load(Path(printer) / "toolhead.stl")
-    x, y, z = tool.vertices.T
-    tool.vertices = np.stack([x - NOZZLE[0], NOZZLE[2] - z, y - NOZZLE[1]], 1)
-    head = {"holder": load(ours / "head/holder.stl"), "plate": load(ours / "head/plate.stl"), "head": tool}
-    pen = {"adapter": load(ours / f"head/adapter-{size}.stl"), "clamp screw": load(ours / "head/m5.stl"), "pen": load(ours / "head/pen.stl")}
-    paper = trimesh.creation.box(bounds=[[x0, y0, setup.board], [x1, y1, setup.paper_top]])
-    bed = {"steel plate": model("buildplate", "bed"), "bed": model("heatbed", "bed"), "paper": paper, **{p.stem: load(p) for p in sorted((ours / "bed").glob("*.stl"))}}
-    frame = {n: model(n, "frame") for n in ("frame", "body", "display")}
-    return head, pen, bed, frame, {"beam": model("axis", "beam")}
+def off(where):
+    """By how much this part of the printer may be off."""
+    node, error = SIZES, 0.0
+    for key in where.split("."):
+        node = node[key]
+        error = node.get("error", error) if isinstance(node, dict) else error
+    return error
+
+
+def load(path):
+    return trimesh.load(path, force="mesh")
 
 
 def group(parts):
@@ -71,59 +69,108 @@ def gap(a, b):
     return d, *names
 
 
-def poses(path):
-    """Where the nozzle goes, thinned out: every corner of its way and one spot in each 12 mm square, at each height."""
-    run = read(gcode_of(path))
-    p = run.b[np.isfinite(run.b).all(1)]
-    keep = {}
-    for q in p:
-        keep.setdefault((round(q[0] / 12), round(q[1] / 12), round(q[2] / 2)), q)
-    far = [p[i] for k in (0, 1) for i in (p[:, k].argmin(), p[:, k].argmax())]
-    return np.array(list(keep.values()) + far)
+def shared(a, b, least=0.2):
+    """What two shapes have in common, piece by piece, over `least` mm3. A shape drawn from several solids is taken one solid at a time."""
+    out = []
+    for p in a.split(only_watertight=True):
+        for q in b.split(only_watertight=True):
+            if (p.bounds[0] < q.bounds[1]).all() and (q.bounds[0] < p.bounds[1]).all():
+                both = trimesh.boolean.intersection([p, q], engine="manifold")
+                out += [s for s in both.split(only_watertight=False) if abs(s.volume) > least] if len(both.faces) else []
+    return out
+
+
+def on_the_head(ours):
+    """Our parts against the head they hang on, the plate's rim on the head's face: how much each goes into each, mm3, and where. The hooks, the two teeth and the rim are meant to touch."""
+    print("\nON THE HEAD, hung in its place")
+    for n, where in HEAD.items():
+        theirs = load(HERE / "printer" / "stl" / f"{n}.stl").apply_translation((0, FACE, 0))
+        for m, mesh in ours.items():
+            near = trimesh.collision.CollisionManager()
+            near.add_object(m, mesh)
+            d = near.min_distance_single(theirs)
+            if near.in_collision_single(theirs):
+                for piece in shared(mesh, theirs):
+                    lo, hi = piece.bounds
+                    print(f"  {m:16} {n:8} share {abs(piece.volume):6.1f} mm3 at x {lo[0]:.1f} to {hi[0]:.1f}, y {lo[1]:.1f} to {hi[1]:.1f}, z {lo[2]:.1f} to {hi[2]:.1f}")
+            elif d < 4:
+                print(f"  {m:16} {n:8} {d:5.1f} mm apart, {d - off(where) - OURS:+.1f} at the bad end")
 
 
 def main():
-    if len(sys.argv) < 4:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
-    ours, printer, page = sys.argv[1:4]
-    size = sys.argv[4] if len(sys.argv) > 4 else "medium"
-    setup = params(mount="flat").for_pen(Pen(barrel_mm=12.0))  # the plate and the pen in the shapes
-    head, pen, bed, frame, beam = shapes(ours, printer, setup, size)
-    our_side = {**{k: v for k, v in head.items() if k != "head"}, **pen}
-    load = {k: v for k, v in bed.items() if k not in ("steel plate", "bed")}  # what we put on the bed; the bed itself runs in the frame
-    g_head, g_pen, g_ours, g_bed, g_load, g_frame, g_beam = map(group, (head, pen, our_side, bed, load, frame, beam))
+    ours = Path(sys.argv[1])
+    printer = lambda names: {n: load(HERE / "printer" / "stl" / f"{n}.stl") for n in names}
+    fixed = {p.stem: load(p) for p in sorted((ours / "head").glob("*.stl"))}
+    on_the_head({n: m for n, m in fixed.items() if n != "pen"})
+    pen = {n: fixed.pop(n) for n in list(fixed) if n in ("pen", "jaw", "clamp-screw") or n.startswith("adapter")}
+    empty = {n: m for n, m in fixed.items()}
+    bed = {"bed: " + p.stem: load(p) for p in sorted((ours / "bed").glob("*.stl"))}
+    beam, frame, slab = printer(BEAM), printer(FRAME), printer(BED)
+    head = printer(HEAD)
+    setup = params(mount="clip-on").for_pen(Pen(barrel_mm=18.0))
+    x0, y0, x1, y1 = setup.lies
+    slab["paper"] = trimesh.creation.box(bounds=[[x0, y0, setup.board], [x1, y1, setup.paper_top]])
+    error = {**{n: off(w) for n, w in {**HEAD, **BEAM, **BED, **FRAME}.items()}, "paper": off("plate"), **{n: off("plate") for n in bed}}
+    travel = SIZES["travel"]["error"]
+    g_fixed, g_pen, g_head = group(empty), group(pen), group(head)
+    others = {"beam": group(beam), "bed": group(slab), "our parts on the bed": group(bed), "frame": group(frame)}
+    least = {}
 
-    def worst(label, where, with_pen=True, paper_ok=False):
-        """The tightest place of each pair over these nozzle positions."""
-        best = {}
-        for x, y, z in where:
-            place(g_head, head, x, 0, z)
-            place(g_ours, our_side, x, 0, z)
-            place(g_pen, pen, x, 0, z)
-            place(g_bed, bed, 0, -y, 0)
-            place(g_load, load, 0, -y, 0)
-            place(g_beam, beam, 0, 0, z)
-            pairs = [("head and bed", g_head, g_bed), ("head and board", g_head, g_load), ("head and frame", g_head, g_frame), ("board and frame", g_load, g_frame), ("board and beam", g_load, g_beam)]
-            if with_pen:
-                pairs += [("ours and beam", g_ours, g_beam), ("ours and frame", g_ours, g_frame), ("pen and bed", g_pen, g_bed)]
-            for name, a, b in pairs:
-                d = gap(a, b)
-                if name not in best or d[0] < best[name][0]:
-                    best[name] = (*d, x, y, z)
-        for name, (d, a, b, x, y, z) in best.items():
-            print(f"{label:28} {name:15} {d:6.1f} mm   {a} / {b}   at X {x:.0f} Y {y:.0f} Z {z:.1f}")
+    def look(label, where, with_pen=True, skip=(), theirs_too=False):
+        """The tightest place of every part over these nozzle positions, for every way our parts may sit. The pen over the sheet is over the shelf under it too: that is left out."""
+        for seat in SEATS:
+            for x, y, z in where:
+                place(g_fixed, empty, x, seat, z)
+                place(g_pen, pen, x, seat, z)
+                place(others["beam"], beam, 0, 0, z)
+                place(others["bed"], slab, 0, -y, 0)
+                place(others["our parts on the bed"], bed, 0, -y, 0)
+                sides = [g_fixed] + ([g_pen] if with_pen else [])
+                if theirs_too and seat == SEATS[0]:
+                    place(g_head, head, x, 0, z)
+                    sides.append(g_head)
+                for mine in sides:
+                    for what, other in others.items():
+                        if what in skip or (mine is g_head and what != "our parts on the bed") or (what == "beam" and seat != -FACE):
+                            continue
+                        d, a, b = gap(mine, other)
+                        spare = d - error.get(a, OURS) - error[b] - travel
+                        if a == "pen" and b == "bed: board-front" and label in WRITES:
+                            continue
+                        key = (label, "the printer's " + a if mine is g_head else a, b)
+                        if key not in least or spare < least[key][0]:
+                            least[key] = (spare, d, seat, x, y, z)
 
-    way = poses(page)
-    low = setup.tip_z(0.4)
-    worst("the page, pen up", [p for p in way if p[2] > low])
-    worst("the page, writing", [p for p in way if p[2] <= low])  # here pen and paper touch, as they should
+    low, up, over = setup.tip_z(-0.5), setup.tip_z(1.6), setup.lift_z
+    xs, ys = np.linspace(-48.2, 267, 12), np.linspace(0, 262.5, 8)
+    edge = [(x, y) for x in np.linspace(x0 + 1.5, x1 - 1.5, 7) for y in np.linspace(y0 + 1.5, y1 - 1.5, 9)]
+    page = [(x - setup.pen_dx, y - setup.pen_dy) for x, y in edge]
+    page = [(x, float(np.clip(y, 0, 262.5))) for x, y in page]
+    blocked = lambda x, y: any(b.x0 - 7 < x + setup.pen_dx < b.x1 + 7 and b.y0 - 7 < y + setup.pen_dy < b.y1 + 7 for b in setup.clamps)
+    look("writing, over the whole sheet", [(x, y, low) for x, y in page], with_pen=False, theirs_too=True)
+    look("writing, over the whole sheet", [(x, y, low + 0.6) for x, y in page if not blocked(x, y)], skip=("bed",))
+    look("pen up between lines", [(x, y, up) for x, y in page if not blocked(x, y)])
+    look("anywhere at all, lifted", [(x, y, over) for x in xs for y in ys], theirs_too=True)
     hx, hy = setup.home
-    worst("homing, holder empty", [(hx, hy, 0.0), (hx, hy, 10.0), (128, 254, 0.0)], with_pen=False)
-    worst("homing with a pen in", [(hx, hy, z) for z in (0.0, 5.0, 10.0, 15.0)])
-    worst("parked by the printer", [(-48.2, y, z) for y in (0, 130, 262) for z in (20.0, 40.0, 70.0)])
-    worst("the cutter", [(267, 128, z) for z in (20.0, 40.0)])
-    worst("changing pens", [(*setup.load, setup.load_z)])
-    worst("bed at both ends", [(128, y, setup.tip_z(1)) for y in (-0.5, 60, 130, 200, 262.5)])
+    look("homing X and Y, the head lifted", [(x, y, z) for x in (-48.2, hx, 267) for y in (0, hy, 262.5) for z in (25.0, 40.0)], with_pen=False, theirs_too=True)
+    look("homing Z, no pen in", [(hx, hy, z) for z in (-0.3, 5.0, 10.0)], with_pen=False, theirs_too=True)
+    look("the wiper, far left", [(-48.2, y, z) for y in (0, 130, 262.5) for z in (over, 40.0, 70.0, 120.0)])
+    look("the cutter, far right", [(x, y, z) for x in (255.0, 262.0, 267.0) for y in (0, 130, 262.5) for z in (over, 40.0, 70.0, 120.0)])
+    look("changing pens", [(*setup.load, setup.load_z)])
+    if len(sys.argv) > 2:
+        p = read(gcode_of(sys.argv[2])).b
+        p = p[np.isfinite(p).all(1)]
+        keep = {(round(q[0] / 12), round(q[1] / 12), round(q[2] / 2)): q for q in p}
+        look("a real page", [tuple(q) for q in keep.values() if q[2] > up - 0.1])
+    print(f"\nEVERYWHERE, with the nozzle {', '.join(f'{-s:.1f}' for s in SEATS)} mm behind the plan. Left over: the air less what both may be off, and {travel} mm of travel.")
+    for label in dict.fromkeys(k[0] for k in least):
+        print(label)
+        rows = sorted((v, k) for k, v in least.items() if k[0] == label)
+        for i, ((spare, d, seat, x, y, z), (_, a, b)) in enumerate(rows):
+            if i < 4 or spare < 2:
+                print(f"  {'COULD HIT ' if spare < 0 else ''}{a} / {b}: {d:.1f} mm of air, {spare:+.1f} left over, at X {x:.0f} Y {y:.0f} Z {z:.1f}, seat {seat:.1f}")
 
 
 if __name__ == "__main__":

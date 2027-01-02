@@ -2,7 +2,7 @@
 
 A pretend printer that reads the finished file and nothing else. It shows what lands on the paper, how hard the pen presses, and how much air there is around every part.
 
-Everything here is calculated. Speeds and limits are the maker's published ones, the printer's shape is someone's model of a real A1 (0.2 mm), and the frame's frequencies, the play in the holder and friction are estimates (`World` in `source/machine.py`). The first real pages corrected one of its answers, the press of a felt tip; nothing else has been measured against a real page.
+Everything here is calculated. Speeds and limits are the maker's published ones, the printer's shape is [our own drawing of it](../printer/README.md), made after a hobbyist's model of a real A1, and the frame's frequencies, the play in the holder and friction are estimates (`World` in `source/machine.py`). The first real pages corrected one of its answers, the press of a felt tip; nothing else has been measured against a real page.
 
 ```sh
 cd software                            # the planner's own environment
@@ -14,7 +14,7 @@ uv run --with opencv-python-headless python $S/what_if.py
 
 They take the holder to be on the clip-on plate, as the planner does; `clearance.py` takes the flat one, with a page planned with `--mount flat`.
 
-`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh` and `python-fcl`, the parts written by `cad/source/export.py FOLDER flat`, and a model of the printer, which is not in this repository.
+`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh`, `python-fcl` and `manifold3d`, and the parts written by `cad/source/export.py FOLDER flat`.
 
 The scripts are in [`source/`](source).
 
@@ -24,7 +24,7 @@ The scripts are in [`source/`](source).
 | `film.py FILE OUT.mp4 [pen]` | the head from above, first at real speed, then the whole page |
 | `what_if.py` | error of the line at each speed, force, smears, when things are not perfect |
 | `mishaps.py` | forgotten pen, stop, power cut, landing, the warming pause |
-| `clearance.py PARTS PRINTER FILE` | real shapes against each other along the whole program |
+| `clearance.py PARTS FILE` | real shapes against each other along the whole program |
 
 ## What it says
 

@@ -1,9 +1,11 @@
 """Write the print files: python build.py [part ...]. Each part is drawn where it sits on the head or the bed, and turned here to lie as it prints."""
+import functools
 import sys
 
 import adapter
 import board
 import clip_on_plate
+import cover
 import gauge
 import holder
 import plate
@@ -18,6 +20,11 @@ def top_down(p):
     return p.rotate((0, 0, 0), (0, 1, 0), 180)
 
 
+def top_down_across(p):
+    """From corner to corner of the plate: longer than the plate is wide."""
+    return top_down(p).rotate((0, 0, 0), (0, 0, 1), 45)
+
+
 def on_side(p):
     return p.rotate((0, 0, 0), (0, 1, 0), 90)
 
@@ -25,22 +32,18 @@ def on_side(p):
 # {print file: (the part where it sits, how it is turned to print)}
 PARTS = {
     "holder": (holder.holder, front_down),
-    "clip-on-plate": (clip_on_plate.clip_on_plate, front_down),
-    "latch": (clip_on_plate.latch, on_side),
+    "holder-magnet": (lambda: holder.holder("magnet"), front_down),
+    "cover": (cover.cover, front_down),
+    "clip-on-plate": (lambda: clip_on_plate.clip_on_plate(post=True), front_down),
     "plate": (plate.plate, front_down),
-    "adapter-thin": (lambda: adapter.adapter("thin"), top_down),
-    "adapter-medium": (lambda: adapter.adapter("medium"), top_down),
-    "adapter-thick": (lambda: adapter.adapter("thick"), top_down),
-    "shoe": (adapter.shoe, None),
-    "gauge": (gauge.gauge, front_down),
-    "board-middle": (board.middle, None),
-    "board-front": (board.front, None),
-    "rail-left": (lambda: board.side_rail("left"), top_down),
-    "rail-right": (lambda: board.side_rail("right"), top_down),
-    "rail-back": (board.back_rail, top_down),
-    "hook-left": (lambda: board.hook(0), lambda p: on_side(p).rotate((0, 0, 0), (0, 1, 0), 180)),
-    "hook-right": (lambda: board.hook(1), on_side),
-    "clip": (lambda: board.clip(0.0), on_side),
+    **{f"{kind}-{size}": (functools.partial(adapter.adapter, size, *how), top_down) for kind, how in adapter.KINDS.items() for size in adapter.A["sizes"]},
+    "gauge": (gauge.gauge, None),
+    "gauge-magnet": (lambda: gauge.gauge("magnet"), None),
+    "board-back": (board.back, top_down_across),
+    "board-front": (board.front, top_down_across),
+    "front-corner-left": (lambda: board.front_corner("left"), top_down),
+    "front-corner-right": (lambda: board.front_corner("right"), top_down),
+    "bed-jaw": (board.jaw, on_side),
 }
 
 

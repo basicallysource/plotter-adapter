@@ -20,9 +20,13 @@ def rod(d, a, b):
     return cq.Workplane(obj=cq.Solid.makeCylinder(d / 2, (b - a).Length, a, b - a))
 
 
+LOOSE = {"adapter": 2}     # parts printed with a piece that moves inside them: how many pieces they are
+
+
 def settle(name, part):
-    """One valid solid, resting on z = 0 and centered over the origin."""
-    assert part.solids().size() == 1, f"{name}: {part.solids().size()} pieces"
+    """One valid solid, or as many as the part is meant to have, resting on z = 0 and centered over the origin."""
+    pieces = LOOSE.get(name.split("-")[0], 1)
+    assert part.solids().size() == pieces, f"{name}: {part.solids().size()} pieces"
     assert part.val().isValid(), f"{name}: not a valid solid"
     b = part.val().BoundingBox()
     return part.translate((-(b.xmin + b.xmax) / 2, -(b.ymin + b.ymax) / 2, -b.zmin))
