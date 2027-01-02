@@ -372,13 +372,19 @@
     "thick": 2.4
    },
    "lever_window": {
+    "_about": "closed by a strip above the lever, so that what lies behind it prints as a bridge and not in the air; the strip stands on one left-out layer and comes loose by itself. round: its two bottom corners, where the side bends most. corner: its top corner at the back, cut at 45 degrees as far as the lever's air allows. post: stands in the slot while it prints and halves the bridge; it is pushed out before use",
     "from_z": 50.5,
-    "behind": 1.6,
-    "round": 6.0,
-    "_about": "closed by a strip above the lever, so that what lies behind it prints as a bridge and not in the air; the strip stands on one left-out layer and comes loose by itself",
     "to_z": 96.0,
     "before": 1.5,
-    "layer": 0.2
+    "behind": 1.6,
+    "round": 6.0,
+    "corner": 2.1,
+    "layer": 0.2,
+    "post": {
+     "z": 73.0,
+     "thick": 2.0,
+     "neck": 0.9
+    }
    },
    "slit": 1.6,
    "guides": {

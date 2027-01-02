@@ -34,7 +34,7 @@ PARTS = {
     "holder": (holder.holder, front_down),
     "holder-magnet": (lambda: holder.holder("magnet"), front_down),
     "cover": (cover.cover, front_down),
-    "clip-on-plate": (clip_on_plate.clip_on_plate, front_down),
+    "clip-on-plate": (lambda: clip_on_plate.clip_on_plate(post=True), front_down),
     "plate": (plate.plate, front_down),
     **{f"{kind}-{size}": (functools.partial(adapter.adapter, size, *how), top_down) for kind, how in adapter.KINDS.items() for size in adapter.A["sizes"]},
     "gauge": (gauge.gauge, None),

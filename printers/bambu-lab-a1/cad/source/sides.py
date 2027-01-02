@@ -69,11 +69,18 @@ def profile(grow=0.0):
     return p if not grow else p.union(p.translate((0, 0, grow))).union(p.translate((0, 0, -grow)))
 
 
-def lever_room():
-    """The slot in the right side, where the filament cutter's lever swings out and the post on the beam's end comes to press it."""
+def lever_room(post=False):
+    """The slot in the right side, where the filament cutter's lever swings out and the post on the beam's end comes to press it. post: with the little post that stands in it while it prints."""
     w, L = S["lever_window"], B["lever"]
-    y1 = FACE + max(B["lever"]["E_slot_back"], L["y"][1]) + w["behind"]
-    return box((20, 60), (FACE + L["y"][0] - w["before"], y1), (w["from_z"], w["to_z"])).edges("|X and <Z").fillet(w["round"]).edges("|X and >Z").fillet(1.5)
+    y0, y1 = FACE + L["y"][0] - w["before"], FACE + max(B["lever"]["E_slot_back"], L["y"][1]) + w["behind"]
+    room = box((20, 60), (y0, y1), (w["from_z"], w["to_z"])).edges("|X and >Z and <Y").fillet(1.5)
+    room = room.edges("|X and <Z").fillet(w["round"]).edges("|X and >Z and >Y").chamfer(w["corner"])
+    if not post:
+        return room
+    z, thick, neck = w["post"]["z"], w["post"]["thick"] / 2, w["post"]["neck"] / 2
+    e = thick - neck      # thin at both ends, where it breaks
+    half = [(y0 - 1, neck), (y0, neck), (y0 + e, thick), (y1 - e, thick), (y1, neck), (y1 + 1, neck)]
+    return room.cut(cq.Workplane("YZ", origin=(20, 0, 0)).polyline([(y, z + a) for y, a in half] + [(y, z - a) for y, a in reversed(half)]).close().extrude(40))
 
 
 def loose():
@@ -93,7 +100,7 @@ def slit():
     return out.intersect(profile(S["seam"])).translate((CX, 0, 0))
 
 
-def side(right):
+def side(right, post=False):
     z0, z1 = CZ - F["size"][1] / 2, CZ + F["size"][1] / 2
     t = S["thick"][1 if right else 0]
     draw = lambda pts, a, b: cq.Workplane("XY", origin=(0, 0, a)).polyline(pts).close().extrude(b - a)
@@ -101,12 +108,12 @@ def side(right):
     p = p.union(draw(section(t, True, right), *S["tooth"]["z"]))
     p = p.intersect(profile()).intersect(hull(Y0, FACE + 60).union(box((-99, 99), (FACE + S["grip"]["from_y"], 200), (0, 200))))
     if right:
-        return p.cut(lever_room()).cut(loose()).translate((CX, 0, 0))
+        return p.cut(lever_room(post)).cut(loose()).translate((CX, 0, 0))
     return p.mirror("YZ").translate((CX, 0, 0))
 
 
-def sides():
-    return side(False).union(side(True))
+def sides(post=False):
+    return side(False).union(side(True, post))
 
 
 def guides():

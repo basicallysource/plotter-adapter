@@ -73,12 +73,14 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 > **New, and not tried on a real print head yet.** The back plate that clicks on is drawn from photos and a model of the head.
 
-### Before step 4: free the strip on the back plate
+### Before step 4: free the slot in the back plate
 
-<img src="https://assets.basically.website/web/plotter-adapter-v2-step-04-strip-full-6083e2a51abf.jpg" alt="The back plate's right side piece with a thin strip over its slot, and an arrow: bend it outward" width="560">
+<img src="https://assets.basically.website/web/plotter-adapter-v2-step-04-strip-full-a0ea72ed46f2.jpg" alt="The back plate's right side piece: a thin post in the middle of its slot to push out, a thin strip at its end, and an arrow: bend it outward" width="560">
 
-- A thin strip closes the slot in the right side piece, so that it prints without support.
-- Bend that side outward once by hand. The strip comes loose with a small crack. That is meant to happen.
+Both are there only so that the slot prints without support.
+
+- **Push the thin post out** of the slot, in the middle of the right side piece. A lever of the print head moves in that slot, so nothing may stay in it.
+- **Bend that side outward once** by hand. The thin strip at the end of the slot comes loose with a small crack. That is meant to happen.
 
 ### 4. Holder, back plate and front cover
 

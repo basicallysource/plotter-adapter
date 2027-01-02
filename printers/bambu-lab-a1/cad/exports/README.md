@@ -81,7 +81,7 @@ Click a picture to turn the part in 3D.
 
 - **Settings:** PLA, 0.2 mm layers, 0.4 mm nozzle, no supports, 3 walls and 25 % infill. The jaws and the flat plate take 4 walls and 40 %. The STLs already lie the way they print. The back piece and the front shelf are longer than the A1's plate is wide: they lie from corner to corner.
 - **Screws:** socket heads M3 x 8, and no other kind: 8 in the board, 3 behind the holder, 2 in its cover and 1 in each pen adapter. They cut their own thread.
-- **The right side of the clip-on back plate** has a thin strip that closes its slot, so that the slot prints without support. Bend that side outward once before you use the plate: the strip cracks along one line and comes loose. It is meant to.
+- **The right side of the clip-on back plate** has a thin post in its slot and a thin strip at the slot's end, so that it prints without support. Before you use the plate, push the post out and bend that side outward once: the strip cracks along one line and comes loose. It is meant to.
 - **The pen adapter** comes off the printer with its clamp inside. The first turn of the screw frees it.
 
 ## Other ways to build it

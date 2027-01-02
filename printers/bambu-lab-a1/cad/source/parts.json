@@ -134,7 +134,7 @@
     "supports": false,
     "walls": 3,
     "infill_percent": 25,
-    "notes": "The slot in the right side is bridged. The strip that closes it comes loose the first time you bend that side outward: it is meant to."
+    "notes": "A thin post stands in the slot of the right side while it prints: push it out before use. The strip that closes the slot comes loose the first time you bend that side outward: it is meant to."
    },
    "versions": [
     {
@@ -143,23 +143,23 @@
      "message": "Two side pieces reach around the head and click in behind, in place of the two small clips. As wide as the holder; the lowest screw is gone.",
      "shapes": {
       "": {
-       "hash": "ece7fb34ebb8",
-       "volume_mm3": 31293.6989,
-       "area_mm2": 23159.8688,
+       "hash": "b7d8d512546c",
+       "volume_mm3": 31412.6429,
+       "area_mm2": 23330.7757,
        "box_mm": [
         70.12896,
         74.0,
         46.8
        ],
        "center_mm": [
-        0.20514,
-        -3.17095,
-        11.36501
+        0.3157,
+        -3.19951,
+        11.39628
        ],
        "spread_mm": [
-        24.89167,
-        28.50014,
-        32.28097
+        24.85726,
+        28.50836,
+        32.2746
        ]
       }
      }
@@ -194,7 +194,7 @@
    ],
    "where": "head",
    "pictures": {
-    "": "https://assets.basically.website/web/plotter-adapter-part-v2-clip-on-plate-full-083bec4f3ad7.jpg"
+    "": "https://assets.basically.website/web/plotter-adapter-part-v2-clip-on-plate-full-20bd687c3469.jpg"
    }
   },
   "holder-magnet": {

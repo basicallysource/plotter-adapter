@@ -16,7 +16,8 @@ def prism(points, x, width):
     return cq.Workplane("YZ", origin=(x - width / 2, 0, 0)).polyline(points).close().extrude(width)
 
 
-def clip_on_plate():
+def clip_on_plate(post=False):
+    """post: as it comes off the printer, with the post still in the slot of the right side."""
     _, h = F["size"]
     floor, edge = Y0 + F["floor"], Y0 + F["floor"] + F["rim_height"]
     p = hull(Y0, edge).faces("<Y").edges().chamfer(0.4)
@@ -28,7 +29,7 @@ def clip_on_plate():
     p = p.cut(box((CX - n["half"], CX + n["half"]), (Y0 + n["left"], edge + 1), (0, n["to_z"])))
     n = F["hub_room"]
     p = p.cut(box((CX - n["half"], CX + n["half"]), (edge - n["deep"], edge + 1), (n["from_z"], 200)))
-    p = p.cut(slit()).union(sides()).union(guides())
+    p = p.cut(slit()).union(sides(post)).union(guides())
     T = F["tabs"]
     top, tip = CZ + h / 2, edge + T["past_rim"]
     inner = top - F["rim"]
