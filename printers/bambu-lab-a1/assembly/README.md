@@ -8,7 +8,7 @@ Everything for the Bambu Lab A1, from printed parts to the first page. You need 
 
 ## What to print
 
-**[Download the parts](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v1/plotter-adapter-bambu-lab-a1-v1.zip)**, or take [single parts](../cad/exports). Each file already lies the way it prints.
+**[Download the parts](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v2-beta1/plotter-adapter-bambu-lab-a1-v2-beta1.zip)**, or take [single parts](../cad/exports). Each file already lies the way it prints.
 
 PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 25% infill, no supports. The four jaws get 4 walls and 40% infill. The back piece and the front shelf lie from corner to corner of the print bed and fit no other way, so do not let your slicer turn them. By the slicer's count the board takes about 91 g and 3 h 40 in all.
 
@@ -44,7 +44,7 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 ![The steel plate on its bed, with the back piece, the front shelf, two front corners, four jaws and eight screws around it](https://assets.basically.website/web/plotter-adapter-v2-board-names-full-c81f11964bb4.jpg)
 
-> **New, and not tried on a real printer yet.** It fits our model of the printer, and its numbers are computed. Yours may be the first: tell us how it goes, good or bad, in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
+> **New, and not tried on a real printer yet.** It fits our model of the printer, and its numbers are computed. Yours may be the first: tell us how it goes, good or bad, in [the pull request](PULL).
 
 ### 1. Jaws on the back piece
 
@@ -108,7 +108,7 @@ You do not need this to go on: one plate clicks on every A1 we expect. But we kn
 | **B** | Front face back to the front edge of the window, on the left and on the right | 28.5 mm |
 | **C** | Top edge down to the bottom edge of the window | 29.0 mm |
 
-**B decides how tight it clicks.** The plate is made for 28.0 to 29.5 mm. A shorter B makes the click looser. From about 29.9 mm it does not click at all, and you notice that at once. Please send us all three, even if they are the same, in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
+**B decides how tight it clicks.** The plate is made for 28.0 to 29.5 mm. A shorter B makes the click looser. From about 29.9 mm it does not click at all, and you notice that at once. Please send us all three, even if they are the same, in [the pull request](PULL).
 
 ### 6. Hang the holder on the head
 
@@ -119,7 +119,7 @@ You do not need this to go on: one plate clicks on every A1 we expect. But we kn
 - Off again: pull the two grips outward with thumb and finger, about 2 mm, swing the bottom toward you and lift it off.
 - **Take it off** when you go back to 3D printing, or when you will not draw for weeks. Plastic that stays bent eases off, and the click gets weaker.
 
-> **It goes on by hand.** The round knob on the front of the head and the hotend below it are the places where it could touch. If it does not go on, stop, do not press harder, and send us a photo in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
+> **It goes on by hand.** The round knob on the front of the head and the hotend below it are the places where it could touch. If it does not go on, stop, do not press harder, and send us a photo in [the pull request](PULL).
 
 ## On the printer
 
@@ -152,7 +152,7 @@ You do not need this to go on: one plate clicks on every A1 we expect. But we kn
 - Bring the nozzle over the back bar and look from the side. The bar lies flat on the steel, and nothing on the head hangs lower than the nozzle.
 - The first time the printer homes, the nozzle comes down on the bare steel about 2 cm behind that bar. Watch it, with a hand at the power switch.
 
-> **If anything touches: stop, and leave the printer off.** Take a photo of the spot and send it to us in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new). Do not force it, and do not start a page.
+> **If anything touches: stop, and leave the printer off.** Take a photo of the spot and send it to us in [the pull request](PULL). Do not force it, and do not start a page.
 
 ### 10. Card and paper
 
