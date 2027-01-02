@@ -4,7 +4,7 @@ Everything for the Bambu Lab A1, from printed parts to the first page. You need 
 
 > **These parts are for pages from our own program only.** A normal 3D print would run into them: take the board and the holder off and put the printer's own front cover back first.
 
-![Every part with its name](https://assets.basically.website/web/plotter-adapter-v2-parts-full-9f2f2e3c7462.jpg)
+![Every part with its name](https://assets.basically.website/web/plotter-adapter-v2-parts-full-14c958069b77.jpg)
 
 ## What to print
 
@@ -20,7 +20,7 @@ PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 25% infill, no supports. The four ja
 | Jaw | `bed-jaw.stl` | 4 | all the same, 4 walls, 40% infill |
 | Holder | `holder.stl` | 1 | the two thin blades are printed right into it |
 | Front cover | `cover.stl` | 1 | |
-| Clip-on back plate | `clip-on-plate.stl` | 1 | if you have calipers, [measure B](#measure-this-for-us) before you print it |
+| Clip-on back plate | `clip-on-plate.stl` | 1 | one plate for every A1 we expect |
 | Pen adapter | `adapter-thin.stl` | 1 per pen | pens 7 to 10.5 mm thick |
 | | `adapter-medium.stl` | | pens 10 to 14.5 mm thick |
 | | `adapter-thick.stl` | | pens 14 to 18.5 mm thick |
@@ -73,9 +73,16 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 > **New, and not tried on a real print head yet.** The back plate that clicks on is drawn from photos and a model of the head.
 
+### Before step 4: free the strip on the back plate
+
+<img src="https://assets.basically.website/web/plotter-adapter-v2-step-04-strip-full-6083e2a51abf.jpg" alt="The back plate's right side piece with a thin strip over its slot, and an arrow: bend it outward" width="560">
+
+- A thin strip closes the slot in the right side piece, so that it prints without support.
+- Bend that side outward once by hand. The strip comes loose with a small crack. That is meant to happen.
+
 ### 4. Holder, back plate and front cover
 
-![The holder between its back plate and its front cover, three screws from behind and two from the front](https://assets.basically.website/web/plotter-adapter-v2-step-04-holder-full-4ed8a9cf5833.jpg)
+![The holder between its back plate and its front cover, three screws from behind and two from the front](https://assets.basically.website/web/plotter-adapter-v2-step-04-holder-full-4929f03f81d1.jpg)
 
 - Push the part in the middle of the holder up with a finger. It moves about 4 mm and comes back down by itself.
 - Lay the back plate against the back of the holder, its two side pieces pointing away from it. 3 M3 screws from behind.
@@ -93,7 +100,7 @@ Your printer's own steel plate is the board. A back piece and a front shelf clas
 
 ![Where A, B and C are on the print head, seen from the left, from the front and from the right](https://assets.basically.website/web/plotter-adapter-v2-measure-a-b-c-full-a165f17d5fa0.jpg)
 
-With calipers, now that the cover is off. We know these three sizes only from photos and a model:
+You do not need this to go on: one plate clicks on every A1 we expect. But we know these three sizes only from photos and a model, and real ones help us. If you have calipers, now is the moment, with the cover off:
 
 | | What | We think |
 | --- | --- | --- |
@@ -101,15 +108,16 @@ With calipers, now that the cover is off. We know these three sizes only from ph
 | **B** | Front face back to the front edge of the window, on the left and on the right | 28.5 mm |
 | **C** | Top edge down to the bottom edge of the window | 29.0 mm |
 
-**B decides the fit**: the side pieces click in behind that edge. If yours is 0.5 mm longer, the holder starts to rock. Please send us all three, even if they are the same, in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
+**B decides how tight it clicks.** The plate is made for 28.0 to 29.5 mm. A shorter B makes the click looser. From about 29.9 mm it does not click at all, and you notice that at once. Please send us all three, even if they are the same, in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
 
 ### 6. Hang the holder on the head
 
-![Tilted, both tabs over the top edge, pushed in until both sides click, and off again with the two grips](https://assets.basically.website/web/plotter-adapter-v2-step-06-hang-full-7db5b3bb8df3.jpg)
+![Tilted, both tabs over the top edge, pushed in until both sides click, and off again with the two grips](https://assets.basically.website/web/plotter-adapter-v2-step-06-hang-full-bd22c1656f7e.jpg)
 
 - No pen in it yet. Tilt it and hook the two tabs over the top edge of the head.
 - Swing the bottom in and push until **both side pieces click**. Pull at it gently: it must not rock.
 - Off again: pull the two grips outward with thumb and finger, about 2 mm, swing the bottom toward you and lift it off.
+- **Take it off** when you go back to 3D printing, or when you will not draw for weeks. Plastic that stays bent eases off, and the click gets weaker.
 
 > **It goes on by hand.** The round knob on the front of the head and the hotend below it are the places where it could touch. If it does not go on, stop, do not press harder, and send us a photo in [an issue](https://github.com/basicallysource/plotter-adapter/issues/new).
 
@@ -134,12 +142,13 @@ With calipers, now that the cover is off. We know these three sizes only from ph
 
 ### 9. Check by hand, before anything moves by itself
 
-![Push the bed and the head by hand, and look at the right front corner and at the back bar](https://assets.basically.website/web/plotter-adapter-v2-step-09-check-by-hand-full-908fc4064623.jpg)
+![Push the bed and the head by hand, and look at the right front corner, at the back bar and at the lever in its slot](https://assets.basically.website/web/plotter-adapter-v2-step-09-check-by-hand-full-45902caa5f42.jpg)
 
 **With the printer still off**, and again every time the board was off:
 
 - Push the bed slowly all the way to the front and to the back, then the head all the way left and right. Nothing may touch, rub or catch.
 - Stop where the right front corner passes the screen and look from above. Leave **more than 2 mm** between them. If there is less, turn the screen away.
+- Push the head all the way right and look at the slot in the holder's right side piece. The head's small lever, the filament cutter's, must move freely in it. This is the tightest place of all.
 - Bring the nozzle over the back bar and look from the side. The bar lies flat on the steel, and nothing on the head hangs lower than the nozzle.
 - The first time the printer homes, the nozzle comes down on the bare steel about 2 cm behind that bar. Watch it, with a hand at the power switch.
 
@@ -161,21 +170,21 @@ With calipers, now that the cover is off. We know these three sizes only from ph
 
 ![The screw goes in from the front, the pen from above, and the clamp inside presses the pen back](https://assets.basically.website/web/plotter-adapter-v2-step-11-pen-into-adapter-full-e3cb7f1cb5c5.jpg)
 
-- Take the adapter that fits your pen. The clamp inside is printed in place: push it back and forth once, so that it slides.
-- 1 M3 screw from the front, only a few turns.
+- Take the adapter that fits your pen. The clamp inside is printed in place.
+- 1 M3 screw from the front, only a few turns. The first turn frees the clamp.
 - Take the cap off and slide the pen in from above, tip first. Tighten only lightly: the pen stays put, but slides when you push it.
 
 ### 12. Set the height
 
-![The adapter in the height stand, the tip on the table, and the cap back on](https://assets.basically.website/web/plotter-adapter-v2-step-12-height-full-b7a1b2d34fa8.jpg)
+![The adapter in the height stand, the tip on the table, and the cap back on](https://assets.basically.website/web/plotter-adapter-v2-step-12-height-full-b24267533a1e.jpg)
 
-- Put the stand on a flat table, its two feet toward you. Slide the adapter down into it until it clicks.
+- Put the stand on a flat table, its long side toward you. Put the adapter in about 5 mm above its seat, then slide it down until it clicks.
 - With the cap off, let the tip touch the table. Then tighten the screw. The pen stays in its adapter from now on.
 - The cap goes back on with the adapter on the pen. There is room for a cap that reaches 63 mm up from the tip.
 
 ### 13. Try the pen in the holder
 
-![The adapter goes in just above its seat, slides down until it clicks, and comes out again upward](https://assets.basically.website/web/plotter-adapter-v2-step-13-try-the-pen-full-3112ee65a271.jpg)
+![The adapter goes in just above its seat, slides down until it clicks, and comes out again upward](https://assets.basically.website/web/plotter-adapter-v2-step-13-try-the-pen-full-33a9d5b2bcde.jpg)
 
 - With the printer still off, put the adapter into the opening of the front cover about 5 mm above its seat, then slide it down until it clicks.
 - Push the pen up with a finger. It should rise about 4 mm and come back down by itself.
@@ -199,8 +208,8 @@ With calipers, now that the cover is off. We know these three sizes only from ph
 
 The steps show the plain one. Its screw cuts its own thread, and it is all you need. The other two are only drawn, not tried:
 
-- **Heat insert**: `adapter-medium-insert.stl`, and the same for thin and thick. The screw runs in a brass insert, Ruthex M3 x 5.7 mm, melted in from the front with a soldering iron.
-- **Magnets**: `adapter-medium-magnet.stl`, and the same for thin and thick, with `holder-magnet.stl` and `gauge-magnet.stl`. Magnets hold the pen instead of the click: 12 round ones, 5 x 3 mm, four in each part. Check which way each one pulls before you push it in.
+- **Heat insert**: `adapter-insert-thin.stl`, `adapter-insert-medium.stl` or `adapter-insert-thick.stl`. The screw runs in a brass insert, Ruthex M3 x 5.7 mm, melted in from the front with a soldering iron.
+- **Magnets**: `adapter-magnet-thin.stl`, `adapter-magnet-medium.stl` or `adapter-magnet-thick.stl`, always with `holder-magnet.stl` and `gauge-magnet.stl`. Magnets hold the pen instead of the click: 12 round ones, 5 x 3 mm, four in each part. Check which way each one pulls before you push it in.
 
 ## The other mount, not tried yet
 
