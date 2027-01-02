@@ -28,6 +28,7 @@ def settings(parts):
 def readme(book):
     parts, tag = book["parts"], book["release"]["tag"]
     lines = [f"Plotter Adapter for the Bambu Lab A1, {tag}, {book['release']['date']}", REPO, "",
+             *(["Nobody has printed this version yet. Please tell us how it goes.", ""] if "beta" in tag else []),
              "stl/         print files, lying the way they print. The number after the v is the part's version.",
              "step/        every part where it sits, the head with each back plate (head-...), and the whole board.",
              "solidcraft/  the same as SolidCraft designs, made with SolidCraft 0.67.1.", "", "PRINT", ""]
@@ -48,7 +49,8 @@ def readme(book):
               "  adapter-insert-...: the adapter's screw runs in a brass heat insert, M3 x 5.7.",
               f"  holder-magnet, adapter-magnet-..., gauge-magnet: magnets in place of the click, {len(P['dock']['magnets']['at'])} round ones of {P['dock']['magnets']['d']:g} x {P['dock']['magnets']['thick']:g} mm in each. They fit only each other.",
               f"  plate-v{flat}.stl: a flat back plate that tapes onto the printer's own front cover, in place of the clip-on one.", "",
-              f"How it goes together: {REPO}/blob/main/printers/bambu-lab-a1/assembly/README.md", ""]
+              f"How it goes together: {REPO}/blob/{tag}/printers/bambu-lab-a1/assembly/README.md",
+              f"The software that fits these parts: git clone -b {tag} {REPO}.git", ""]
     return "\n".join(lines)
 
 
