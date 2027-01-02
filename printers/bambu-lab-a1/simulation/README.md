@@ -14,7 +14,7 @@ uv run --with opencv-python-headless python $S/what_if.py
 
 They take the holder to be on the clip-on plate, as the planner does; `clearance.py` takes the flat one, with a page planned with `--mount flat`.
 
-`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh` and `python-fcl`, and the parts written by `cad/source/export.py FOLDER flat`.
+`film.py` also needs `ffmpeg`, and `clearance.py` the packages `trimesh`, `python-fcl` and `manifold3d`, and the parts written by `cad/source/export.py FOLDER flat`.
 
 The scripts are in [`source/`](source).
 

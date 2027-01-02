@@ -8,7 +8,7 @@
 
 ## Download everything
 
-**[plotter-adapter-bambu-lab-a1-v2-beta1.zip](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v2-beta1/plotter-adapter-bambu-lab-a1-v2-beta1.zip)** (ZIPSIZE)
+**[plotter-adapter-bambu-lab-a1-v2-beta1.zip](https://github.com/basicallysource/plotter-adapter/releases/download/bambu-lab-a1-v2-beta1/plotter-adapter-bambu-lab-a1-v2-beta1.zip)** (5.8 MB)
 
 Every part as STL and STEP, the [SolidCraft](https://solidcraft.io) designs, and a list of what to print. How it goes together: [assembly, step by step](../../assembly/README.md).
 
@@ -22,7 +22,7 @@ Click a picture to turn the part in 3D.
 <tr>
 <td align="center" valign="top" width="33%"><a href="stl/holder.stl"><img src="https://assets.basically.website/web/plotter-adapter-part-v2-holder-full-07ea4af98905.jpg" alt="Holder"></a><br><b>Holder</b><br>Carries the pen on two thin printed blades that bend, so the pen can rise 4 mm and presses on the paper like on a spring.<br>Print 1<br><br><b>Download <a href="stl/holder.stl?raw=true">STL</a> or <a href="https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@bambu-lab-a1-v2-beta1/printers/bambu-lab-a1/cad/exports/step/holder.step">STEP</a></b></td>
 <td align="center" valign="top" width="33%"><a href="stl/cover.stl"><img src="https://assets.basically.website/web/plotter-adapter-part-v2-cover-full-f8c3f3baea14.jpg" alt="Front cover"></a><br><b>Front cover</b><br>Closes the holder's front over everything that moves. Two screws in opposite corners hold it.<br>Print 1<br><br><b>Download <a href="stl/cover.stl?raw=true">STL</a> or <a href="https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@bambu-lab-a1-v2-beta1/printers/bambu-lab-a1/cad/exports/step/cover.step">STEP</a></b></td>
-<td align="center" valign="top" width="33%"><a href="stl/clip-on-plate.stl"><img src="https://assets.basically.website/web/plotter-adapter-part-v2-clip-on-plate-full-083bec4f3ad7.jpg" alt="Clip-on back plate"></a><br><b>Clip-on back plate</b><br>Hangs in place of the head's front cover, reaches around both sides and clicks in behind. The holder screws to it.<br>Print 1<br><br><b>Download <a href="stl/clip-on-plate.stl?raw=true">STL</a> or <a href="https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@bambu-lab-a1-v2-beta1/printers/bambu-lab-a1/cad/exports/step/clip-on-plate.step">STEP</a></b></td>
+<td align="center" valign="top" width="33%"><a href="stl/clip-on-plate.stl"><img src="https://assets.basically.website/web/plotter-adapter-part-v2-clip-on-plate-full-20bd687c3469.jpg" alt="Clip-on back plate"></a><br><b>Clip-on back plate</b><br>Hangs in place of the head's front cover, reaches around both sides and clicks in behind. The holder screws to it.<br>Print 1<br><br><b>Download <a href="stl/clip-on-plate.stl?raw=true">STL</a> or <a href="https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@bambu-lab-a1-v2-beta1/printers/bambu-lab-a1/cad/exports/step/clip-on-plate.step">STEP</a></b></td>
 </tr>
 </table>
 
