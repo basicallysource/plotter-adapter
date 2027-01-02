@@ -32,7 +32,7 @@ def load():
 
 def files(handle, part):
     """{variant: the name of its print file}; a part without variants has one, called ""."""
-    return {v: f"{handle}-{v}" if v else handle for v in part["variants"]} if "variants" in part else {"": handle}
+    return {v: f"{handle}-{v}" for v in part["variants"]} if "variants" in part else {"": handle}
 
 
 def shape(solid):
@@ -113,7 +113,7 @@ def steps(names):
 def bump(handle, step, message, day=None):
     book = load()
     part = book["parts"][handle]
-    old, names = part["versions"][0], files(handle, part)
+    old, names = (part["versions"] or [{"version": "0.0.0", "shapes": {}}])[0], files(handle, part)
     shapes = {v: shape(settle(n, printed(n))) for v, n in names.items()}
     if set(shapes) == set(old["shapes"]) and not any(differs(old["shapes"][v], s) for v, s in shapes.items()):
         raise SystemExit(f"{handle} is still the shape of {old['version']}: nothing to name")
@@ -128,7 +128,7 @@ def bump(handle, step, message, day=None):
 
 
 def amount(part):
-    return f"{part['needed']}" + (f" for each {part['per']}" if "per" in part else "")
+    return f"{part['needed']}" + (f" for each {part['per']}" if "per" in part else "") + (f", {part['choice']}" if "choice" in part else "")
 
 
 def title(name):
@@ -141,22 +141,22 @@ def title(name):
 
 
 # GitHub shows a STEP file as text instead of saving it; this copy of the repository hands it over as a file
-STEPS_AT = "https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@main/printers/bambu-lab-a1/cad/exports/step"
-PLACES = {"head": "On the print head", "pen": "On the pen", "bed": "On the bed"}
+STEPS_AT = "https://cdn.jsdelivr.net/gh/basicallysource/plotter-adapter@{tag}/printers/bambu-lab-a1/cad/exports/step"
+PLACES = {"head": "On the print head", "pen": "On the pen", "bed": "On the bed", "other": "Other ways to build it"}
 
 
 def table():
-    """Every print file with its picture and its download, three in a row."""
-    out = []
+    """Every print file with its picture and its download, three in a row: the set first, then what may take the place of some of it."""
+    book, out = load(), []
+    steps_at = STEPS_AT.format(tag=book["release"]["tag"])
     for place, heading in PLACES.items():
         cells = []
-        for handle, part in load()["parts"].items():
+        for handle, part in book["parts"].items():
             for variant, file in files(handle, part).items():
-                if part["where"] == place:
+                if ("other" if "choice" in part else part["where"]) == place:
                     note = part["for"] if not variant else "For pens {:g} to {:g} mm thick.".format(*part["variants"][variant]["pen_mm"])
-                    many = f"Print {amount(part)}" if part.get("mount") != "flat" else "Not needed with the clip-on plate"
                     cells.append(f'<td align="center" valign="top" width="33%"><a href="stl/{file}.stl"><img src="{part["pictures"][variant]}" alt="{title(file)}"></a><br>'
-                                 f'<b>{title(file)}</b><br>{note}<br>{many}<br><br><b>Download <a href="stl/{file}.stl?raw=true">STL</a> or <a href="{STEPS_AT}/{file}.step">STEP</a></b></td>')
+                                 f'<b>{title(file)}</b><br>{note}<br>Print {amount(part)}<br><br><b>Download <a href="stl/{file}.stl?raw=true">STL</a> or <a href="{steps_at}/{file}.step">STEP</a></b></td>')
         rows = ["<tr>\n" + "\n".join(cells[i:i + 3]) + "\n</tr>" for i in range(0, len(cells), 3)]
         out += [f"### {heading}", "", "<table>", *rows, "</table>", ""]
     return "\n".join(out).strip()

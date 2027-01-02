@@ -34,43 +34,52 @@ def contact():
     return HALF - r * (1 - math.sin(t)), EDGE - r * (1 - math.cos(t))
 
 
-def section(thick, tooth):
-    """Seen from above: wall, tooth and grip of the right side, (x, y). The wall as it is before it clicks in, pressing in by `preload` when it has."""
+def section(thick, tooth, full):
+    """Seen from above: wall, tooth and grip of the right side, (x, y). The wall as it is before it clicks in, pressing in by `preload` when it has.
+    full: beyond the plate's rim the wall fills the room beside the head, so that only its root bends; for the side with the lever's slot."""
     T, G = S["tooth"], S["grip"]
     cx, cy = contact()
     face = lambda x: cy + (cx - x) * TAN - T["preload"] * TAN      # the tooth's front, sloping back toward its tip: it pulls the plate against the head
     g0, g1 = FACE + G["from_y"], FACE + G["to_y"]
     out0, out1 = outer(g0), outer(g0) + G["out"]
-    wall = lambda y: outer(y) - (thick[0] + (thick[1] - thick[0]) * (y - Y0 - S["root_y"]) / (EDGE - Y0 - S["root_y"]))     # thinner toward the tooth, so that it bends along its whole length
-    tip = HALF - T["deep"]
     floor = Y0 + S["root_y"]
+    near = lambda y: outer(y) - (thick[0] + (thick[1] - thick[0]) * (y - floor) / (EDGE - floor))     # thinner toward the tooth, so that it bends along its whole length
+    (a, b), inner = (FACE + v for v in S["fills_from"]), HALF + S["beside_head"]
+    wall = near if not full else lambda y: near(y) if y <= a else min(near(y), inner) if y >= b else near(a) + (min(near(b), inner) - near(a)) * (y - a) / (b - a)
+    tip = HALF - T["deep"]
     root = floor + S["root_round"]
     pts = [(outer(floor - 1), floor - 1), (out0, g0), (out1, g1 - 0.8), (out1 - 0.6, g1), (out1 - G["thick"], g1)]
     if tooth:
-        x, back = wall(face(wall(EDGE))), face(tip) + T["flat"]
+        x, back, ease = wall(face(wall(EDGE))), face(tip) + T["flat"], T["ease"]
         pts[-1] = (min(tip + (g1 - back) * math.tan(math.radians(T["lead_deg"])), out1 - 1.2), g1)     # eased behind: pushing the plate on spreads the sides
-        pts += [(tip, back), (tip, face(tip)), (x, face(x))]
+        pts += [(tip, back), (tip, face(tip)), (x - ease, face(x - ease)), (wall(face(x) - 1.5 * ease), face(x) - 1.5 * ease)]     # no sharp corner where the tooth grows out of the wall
     else:
         pts += [(wall(g0), g0 + 1.0)]
-    pts += [(wall(root), root), (wall(floor) - S["root_round"], floor), (wall(floor) - S["root_round"], floor - 1)]
+    pts += ([(wall(b), b), (wall(a), a)] if full else []) + [(wall(root), root), (wall(floor) - S["root_round"], floor), (wall(floor) - S["root_round"], floor - 1)]
     return pts
 
 
 def profile(grow=0.0):
-    """Seen from the side: straight from the plate's top corner out to the rounded point, straight back to its bottom corner. grow: with that much room around it."""
-    q, r = S["point"], F["corner"]
-    top, low = CZ + F["size"][1] / 2 - r, CZ - F["size"][1] / 2 + r
-    root, (a, b) = Y0 + S["root_y"] - S["root_round"], q["z"]
-    w = cq.Workplane("YZ", origin=(-60, 0, 0)).polyline([(Y0 - 1, low), (root, low), (END, a), (END, b), (root, top), (Y0 - 1, top)]).close()
+    """Seen from the side: level with the plate's top, then straight out to the rounded point, and straight back to the plate's bottom corner. Within the rim it ends below the plate's round corner. grow: with that much room around it."""
+    q, r, high = S["point"], F["corner"], CZ + F["size"][1] / 2
+    top, low = high - r, high - F["size"][1] + r
+    root, rise, (a, b) = Y0 + S["root_y"] - S["root_round"], FACE - q["rises"], q["z"]
+    w = cq.Workplane("YZ", origin=(-60, 0, 0)).polyline([(Y0 - 1, low), (root, low), (END, a), (END, b), (FACE + q["level_to"], high), (rise + r, high), (rise, top), (Y0 - 1, top)]).close()     # it rises at 45 degrees, for printing
     p = w.extrude(120).edges(cq.selectors.BoxSelector((-99, END - 1, a - 1), (99, END + 1, b + 1))).fillet(q["round"])
     return p if not grow else p.union(p.translate((0, 0, grow))).union(p.translate((0, 0, -grow)))
 
 
 def lever_room():
-    """The right side is open where the filament cutter's lever swings out, and where the post on the beam's end comes to press it."""
+    """The slot in the right side, where the filament cutter's lever swings out and the post on the beam's end comes to press it."""
     w, L = S["lever_window"], B["lever"]
     y1 = FACE + max(B["lever"]["E_slot_back"], L["y"][1]) + w["behind"]
-    return box((20, 60), (FACE + L["y"][0] - 2.5, y1), (w["from_z"], 140)).edges("|X and <Z").fillet(w["round"])
+    return box((20, 60), (FACE + L["y"][0] - w["before"], y1), (w["from_z"], w["to_z"])).edges("|X and <Z").fillet(w["round"]).edges("|X and >Z").fillet(1.5)
+
+
+def loose():
+    """One layer left out where the strip over the slot stands on the side's front: it carries what bridges the slot while it prints, and lets go the first time the side is bent outward."""
+    y = FACE + B["lever"]["y"][0] - S["lever_window"]["before"]
+    return box((20, 60), (y, y + S["lever_window"]["layer"]), (S["lever_window"]["to_z"] - 2, 200))
 
 
 def slit():
@@ -88,11 +97,11 @@ def side(right):
     z0, z1 = CZ - F["size"][1] / 2, CZ + F["size"][1] / 2
     t = S["thick"][1 if right else 0]
     draw = lambda pts, a, b: cq.Workplane("XY", origin=(0, 0, a)).polyline(pts).close().extrude(b - a)
-    p = draw(section(t, False), z0, z1)
-    p = p.union(draw(section(t, True), *S["tooth"]["z"]))
+    p = draw(section(t, False, right), z0, z1)
+    p = p.union(draw(section(t, True, right), *S["tooth"]["z"]))
     p = p.intersect(profile()).intersect(hull(Y0, FACE + 60).union(box((-99, 99), (FACE + S["grip"]["from_y"], 200), (0, 200))))
     if right:
-        return p.cut(lever_room()).translate((CX, 0, 0))
+        return p.cut(lever_room()).cut(loose()).translate((CX, 0, 0))
     return p.mirror("YZ").translate((CX, 0, 0))
 
 

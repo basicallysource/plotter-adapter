@@ -13,7 +13,7 @@ It knows one printer so far, the full-size Bambu Lab A1.
 ## Install
 
 ```sh
-git clone https://github.com/basicallysource/plotter-adapter.git
+git clone -b refined-a1-parts https://github.com/basicallysource/plotter-adapter.git
 cd plotter-adapter
 ```
 

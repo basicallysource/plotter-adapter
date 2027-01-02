@@ -17,7 +17,7 @@ Plotter Slicer turns a letter, a form or a drawing into pen strokes for your pri
 
 ```sh
 brew install uv
-git clone https://github.com/basicallysource/plotter-adapter.git
+git clone -b refined-a1-parts https://github.com/basicallysource/plotter-adapter.git
 cd plotter-adapter/software
 uv run python -m a1pen write examples/letter.txt --out letter.gcode.3mf
 ```

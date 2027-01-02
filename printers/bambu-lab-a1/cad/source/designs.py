@@ -7,11 +7,12 @@ import json
 import sys
 from pathlib import Path
 
+import adapter
 import export
 import together
 import versions
 from build import PARTS
-from kit import P
+from kit import LOOSE
 
 BOOK = versions.load()["parts"]
 HEAD = {f"head-{mount}": mount for mount in together.MOUNTS}
@@ -23,21 +24,23 @@ def contents(name):
         return "Board", together.bed(screws=True)
     if name in HEAD:
         return export.HEAD[HEAD[name]], together.head("medium", 12.0, HEAD[name], screws=True)
-    return name, [(name, export.placed(name))]
+    return name, [(name, export.placed(name))] if name.split("-")[0] not in LOOSE else list(zip((name, "jaw"), adapter.apart(export.placed(name))))
 
 
 def about(name):
     """What a part's properties say."""
-    if name.startswith("m3-"):
-        return {"part_number": f"M3 x {P['screws']['m3']['length'][0]:g}", "description": "Socket head screw", "bom_type": "purchased"}
-    if name == "m5":
-        return {"part_number": f"M5 x {P['screws']['m5']['length'][-1]:g}", "description": f"Socket head screw, {P['screws']['m5']['length'][0]:g} mm also fits", "bom_type": "purchased"}
+    if name.startswith("m3-") or name == "clamp-screw":
+        return {"part_number": f"M3 x {together.M3['length'][0]:g}", "description": "Socket head screw", "bom_type": "purchased"}
+    if name == "jaw":
+        return {"part_number": "clamp", "description": "Prints inside the pen adapter and comes free with the first turn of its screw", "bom_type": "reference"}
     if name == "pen":
         return {"part_number": "pen", "description": "A plain 12 mm pen, to show where it sits", "bom_type": "reference"}
-    for handle, part in BOOK.items():
-        if any(name == file or name.rstrip("0123456789").rstrip("-") == file for file in versions.files(handle, part).values()):
-            file = next(f for f in versions.files(handle, part).values() if name.startswith(f))
-            return {"part_number": file, "revision": part["versions"][0]["version"], "description": part["for"]}
+    words = name.split("-")
+    for n in range(len(words), 0, -1):     # "bed-jaw-back-left" is a bed-jaw
+        file = "-".join(words[:n])
+        for handle, part in BOOK.items():
+            if file in versions.files(handle, part).values():
+                return {"part_number": file, "revision": part["versions"][0]["version"], "description": part["for"]}
     raise KeyError(name)
 
 

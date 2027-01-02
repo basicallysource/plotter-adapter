@@ -1,11 +1,13 @@
 """Checks with numbers: what touches what, whether the pen moves freely and its adapter goes in, whether every screw has a way in and fits, and what the parts weigh."""
 import functools
+import math
 
 import adapter
 import board
 import board_check
 import clip_on_plate
 import cover
+import gauge
 import holder
 import plate
 import together
@@ -100,6 +102,36 @@ def m3_lengths(tried=(6, 8, 10)):
     return out
 
 
+def catch(press=1.7, drag=0.5):
+    """The back plate's catch on heads whose window starts B mm behind the face, as if nothing rubbed: how far the teeth are pushed aside, how much still holds, mm,
+    how many times the worst load of drawing it takes to tip the plate at its bottom (the pen pushed up to its stop, its tip dragged; N), and N to pull it straight off."""
+    b, s = P["head"]["front_body"], P["clip_on_plate"]["sides"]
+    T, k = s["tooth"], s["spring"]
+    a, r, n = math.radians(T["slope_deg"]), b["window"]["round"], k["left"] + k["right"]
+    load = press * 38 + drag * 110.5     # N mm about the plate's top edge
+    flat, out = T["deep"] - r * (1 - math.sin(a)), {}
+    for B in (27.5, 28.0, 28.5, 29.0, 29.5, 30.0):
+        aside = T["preload"] + (B - b["window"]["B_from_face"]) / math.tan(a)
+        holds = flat - aside
+        out[B] = {"aside": round(aside, 2), "holds": round(holds, 2), "tips at, times the load": round(n * aside / math.tan(a) * k["arm"] / load, 1), "pulls off at, N": round(n * flat / math.tan(a))} if holds > 0 else "does not click"
+    far = lambda g: (s["grip"]["from_y"] + s["grip"]["to_y"]) / 2 + 7.6
+    hand = {side: round(k[side] * T["deep"] * (b["window"]["B_from_face"] + 7.6) / far(0)) for side in ("left", "right")}
+    return out, {"strain at the click, %": round(k["strain"] * T["deep"], 2), "N at each grip to free it": hand}
+
+
+def stand(hold="click", pen_g=50.0, long=145.0):
+    """The height stand with a heavy marker in the thick adapter: how far it may lean before it falls, degrees, and the push at the adapter's screw that tips it, N; and what of it is in the adapter's way in."""
+    s, a, x = gauge.gauge(hold), adapter.adapter("thick", "plastic", hold), P["dock"]["x"]
+    y, table = adapter.axis_y(SIZES["thick"][1]), PEN["tip_z"]
+    bodies = [(s.val().Volume() * 1.24e-3 * 0.65, s.val().Center().toTuple()), (a.val().Volume() * 1.24e-3 * 0.65, a.val().Center().toTuple()), (pen_g, (x, y, table + long * 0.5))]
+    m = sum(g for g, _ in bodies)
+    c = [sum(g * q[i] for g, q in bodies) / m for i in range(3)]
+    b, up = s.val().BoundingBox(), c[2] - table
+    edges = {"forward": c[1] - b.ymin, "backward": b.ymax - c[1], "to the side": min(c[0] - b.xmin, b.xmax - c[0])}
+    in_the_way = max(overlap(a.translate((0, -out, up)), s) for up, out in (((5, 9), (5, 4), (5, 1), (5, 0), (2.5, 0), (0, 0)) if hold == "click" else ((0, 9), (0, 3), (0, 1), (0, 0))))
+    return {"grams": round(m), "leans": {k: round(math.degrees(math.atan2(v, up))) for k, v in edges.items()}, "push at the screw": {k: round(m * 9.81e-3 * v / (adapter.MID - table), 2) for k, v in edges.items()}, "in the adapter's way in, mm3": in_the_way}
+
+
 def masses():
     """Grams, printed with 3 walls and 25 % infill: about 0.65 of solid."""
     g = lambda s: round(s.val().Volume() / 1000 * 1.24 * 0.65, 1)
@@ -118,7 +150,7 @@ def main():
     for size, d in tries:
         hits = touching(size, d)
         say(f"{size} adapter, {d} mm pen, axis y {adapter.axis_y(d):.1f}, touching what it should not:", hits or "nothing", not hits)
-    for thread, hold in list(adapter.KINDS.values())[1:]:
+    for thread, hold in (("insert", "click"), ("plastic", "magnet"), ("insert", "magnet")):
         hits = touching("medium", 11.0, "clip-on", thread, hold)
         say(f"medium, {thread}, {hold}, touching what it should not:", hits or "nothing", not hits)
     hits = touching("medium", 11.0, "flat")
@@ -136,6 +168,12 @@ def main():
     grip = clamping()
     say("the clamp's screw with the thickest and the thinnest pen:", grip, all(v["in the thread"] >= 3 and v["head under the crown"] >= -0.05 and v["to the floor"] >= 0 for row in grip.values() for v in row))
     say("holder screws' heads stand out of the plate's back, mm:", {m: round(M3["head_high"] - P[together.MOUNTS[m]]["head_deep"], 2) for m in together.MOUNTS})
+    held, click = catch()
+    say("the back plate's catch, by how far the window is behind the face:", held, all(held[B]["tips at, times the load"] >= 2 and held[B]["holds"] >= 0.25 for B in (28.0, 28.5, 29.0, 29.5)))
+    say("clicking it on and off:", click, click["strain at the click, %"] <= 1.0 and max(click["N at each grip to free it"].values()) <= 20)
+    for hold in ("click", "magnet"):
+        s = stand(hold)
+        say(f"the height stand with a 50 g marker, {hold}:", s, min(s["leans"].values()) >= 15 and s["in the adapter's way in, mm3"] < 0.1)
     print("masses, g:", masses())
     print("holder's lowest point above the nozzle:", round(holder.holder().val().BoundingBox().zmin, 1))
     return bad

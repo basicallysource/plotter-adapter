@@ -39,6 +39,7 @@ def holes_in_frame():
     g, out = C["play"], None
     for x, z in C["screws"]:
         h = rod(C["cup"] + 2 * g, (x, BACK - 1, z), (x, CUP_END + g, z)).union(rod(C["hole"], (x, BACK - 1, z), (x, CUP_END + C["hole_deep"], z)))
+        h = h.union(easy_ceiling(C["cup"] + 2 * g, C["hole"], x, z, CUP_END + g))
         out = h if out is None else out.union(h)
     return out
 
