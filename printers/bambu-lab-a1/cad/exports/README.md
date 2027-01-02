@@ -5,7 +5,7 @@
 > - The holder does not sit firmly on the print head, because its two small clips do not seat. A rubber band around the head holds it. ([#1](https://github.com/basicallysource/plotter-adapter/issues/1))
 > - The paper board can drift a few mm on the bed. ([#2](https://github.com/basicallysource/plotter-adapter/issues/2))
 >
-> A new version is meant to fix both. Nobody has printed it yet, and we will link it here as soon as it is ready for a volunteer.
+> **A new version is meant to fix both, and nobody has printed it yet.** If you have an A1 and want to try it: [take the new parts from this pull request](https://github.com/basicallysource/plotter-adapter/pull/3) and reply there with pictures or videos.
 
 ## Download everything
 
